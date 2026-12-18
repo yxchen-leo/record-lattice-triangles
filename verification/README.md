@@ -1,6 +1,6 @@
 # What was checked
 
-The logs correspond to the version 1.0.0 sources. The accompanying
+Repository release v1.0.1 retains the paper, computation and Lean sources from v1.0.0. The logs refer to those unchanged sources. The accompanying
 [manifest](manifest.json) gives the scope, tool versions and input digests.
 [Provenance](provenance.json) records the problem sources and the specific
 upstream Lean files adapted here.

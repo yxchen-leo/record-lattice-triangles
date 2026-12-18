@@ -1,6 +1,6 @@
 {
  "title": "Record indices for congruence classes of lattice triangles",
- "version": "1.0.0",
+ "version": "1.0.1",
  "author": "Chen Yanxi",
  "date": "2026-12-18",
  "repository": "https://github.com/yxchen-leo/record-lattice-triangles",
@@ -70,5 +70,7 @@
  "proof_placeholders": 0,
  "specification_placeholders": 6,
  "formal_scope": "Selected results. The implication to both conjectures assumes H1, H2 and H3 in RangeSpec. The complete proof is in the paper and integer calculations.",
- "verification": "agent-reviewed"
+ "verification": "agent-reviewed",
+ "tag": "v1.0.1",
+ "manuscript_version": "1.0.0"
 }

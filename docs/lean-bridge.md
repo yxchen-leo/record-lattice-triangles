@@ -27,7 +27,7 @@ auxiliary declarations listed in [Audit](../lean/Audit.lean).
 | `gram` | Short-vector coefficient bound when the Gram matrix satisfies the stated inequalities | [DirectionGram](../lean/DirectionGram.lean) |
 | `initialTable` | All determinant counts through 105, including 0 | [RayCount](../lean/RayCount.lean), [RayTable](../lean/RayTable.lean) |
 | `initialRecords` | Exact record list through 105 | [RayTable](../lean/RayTable.lean) |
-| `divisorReplacement` | Integer witnesses and factor $53/50$ for all $n\ge5\,000\,000$ missing six | [DivResult](../lean/DivResult.lean) |
+| `divisorReplacement` | Integer witnesses and factor $53/50$ for all $n\ge5{,}000{,}000$ missing six | [DivResult](../lean/DivResult.lean) |
 | `conditionalRecords` | The two record assertions given H1, H2 and H3 below | [RecordResults](../lean/RecordResults.lean) |
 
 The second step of the original reduction is split again in
@@ -75,7 +75,7 @@ largest earlier $U(m)-H(2m)+1$ over positive multiples $m$ of six with
 $m/d(m)$ free of split primes. At each $n$ under test it verifies
 
 $$
-   U(n)+\tau(n^2)+H(2m)<U(m)+H(2n).
+   U(n)+\tau(n^2)+H(2m) \lt U(m)+H(2n).
 $$
 
 For $p=u^2+v^2$ with $(u,v)=(2,1)$ or $(3,2)$, count the solutions
@@ -96,14 +96,14 @@ The extra polygon permits a uniform finite statement in Lean.
 
 ## H3. An estimate and a ratio
 
-Write $N=5\,000\,000$, take $w(t)=W(2t)/\zeta(2)$ for $t>0$ and
+Write $N=5{,}000{,}000$, take $w(t)=W(2t)/\zeta(2)$ for $t>0$ and
 $w(0)=0$. For $t\ge3$ the paper proves $w(t)\ge9/10$ and bounds the
 absolute error in $2T(t)$ by $E(t)+2t(1+\log(2t))$. The error bound
 increases up to $N$, and after division by $t^2$ decreases for $t\ge N$.
 At $N$ the relative bound is at most
 
 $$
- (9\cdot216\cdot55+36)/5\,000\,000 <1/40.
+ (9\cdot216\cdot55+36)/5{,}000{,}000 <1/40.
 $$
 
 This gives the stated error $\max(N,t)^2/40$. For the ratio in H3,

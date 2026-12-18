@@ -1,5 +1,11 @@
 # History and related work
 
+## Repository release v1.0.1 · 18 December 2026
+
+Restore the complete strict inequality for the second sieve and the lattice index in GitHub math. Clarify the counting convention and the scope of the Lean implication. The manuscript and proof sources are unchanged from v1.0.0.
+
+## Problem and prior work
+
 Felix Huber introduced the counts [A372915](https://oeis.org/A372915)
 and their record indices [A372916](https://oeis.org/A372916) in 2024.
 His two divisibility conjectures motivate the paper. The
@@ -11,7 +17,7 @@ The arithmetic of rotations of the square lattice is classical.
 For background see M. J. C. Loquias and P. Zeiner,
 [Coincidence isometries of a shifted square lattice](https://arxiv.org/abs/1002.0519).
 Here the rotation test is applied to primitive vectors of the same
-index-$2n$ lattice under a box constraint.
+lattice of index $2n$ under a box constraint.
 
 ## Formal and computational work on Left to Solve
 

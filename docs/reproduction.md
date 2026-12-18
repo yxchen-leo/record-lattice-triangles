@@ -1,6 +1,6 @@
 # Reproducing the checks
 
-Use the root of a checkout of `v1.0.0`. The commands use Python 3.10 or
+Use the root of a checkout of `v1.0.1`. The commands use Python 3.10 or
 newer with its standard library. Keep assertions enabled. The programs
 make no network requests. Installing dependencies can require network
 access. Allow enough memory for the C sieves (under 512 MiB of sieve
