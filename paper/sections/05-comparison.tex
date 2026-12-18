@@ -1,0 +1,109 @@
+\section{Finding an earlier multiple of six}\label{sec:comparison}
+
+We give the divisor calculation in detail. Only small primes
+are needed in its finite part.
+
+\begin{lem}\label{lem:replacement}
+If $n\ge5\,000\,000$ and $6\nmid n$, there exists $m$ divisible
+by six with $0<m<n$ and
+\[
+  m^2 W(2m)\ge \frac{53}{50}n^2 W(2n).
+\]
+\end{lem}
+\begin{proof}
+Put $j=6/\gcd(n,6)$, so $j=2,3$ or $6$. For $j=2$ allow
+$u\in\{2,4,8,16\}$, and otherwise take $u=j$.
+Thus $\gcd(u,n)=1$. Seek a divisor $s>u$ of $n$ such that
+$6\mid ub$, where $b=n/s$. Put $k=u\floor{s/u}$ and $m=bk$.
+Then $0<m<n$ and $6\mid m$. By Lemma~\ref{lem:growth},
+\begin{equation}\label{eq:replace}
+ \frac{m^2 W(2m)}{n^2 W(2n)}
+ \ge\left(\frac{k}{s}\right)^2
+       \frac{W(2bu)}{W(2n)}
+ \ge\left(\frac{k}{s}\right)^2
+       \frac{\sig(2bu)}{\sig(2n)}.
+\end{equation}
+Indeed $2bu\mid 2m$, adjoining $u$ to $2b$ gives equality for the
+relative change, and adjoining $s$ to $2b$ gives the upper bound.
+
+When a prime $p\ge37$ divides $n$, choose $s=p$ and $u=j$.
+The factor from adjoining $j$ is respectively $7/6,4/3,14/9$
+for $j=2,3,6$. The cost of removing $p$ is at worst $p/(p+1)$,
+since the largest ratio $\sig(p^{e+1})/\sig(p^e)$ occurs at $e=0$.
+Thus the right side of \eqref{eq:replace} is at least
+\[
+ \left(1-\frac{j-1}{37}\right)^2\frac{37}{38}
+ \cdot
+ \begin{cases}
+ 7/6& j=2,\\
+ 4/3& j=3,\\
+ 14/9& j=6 .
+ \end{cases}
+\]
+Each value exceeds $53/50$.
+
+It remains to treat integers supported on primes below $37$.
+If $s,u$ work for $q$, they still work for every multiple of $q$
+in the same $j$ class. To check this, write $q=bs$.
+The gain $\sig(2bu)/\sig(2b)$ is constant in this class.
+The cost $\sig(2bs)/\sig(2b)$ can only decrease when $b$ is
+multiplied by another integer, by the decreasing single-prime ratios.
+The condition $6\mid ub$ persists as well.
+
+For each $j$, form the increasing list of primes below $37$
+coprime to $j$. Start at $q=6/j$ with the entire list available.
+At each node test all permitted $u$ and all $s\mid q$, with
+$s>u$ and $6\mid u(q/s)$. With $b=q/s$ the exact success test is
+\begin{equation}\label{eq:integer-test}
+ 50k^2\sigma_1(2bu)\ge53su\,\sigma_1(2q).
+\end{equation}
+This is \eqref{eq:replace}'s last expression compared to $53/50$.
+If successful, prune the node. Otherwise require $q<5\,000\,000$
+and for each available prime $p$ visit $qp$ with only primes
+at least $p$ still available. This enumerates all remaining
+possibilities by the nondecreasing prime factorization of $q/(6/j)$.
+The explicit stop on a failed test at or above the cutoff makes
+the verification finite.
+
+The following totals are obtained by \texttt{divisor\_test.py}, using
+trial division and integer sums.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$j$ & Nodes visited & Pruned by \eqref{eq:integer-test}
+    & Largest unpruned $q$\\
+\midrule
+2 & 420 & 358 & 45\,045\\
+3 & 333 & 290 & 1\,820\\
+6 & 52  & 44  & 35\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular no unpruned node reaches the cutoff.
+\end{proof}
+
+\begin{prop}\label{prop:large}
+Theorem~\ref{thm:compare} holds for $n\ge5\,000\,000$.
+\end{prop}
+\begin{proof}
+Use $m$ from Lemma~\ref{lem:replacement}. Since $D=2n$,
+$W(2n)\ge3/2$. We have $\zeta(2)<5/3$.
+Equations \eqref{eq:exact}--\eqref{eq:H} give
+\[
+ M(t)-2t(1+\log(2t))\le 2T(t)\le M(t)\qquad(t\ge3).
+\]
+Both $m$ and $n$ are in this range. By Proposition~\ref{prop:estimate}
+and the monotonicity of $E$,
+\[
+ 2T(m)-2T(n)
+ \ge \frac{27}{500}n^2 -2E(n)-2n(1+\log(2n)).
+\]
+The two error terms divided by $n^2$ decrease on the range at issue.
+At $N=5\,000\,000$, using $(2N)^{1/3}<216$, $\log N<16$ and
+$\log(2N)<17$, their sum after division is less than
+\[
+ \frac{18\cdot216\cdot55+36}{5\,000\,000}
+ <\frac{43}{1000}<\frac{27}{500}.
+\]
+This proves the strict inequality.
+\end{proof}

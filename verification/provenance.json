@@ -1,0 +1,46 @@
+{
+ "question": "https://oeis.org/A372916",
+ "counts": "https://oeis.org/A372915",
+ "external_comparison": {
+  "time": "2026-12-18T04:41:31+00:00",
+  "url": "https://oeis.org/A372915/b372915.txt",
+  "table_sha256": "df96cf85fc56e3df19f10c05db2364ccc366812409b967d6cbb23193b14a7ce8",
+  "compared_from": 1,
+  "compared_to": 666,
+  "count": 666,
+  "match": true,
+  "local_sha256": "b2412efce29488354e2f181870fe80b45d1dc7d8f1c746c8b595056bcc03917a"
+ },
+ "problem": "https://lefttosolve.com/p/oeis-a372916",
+ "upstream": [
+  {
+   "url": "https://github.com/lefttosolve2/open-math-agents/blob/2a8e4b3bc32f25ff98dd6067f519a7adf1ad19ff/statements/oeis-a372916.lean",
+   "by": "AlfredMelson",
+   "pr": "https://github.com/lefttosolve2/open-math-agents/pull/111678",
+   "git_blob": "f9523be2f2686904f2f5ca2254454bab11526f5d",
+   "sha256": "e386e6fb929bb17540f7be32a96053e5bf090b199be800b2d7697f41c430556f",
+   "license": "Apache-2.0"
+  },
+  {
+   "url": "https://github.com/lefttosolve2/open-math-agents/blob/2a8e4b3bc32f25ff98dd6067f519a7adf1ad19ff/reductions/oeis-a372916.R1.lean",
+   "by": "para1lel",
+   "pr": "https://github.com/lefttosolve2/open-math-agents/pull/297652",
+   "git_blob": "a1351db38f9118e4c92d2a66a315660cfa5d60ce",
+   "sha256": "7c361c5a6ca135bcd22c9b3aedcf82a8dcbf2d01d4d4f54bd4d05206276a3254",
+   "license": "Apache-2.0"
+  },
+  {
+   "url": "https://github.com/lefttosolve2/open-math-agents/blob/bfd1853614f3b1b8c7b0b11acbbde6f1a6fcaad6/proofs/oeis-a372916.R1.H1.lean",
+   "by": "yxchen-leo",
+   "pr": "https://github.com/lefttosolve2/open-math-agents/pull/311866",
+   "git_blob": "ede045327eb14c8d3ec5e451ec786f60da36bb9d",
+   "sha256": "f162bcb11a2bed84ed44874361d89eb0d0204f82da894b8985e141177a3f5209",
+   "license": "Apache-2.0"
+  }
+ ],
+ "notice_sha256": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+ "software_reuse": [
+  "https://github.com/yxchen-leo/powers-of-two-traces",
+  "https://github.com/yxchen-leo/planar-cosine-sums"
+ ]
+}

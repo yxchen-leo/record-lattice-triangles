@@ -1,0 +1,63 @@
+\section{The two record conjectures}\label{sec:records}
+
+We take the grid to have $n$ unit intervals on each side, hence
+$n+1$ possible coordinates. A triangle is nondegenerate and unlabelled,
+and congruence allows reflection. Put $T(0)=0$. For $n\ge1$ let $T(n)$
+be the number of congruence classes having a representative with vertices
+in $\Z^2\cap[0,n]^2$ and area $n$. Write
+\[
+  r_1<r_2<\cdots
+  \quad\text{for the indices }n\ge0
+  \text{ such that } T(j)<T(n)\text{ for all }0\le j<n .
+\]
+Thus $r_1=0$. These are the conventions of OEIS A372915 and
+A372916 \cite{huberT,huberR}.
+
+\begin{thm}\label{thm:records}
+The sequence of records is infinite. We have
+$\gcd(r_k,6)=1$ exactly when $k=5$, in which case $r_5=5$.
+For every $k\ge33$ we have $6\mid r_k$.
+\end{thm}
+
+The following comparison supplies the unbounded part of the proof.
+It also explains the particular cutoff used in the reduction
+of \cite{reduction}.
+\begin{thm}\label{thm:compare}
+If $n\ge106$ and $6\nmid n$, there is a positive multiple $m$ of six
+with $m<n$ and $T(m)>T(n)$.
+\end{thm}
+
+The count depends on which rotations of a given integral triangle
+are again integral. A concrete comparison is
+\[
+  T(312)=77\,845,\qquad T(315)=77\,727 .
+\]
+Counting embeddings up to the symmetries of the square alone would
+overcount some shapes. We first mark a direction in the lattice generated
+by the sides, then identify embeddings under all rotations. The
+description of rational rotations by Gaussian integers is classical
+\cite{loquias}. The additional restriction here is that at least one
+embedding must fit in a prescribed box.
+
+For $D=2n$, let $S(D)$ be the largest divisor of $D$ supported on
+primes $p\equiv1\pmod4$. We call these the split primes and put
+$D_0=D/S(D)$. Write $\sigma_j(d)=\sum_{k\mid d}k^j$ and
+$\tau(d)=\sigma_0(d)$. In Section~\ref{sec:estimate} we obtain
+\[
+ 2T(n)=\frac{n^2}{\zeta(2)}\sig(D_0)G(S(D))
+       +O\bigl(n^{4/3}\log(2n)\bigr),
+ \qquad 1\le G(S(D))\le \pi/2 .
+\]
+The two bounds on $G$ alone would lose too much for the comparison.
+The key fact is that adjoining any prime factor can increase the
+arithmetic factor $\sig(D_0)G(S(D))$ by at most the relative increase
+in $\sig(D)$. For $2$ and $3$ the increases agree exactly.
+
+Section~\ref{sec:growing} proves a further result, independent of the
+finite checks. Every sufficiently large record index is divisible
+by an initial interval of integers whose length grows with the index.
+
+The proof of the original conjectures is computer-assisted. Section~\ref{sec:comparison} gives a
+finite divisor test and Section~\ref{sec:finite} gives a sieve using
+integer arithmetic. Each section specifies its calculation independently
+of the implementation. The small record list is also checked directly.

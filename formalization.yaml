@@ -1,0 +1,148 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Record indices for congruence classes of lattice triangles
+  description: We prove two conjectures of Felix Huber on the strict record indices of the number of lattice
+    triangles of prescribed area in a square, up to congruence. A quantitative divisibility theorem holds for
+    sufficiently large records. The code checks the finite calculations and selected Lean theorems. The
+    implication to the full conjectures in Lean has three hypotheses.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Record indices for congruence classes of lattice triangles
+    authors:
+      - Chen Yanxi
+    id: output/pdf/RecordLatticeTriangles.pdf
+    type: paper
+    relationship: formalizes
+    location: Selected results in Sections 1, 2 and 5 and a conditional implication. See docs/lean-bridge.md.
+    note: The manuscript is excluded from the software license.
+  - title: OEIS A372916
+    authors:
+      - Felix Huber
+    id: https://oeis.org/A372916
+    type: web discussion
+    relationship: adapts
+    note: Record indices of A372915. The formal wording follows the Left to Solve statement.
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/111678
+    relationship: adapts
+    note: Problem statement by AlfredMelson. The standalone version retains the finite grid definitions.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/297652
+    relationship: adapts
+    note: Reduction by para1lel. The coordinate parametrization and the record deduction are adapted here.
+  - id: https://github.com/lefttosolve2/open-math-agents/pull/311866
+    relationship: adapts
+    note: Public submission for the initial table by the present contributor. See HISTORY.md.
+classification:
+  arxiv:
+    - math.NT
+    - math.CO
+  msc2020:
+    - 11H06
+    - 11P21
+    - 52C05
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - gpt-6.3-astra
+      tool_setup: Lean 4.33.1, Mathlib, leanchecker, Python, C11 and Tectonic.
+  notes: Extensive AI assistance in derivation, implementation, checks and exposition. See
+    docs/contributions.md.
+status:
+  scope: Six results listed under alignment. The three assumptions in conditionalRecords are explicit
+    parameters. The six specification placeholders in Challenge.lean are outside the solution closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  main_results:
+    - declaration: RecordTriangleClaim.box
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: RecordTriangleClaim.gram
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: RecordTriangleClaim.initialTable
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: RecordTriangleClaim.initialRecords
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: RecordTriangleClaim.divisorReplacement
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+    - declaration: RecordTriangleClaim.conditionalRecords
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - Classical.choice
+        - Quot.sound
+        - propext
+fidelity:
+  divergences: The full argument for the unbounded range and the growing divisibility theorem are on paper.
+    The formal sieve statement uses a supplementary rotation over 13. See docs/lean-bridge.md.
+review:
+  status: agent-reviewed
+  notes: Review included proof analysis, exact computations, type matching and axiom checks using Codex. No
+    independent peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Section 2, coordinate box bound for a longest side
+      lean: RecordTriangleClaim.box
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 2, coefficient estimate in the reduced Gram matrix
+      lean: RecordTriangleClaim.gram
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, determinant table from 0 through 105
+      lean: RecordTriangleClaim.initialTable
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, strict records through 105
+      lean: RecordTriangleClaim.initialRecords
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 5, arithmetic form of the divisor replacement lemma
+      lean: RecordTriangleClaim.divisorReplacement
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, implication from the three bounds and finite comparison specified in RangeSpec
+      lean: RecordTriangleClaim.conditionalRecords
+      module: lean/Solution.lean
+      status: proved
+acknowledgements: Felix Huber posed the conjectures. AlfredMelson and para1lel contributed the formal problem
+  and its first reduction. See NOTICE for attribution.
+repository:
+  role: substantive-development

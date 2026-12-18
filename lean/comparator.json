@@ -1,0 +1,18 @@
+{
+ "challenge_module": "Challenge",
+ "solution_module": "Solution",
+ "theorem_names": [
+  "RecordTriangleClaim.box",
+  "RecordTriangleClaim.gram",
+  "RecordTriangleClaim.initialTable",
+  "RecordTriangleClaim.initialRecords",
+  "RecordTriangleClaim.divisorReplacement",
+  "RecordTriangleClaim.conditionalRecords"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ]
+}

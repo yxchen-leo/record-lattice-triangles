@@ -1,0 +1,50 @@
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+PINNED 9 Git revisions including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+COMPILE RayData
+COMPILE RayCount
+COMPILE RayTable
+COMPILE GridSpec
+COMPILE GridToRay
+COMPILE AssembleRecords
+COMPILE LongEdge
+COMPILE DirectionGram
+COMPILE DivSigma
+COMPILE DivTree
+COMPILE DivTree2
+COMPILE DivTree3
+COMPILE DivTree6
+COMPILE DivLarge
+COMPILE DivResult
+COMPILE RangeSpec
+COMPILE RangeBridge
+COMPILE RecordResults
+COMPILE Challenge
+COMPILE Solution
+COMPILE Audit
+AXIOMS RecordTriangleClaim.box Classical.choice Quot.sound propext
+AXIOMS RecordTriangleClaim.gram Classical.choice Quot.sound propext
+AXIOMS RecordTriangleClaim.initialTable Classical.choice Quot.sound propext
+AXIOMS RecordTriangleClaim.initialRecords Classical.choice Quot.sound propext
+AXIOMS RecordTriangleClaim.divisorReplacement Classical.choice Quot.sound propext
+AXIOMS RecordTriangleClaim.conditionalRecords Classical.choice Quot.sound propext
+AXIOMS LatticeTriangles.thin_lengths Classical.choice Quot.sound propext
+AXIOMS LatticeTriangles.projection_interval Classical.choice Quot.sound propext
+AXIOMS OMA.R_oeis_a372916_R1.grid_eq_ray Classical.choice Quot.sound propext
+AXIOMS A372916Box.all_sizes Classical.choice Quot.sound propext
+AXIOMS LatticeTriangles.finite_table Classical.choice Quot.sound propext
+AXIOMS LatticeDivisors.sound Classical.choice Quot.sound propext
+AXIOMS LatticeDivisors.cover2 Classical.choice Quot.sound propext
+AXIOMS LatticeDivisors.cover3 Classical.choice Quot.sound propext
+AXIOMS LatticeDivisors.cover6 Classical.choice Quot.sound propext
+AXIOMS LatticeDivisors.prime_step Classical.choice Quot.sound propext
+AXIOMS LatticeDivisors.replacement Classical.choice Quot.sound propext
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.main Classical.choice Quot.sound propext
+AXIOMS LatticeTriangles.comparison Classical.choice Quot.sound propext
+MATCH RecordTriangleClaim.box
+MATCH RecordTriangleClaim.gram
+MATCH RecordTriangleClaim.initialTable
+MATCH RecordTriangleClaim.initialRecords
+MATCH RecordTriangleClaim.divisorReplacement
+MATCH RecordTriangleClaim.conditionalRecords
+REPLAY leanchecker -v --fresh Audit
+PASS fresh replay including the solution and its dependency closure

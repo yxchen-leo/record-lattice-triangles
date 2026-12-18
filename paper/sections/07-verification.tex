@@ -1,0 +1,47 @@
+\section{Reproducibility and scope}\label{sec:verification}
+
+The \href{https://github.com/yxchen-leo/record-lattice-triangles}{companion repository}
+contains the two finite calculations and direct checks used above.
+It also contains a separate implementation of \eqref{eq:M}. For this
+check one can compute $I(n)$ exactly as follows. For $ij=n^2$ write
+$t=\gcd(i,j)$, $i=ta^2$, $j=tb^2$ with $\gcd(a,b)=1$.
+A base of squared length $4i$ has even coordinates. The half-base
+and the perpendicular altitude from its midpoint are integral
+vectors of lengths $a\sqrt t,b\sqrt t$. Rotating the second by a
+quarter-turn and adjusting its sign gives two parallel vectors
+$a z,b z$. By B\'ezout's identity $z\in\Z[i]$ and $\Nm(z)=t$.
+Conversely every such $z$ gives the triangle with vertices
+$-az,az,ibz$, up to reflection. By Lemma~\ref{lem:box}, test the
+maximum norm of $2az$ if $4i\ge i+j$, or of $(a+ib)z$ otherwise,
+over the elements of norm $t$. Conjugation permits either choice
+of the sign of the altitude. Count $i$ once if any test succeeds.
+The resulting counts from $1$ through $666$ agree with Huber's
+table \cite{huberT}. This agreement is a check on the formula.
+The proof of the comparison uses no externally supplied counts.
+
+The accompanying Lean development proves the box criterion in
+coordinates, the key Gram matrix inequalities, the initial table
+and record list, and the integer divisor replacement in
+Lemma~\ref{lem:replacement}. For the latter, a verified traversal
+checks the smooth cases by kernel reduction. The initial table also
+appears as a separate submission to Left to Solve \cite{finiteproof}.
+
+The formal implication to both original conjectures has three explicit
+premises. They concern the geometric bounds, a finite arithmetic sieve
+and the uniform estimate with its divisibility comparison. The formal
+sieve uses the rotation over $13$ as well as that over $5$ to remove
+the need for separate small exceptions. Section~\ref{sec:finite}
+uses a shorter argument for the same conclusion. The full
+computer-assisted proof and Theorem~\ref{thm:growing} have not been
+verified end to end in Lean.
+
+\subsection*{Acknowledgments and provenance}
+The two conjectures and the original numerical table are due to
+Felix Huber. The Left to Solve statement by AlfredMelson
+\cite{statement} and the reduction by para1lel \cite{reduction}
+supply the record formulation and the determinant enumeration for
+the short initial range. The public problem board also records a
+finite search through $10\,000$ by AmitPinchasi \cite{board}.
+OpenAI Codex (\texttt{gpt-6.3-astra}) contributed to the derivation,
+proof, computation, verification and writing. The repository documents
+the use of AI and the exact extent of the formal checks.

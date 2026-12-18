@@ -1,0 +1,22 @@
+Records through 105: 32 [0, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 16, 18, 21, 24, 27, 28, 30, 33, 36, 42, 48, 54, 60, 63, 66, 72, 84, 90, 96, 105]
+n=117 m=108 T(n)=9144 T(m)=9966 difference=822
+n=189 m=180 T(n)=27731 T(m)=27892 difference=161
+n=315 m=312 T(n)=77727 T(m)=77845 difference=118
+n=567 m=540 T(n)=251044 T(m)=256098 difference=5054
+j=2 visited=420 passing=358 largest_internal=45045
+j=3 visited=333 passing=290 largest_internal=1820
+j=6 visited=52 passing=44 largest_internal=35
+DivTree2.lean leaves 358 splits 419 terminal 62
+DivTree3.lean leaves 290 splits 332 terminal 43
+DivTree6.lean leaves 44 splits 51 terminal 8
+Rational estimates: six local factors, tiling, replacement, final error OK
+Additional exact corner samples: 528
+Recomputed 666 positive indices, CSV sha256 b2412efce29488354e2f181870fe80b45d1dc7d8f1c746c8b595056bcc03917a
+direct check required n=117
+direct check required n=189
+direct check required n=315
+direct check required n=567
+limit=5000000 tested=4166579 raw_sufficient=4166480 direct=4 min_gap=539 at=123
+limit=5000000 checked=4166579 witnesses=558 simple=4166517 minimum_gap=167 at=315 unresolved=0
+limit=5000000 tested=4166579 raw_sufficient=4166480 corrected=95 exceptions=[117, 189, 315, 567]
+PASS integer calculations

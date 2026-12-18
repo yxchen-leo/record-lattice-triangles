@@ -1,0 +1,8 @@
+Tectonic 0.17.0+20260731
+SOURCE_DATE_EPOCH=1797552000
+python -B scripts/build_paper.py --cached
+PASS tectonic RecordLatticeTriangles.pdf (143091 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+The standalone rebuild and the tracked PDF have identical bytes.
+13 pages rendered and inspected. Title and author metadata checked.
+SHA-256 40547677b4ad302812d9db59cd6581f0a7d1b7787d60b49170415db72d4d616c

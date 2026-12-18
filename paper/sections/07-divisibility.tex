@@ -1,0 +1,146 @@
+\section{Divisibility by growing integers}\label{sec:growing}
+
+The argument for the large indices has a further consequence. To make
+it uniform in the required divisor, we need a lower bound for the area
+gained when a split prime exponent increases.
+
+\begin{lem}\label{lem:corner}
+For a split prime $p$ and $a\ge1$,
+\[
+  A(p^a)-A(p^{a-1})\ge \frac{1}{1024\,a\sqrt{p^a}}.
+\]
+\end{lem}
+\begin{proof}
+Write $p=\lambda\bar\lambda$ and put $B=[-1,1]^2$. The norm-$p^a$
+multipliers are $\lambda^{a-j}\bar\lambda^j$, $0\le j\le a$,
+up to units. Rotate the union so its $j=0$ square is $B$.
+With $\rho=\bar\lambda/\lambda$, membership in square $j$ now means
+$\rho^j z\in B$. The squares $1\le j\le a$ together form a rotation
+of $\Omega_{p^{a-1}}$. See Figure~\ref{fig:corner} for $p=5$ and $a=2$.
+
+\input{figures/corner}
+
+Choose $\theta_j\in[-\pi/4,\pi/4]$ congruent to $j\arg\rho$ modulo
+$\pi/2$. None vanishes, by unique factorization. For a suitable unit
+$\eta$ we have
+\[
+ |e^{i\theta_j}-1|
+ =\frac{|\eta\bar\lambda^j-\lambda^j|}{p^{j/2}}
+ \ge p^{-j/2}.
+\]
+Consequently $|\sin\theta_j|\ge 1/\sqrt{2p^a}$.
+Let $d_+$ and $d_-$ be the minima of $|\sin\theta_j|$ over the
+positive and negative angles respectively, with the empty minimum
+set to $1$. At least one of $d_+,d_-$ is at least $1/(2a)$.
+Indeed if both signs occur and the minima occur at
+$\theta_j>0$ and $\theta_k<0$, then
+\[
+  k\theta_j-j\theta_k\in(\pi/2)\Z_{>0}.
+\]
+Thus the larger absolute angle is at least $\pi/(4a)$.
+Use $\sin t\ge2t/\pi$ on $[0,\pi/2]$.
+
+Consider the corner rectangle $z=(1-x)+i(1-y)$ with
+$0\le x\le d_-/8$ and $0\le y\le d_+/8$. For an angle
+$\theta_j>0$ put $c=\cos\theta_j$, $s=\sin\theta_j$.
+We have $c+s-1\ge s/2$, since $(1-c)/s=\tan(\theta_j/2)<1/2$.
+The imaginary part of $e^{i\theta_j}z$ equals
+$c+s-cy-sx>1$ because $cy+sx\le s/4$. For a negative angle the
+real part exceeds $1$ by the same argument with $x,y$ exchanged.
+The rectangle is thus disjoint from the old union. Its area divided
+by four is $d_+d_-/256\ge 1/(512\sqrt2\,a\sqrt{p^a})$.
+\end{proof}
+
+\begin{thm}\label{thm:growing}
+For all sufficiently large strict record indices $n$,
+\begin{equation}\label{eq:all-small}
+ \operatorname{lcm}\bigl\{1,\ldots,
+  \floor{(\log n)^{2/3}/(1+\log\log n)^4}\bigr\}\mid n .
+\end{equation}
+In particular every fixed positive integer divides all sufficiently
+large record indices.
+\end{thm}
+\begin{proof}
+Put $Y=\log n$, $L=1+\log Y$ and $X=Y^{2/3}/L^4$.
+All estimates below are for large $n$, with absolute constants.
+Suppose a prime power $p^a\le X$ does not divide $n$.
+We will find a smaller index with strictly larger count.
+
+First, the primes of $n$ satisfy
+\begin{equation}\label{eq:empty}
+  \prod_{r\mid n,\ r\ {\rm prime}}(1-1/r)\gg L^{-3}.
+\end{equation}
+Indeed, with $z=1+1/\log Y$,
+$\sum_{r\le Y,\ r\ {\rm prime}}1/r\le3\log\zeta(z)\le3\log L$
+by the Euler product and the integral test. There are at most
+$Y/\log Y$ prime divisors exceeding $Y$, and
+$-\log(1-1/r)\le1/r+1/(r(r-1))$. This proves \eqref{eq:empty}.
+
+For every $b\mid n$ with $p\nmid n/b$, we have
+\begin{equation}\label{eq:gainp}
+ \frac{W(2bp)}{W(2b)}-1
+ \gg \frac{1}{a(p^a)^{3/2} L^3}
+ \gg \frac{L^2}{Y}.
+\end{equation}
+For a nonsplit $p$, the left side is
+$p^{-h}/\sig(p^{h-1})$, where $h=1+\nu_p(2b)$.
+We use $\nu_p$ for the exponent of $p$. Here $h\le a$ except that $h\le a+1$ for $p=2$, so the lower
+bound follows already from $1/(4p^a)$. For split $p$, we have
+$h\le a$. In the expectation in Lemma~\ref{lem:growth}, keep
+only the event where every exponent other than that of $p$ is zero.
+All omitted changes are nonnegative. This event has probability
+at least the product in \eqref{eq:empty}. Its contribution to the
+increase in $G$ is this probability times
+$p^{-h}(A(p^h)-A(p^{h-1}))$. Apply Lemma~\ref{lem:corner} and use
+$G\le\pi/2$. The last inequality of \eqref{eq:gainp} follows from
+$a=O(L)$ and $(p^a)^{3/2}\le Y/L^6$.
+
+We next choose $s\mid n$ with $p\nmid s$ such that
+\begin{equation}\label{eq:loss}
+ \frac{p}{s}=O(L/Y),\qquad
+ \frac{W(2n/s)}{W(2n)}\ge 1-O(L/Y).
+\end{equation}
+If two distinct prime divisors $r_1,r_2$ of $n$ exceed
+$R=Y/(5\log Y)$, take $s=r_1r_2$. They exceed $X$ for large $Y$.
+Use $p/s\le X/R^2$ and Lemma~\ref{lem:growth}, since the cost
+of removing each $r$ is at worst the factor $r/(r+1)$.
+Otherwise $n$ has at most $R+1$ distinct prime divisors.
+Its largest exact prime power $Q=r^e$ satisfies
+$\log Q\ge Y/(R+1)\ge4\log Y$. Thus $Q\ge Y^4$ and $r\ne p$.
+Take $s=r^{\lceil e/2\rceil}$. Then $p/s\le X/Y^2$, and the
+ratio of the divisor sums in Lemma~\ref{lem:growth} is at least
+$1-r^{-\lfloor e/2\rfloor-1}\ge1-1/\sqrt Q$.
+This proves \eqref{eq:loss}.
+
+Finally set $b=n/s$ and $m=bp\floor{s/p}$. Then $0<m<n$ and
+$m/n\ge1-p/s$. Since $bp\mid m$, \eqref{eq:gainp} and
+\eqref{eq:loss} imply
+\[
+ \frac{m^2 W(2m)}{n^2 W(2n)}
+ \ge (1-O(L/Y))^3(1+c L^2/Y)
+ \ge 1+c' L^2/Y
+\]
+for absolute $c,c'>0$ and sufficiently large $n$.
+The errors of Proposition~\ref{prop:estimate} and \eqref{eq:exact}
+at both indices together are $O(n^{4/3}\log n)=o(n^2L^2/Y)$.
+Thus $T(m)>T(n)$. Every prime power at most $X$ must therefore
+divide a sufficiently large record index, proving \eqref{eq:all-small}.
+\end{proof}
+
+\begin{cor}
+For some absolute $c>0$, the number of record indices up to $N$ is
+\[
+ O\!\left(N\exp\!\left(-c\frac{(\log N)^{2/3}}
+ {(1+\log\log N)^4}\right)\right).
+\]
+\end{cor}
+\begin{proof}
+For large $N$ let $2h$ be the largest even integer at most
+$(\tfrac12\log N)^{2/3}/(1+\log\log N)^4$. Every record in
+$[\sqrt N,N]$ is divisible by $D=\operatorname{lcm}(1,\ldots,2h)$
+by Theorem~\ref{thm:growing}. The central binomial coefficient
+$\binom{2h}{h}$ divides $D$, since in its prime valuation
+each power $p^j\le2h$ contributes either zero or one by the
+factorial formula. Hence $D\ge4^h/(2h+1)$.
+There are at most $\sqrt N+1+N/D$ records, which gives the bound.
+\end{proof}

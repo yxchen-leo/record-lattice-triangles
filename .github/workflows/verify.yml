@@ -1,0 +1,14 @@
+name: Verify release and integer arguments
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  integer-checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check file hashes, integer arguments and TeX archive
+        run: python3 -B scripts/verify_all.py --quick

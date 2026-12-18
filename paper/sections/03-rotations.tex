@@ -1,0 +1,108 @@
+\section{Identifying integral embeddings}\label{sec:rotations}
+
+We identify $\Z^2$ with $\Z[i]$ and write $\Nm(z)=z\bar z$.
+The group of Gaussian units is $\cU=\{1,-1,i,-i\}$. Gaussian divisors
+and elements of a prescribed norm will always be taken modulo $\cU$.
+For a split prime $p$, fix $p=\pi_p\bar\pi_p$ with nonassociate factors.
+
+\subsection{Removing common split factors}
+
+For an embedded lattice $L$ define $\delta(L)$ to be the split part
+of the Gaussian gcd of a basis. More explicitly, for each Gaussian prime
+$\pi$ above a split prime, its exponent in $\delta(L)$ is the minimum
+of its valuations on the two basis vectors. This minimum is intrinsic,
+since it is the minimum over the nonzero vectors in $L$.
+Put $f=\Nm(\delta(L))$. Then $f\mid S(D)$, because multiplication
+by $\delta(L)$ scales covolume by $f$. Write $L=\delta(L)K$.
+Call $K$ reduced here if $\delta(K)=1$ up to units.
+
+Suppose $L'=\rho L$ with $|\rho|=1$ is also integral. Then
+$\rho\in\Q(i)$, and $\rho\bar\rho=1$ forces the valuations at
+conjugate primes to be opposite. At primes associated to their
+conjugates they are zero. Thus $f$ is the same for both embeddings
+and $\rho\delta(L)/\delta(L')$ is a unit. Conversely, for a fixed
+reduced $K$ every multiplier of norm $f$ gives an embedding of
+the same rotation class. Consequently the classes at index $D$
+are parametrized by $f\mid S(D)$ and the unit orbits of reduced
+lattices $K$ of index $D/f$. Each such orbit contains $2/a(L)$
+distinct embedded lattices $K$.
+
+Let $\mug$ denote the Gaussian M\"obius function. The total number of
+embedded sublattices of index $d$ is $\sigma_1(d)$, by the unique
+basis $(a,0),(b,c)$ with $ac=d$, $a,c>0$, $0\le b<a$.
+Inclusion-exclusion over the Gaussian primes common to all vectors,
+followed by the sum over $f$, yields
+\[
+ H(D)=\sum_{f\mid S(D)}
+ \sum_{\Nm(\gamma)\mid S(D)/f}
+   \mug(\gamma)\,\sigma_1\!\left(\frac{D}{f\Nm(\gamma)}\right).
+\]
+For a split prime $p$ the three local series for $f$, $\gamma$
+and the remaining index have product
+\[
+ \frac{1}{1-X}(1-X)^2
+ \frac{1}{(1-X)(1-pX)}=\frac{1}{1-pX}.
+\]
+The nonsplit factors retain $\sigma_1$. We have proved
+\begin{equation}\label{eq:H}
+ H(D)=S(D)\sigma_1(D_0)=D\sig(D_0).
+\end{equation}
+In particular $2n\le H(2n)\le2n(1+\log(2n))$.
+
+\subsection{Marking a vector}
+
+For a finite union $\Omega$ of rotations of $[-1,1]^2$ about the
+origin, let $P_\Omega(R)$ be one quarter of the number of nonzero
+vectors of $\Z^2\cap R\Omega$ with coprime coordinates. The factor
+$1/4$ identifies the four unit multiples. Define
+\[
+  B(d,R,\Omega)=\sum_{g\mid d}gP_\Omega(R/g).
+\]
+This counts, modulo simultaneous unit multiplication, pairs consisting
+of an embedded lattice of index $d$ and a vector primitive in it that
+lies in $R\Omega$. Indeed, for $v=gz$ with $z$ primitive in $\Z^2$,
+a partner $w$ must satisfy $\det(z,w)=d/g$. There are no solutions
+unless $g\mid d$. Otherwise one solution and all its translates by
+$\Z z$ give all partners. Two generate the same lattice with $v$
+exactly when they differ by a multiple of $v$, giving $g$ choices.
+The unit action on the marked pairs is free.
+
+For $f$ supported on split primes let
+\[
+ \Omega_f=\bigcup_{\Nm(\delta)=f}
+     \frac{\sqrt{f}}{\delta}[-1,1]^2,\qquad
+ A(f)=\frac{\area(\Omega_f)}4 .
+\]
+A vector $v\in K$ gives a fitting direction precisely when
+$v\in(n/\sqrt f)\Omega_f$. The normalized area lies between $1$
+and $\pi/2$, by comparison with a single square and its circumdisk.
+If $f\mid f'$ then $\Omega_{f'}$ contains a rotation of $\Omega_f$,
+by multiplying through by one element of norm $f'/f$. Thus $A(f)$
+is nondecreasing under divisibility.
+
+\begin{prop}\label{prop:marked}
+Writing $S=S(D)$, $k=\Nm(\gamma)$ and
+$\Omega_{f,\gamma}=(\sqrt k/\gamma)\Omega_f$, we have
+\begin{equation}\label{eq:M}
+ M(n)=\sum_{f\mid S}
+       \sum_{\Nm(\gamma)\mid S/f}
+       \mug(\gamma)\,
+       B\!\left(\frac{D}{fk},\frac{n}{\sqrt{fk}},\Omega_{f,\gamma}\right).
+\end{equation}
+\end{prop}
+\begin{proof}
+For each reduced $K$ count primitive vectors passing the condition
+for $\Omega_f$. The $2/a(L)$ embedded copies of $K$ in a unit orbit
+contribute $2b(L)$ vectors each, so division by four gives $b(L)/a(L)$.
+Removing the condition of being reduced by inclusion-exclusion
+restricts each summand to lattices $K=\gamma K'$.
+Multiplication by $\gamma$ preserves primitivity relative to the lattice
+and transforms the test for $v=\gamma v'$ to the indicated test for $v'$.
+The count by $B$ now applies.
+\end{proof}
+
+The last rotation in $\Omega_{f,\gamma}$ is needed for an exact count.
+For instance, modulo units, four coprime vectors satisfy
+$\boxn{z}\le\sqrt5$ while five satisfy $\boxn{(2+i)z}\le5$.
+The extra class is represented by $3+i$. Both regions have the
+same area, which is all that enters the main term below.

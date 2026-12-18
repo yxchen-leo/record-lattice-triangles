@@ -1,0 +1,36 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Record indices for congruence classes of lattice triangles},
+  pdfsubject={Geometry of numbers and lattice point enumeration},
+  pdfkeywords={lattice triangles, record indices, Gaussian integers, OEIS A372915, OEIS A372916}}
+\title[Record indices for lattice triangles]{Record indices for congruence classes\\ of lattice triangles}
+\author{Chen Yanxi}
+\date{December 18, 2026\quad Version 1.0.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 11H06. Secondary 11P21, 52C05}
+\keywords{lattice triangle, congruence, record index, Gaussian integer, primitive vector}
+\begin{document}
+\begin{abstract}
+Let $T(n)$ count the congruence classes of triangles of area $n$ with
+vertices in the integer square $[0,n]^2$. We prove both conjectures of
+Felix Huber on the strict record indices of $T$. The only index coprime
+to six is five, and every record from the thirty-third onward is a
+multiple of six. We count triangles in each lattice by its primitive
+directions, with a correction of two. Rational rotations lead to a
+bounded factor given by areas of unions of squares. An explicit error
+bound allows us to compare each sufficiently large index not divisible
+by six with an earlier multiple of six. Two finite integer calculations
+complete the argument. We also prove that for any fixed
+$0<\theta<2/3$, every sufficiently large record index $n$
+is divisible by all positive integers at most $(\log n)^\theta$.
+\end{abstract}
+\maketitle
+\input{sections/01-records}
+\input{sections/02-directions}
+\input{sections/03-rotations}
+\input{sections/04-estimate}
+\input{sections/05-comparison}
+\input{sections/06-finite}
+\input{sections/07-divisibility}
+\input{sections/07-verification}
+\input{references}
+\end{document}
