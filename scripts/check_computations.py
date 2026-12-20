@@ -34,12 +34,10 @@ def compiler():
     raise SystemExit('A C11 compiler is required. Set CC to a GCC-compatible driver.')
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--second-pass',action='store_true')
-    parser.add_argument('--lean-llvm',type=Path,
-                        help='Windows Lean distribution root with bin/clang.exe and lib/')
-    opts = parser.parse_args()
+def verify(lean_llvm=None, second_pass=False):
+    if sys.version_info < (3, 10) or not __debug__ or os.environ.get("PYTHONOPTIMIZE"):
+        raise SystemExit("Use Python 3.10 or later with assertions enabled.")
+    print('RUN triangle counts', flush=True)
     py = [sys.executable,'-B','-X','utf8']
     for f in ['small_cases','divisor_test','generate_trees','constants']:
         call([*py,SRC/(f+'.py')])
@@ -48,8 +46,8 @@ def main():
         raise SystemExit('Different exact enumeration of the rotated boxes')
     digest = hashlib.sha256(exact.encode('utf-8')).hexdigest()
     print('Recomputed 666 positive indices, CSV sha256',digest,flush=True)
-    if opts.lean_llvm:
-        base = opts.lean_llvm.resolve()
+    if lean_llvm:
+        base = lean_llvm.resolve()
         cc = [str(base/'bin/clang.exe'),'-target','x86_64-w64-windows-gnu',
               '--sysroot='+str(base),'-fuse-ld=lld','-DSMALL_CRT']
     else:
@@ -66,12 +64,24 @@ def main():
                     not in text or re.findall(r'direct check required n=(\d+)',text)
                     != ['117','189','315','567']):
                     raise SystemExit('Unexpected count or list of exceptions')
-            elif ('checked=4166579' not in text or
+            elif ('checked=4166579 witnesses=558 simple=4166517' not in text or
                   'minimum_gap=167 at=315 unresolved=0' not in text):
                 raise SystemExit('Unexpected three-polygon result')
-    bound = 5_000_000 if opts.second_pass else 20_000
+    bound = 5_000_000 if second_pass else 20_000
     call([*py,SRC/'independent.py','--limit',str(bound)])
+    if second_pass:
+        call([*py, SRC/'columns.py'])
+        call([*py, SRC/'recount.py'])
     print('PASS integer calculations',flush=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--second-pass',action='store_true')
+    parser.add_argument('--lean-llvm',type=Path,
+                        help='Windows Lean distribution root with bin/clang.exe and lib/')
+    opts = parser.parse_args()
+    verify(opts.lean_llvm, opts.second_pass)
 
 
 if __name__=='__main__':

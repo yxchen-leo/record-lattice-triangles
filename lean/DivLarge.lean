@@ -1,5 +1,8 @@
-import DivSigma
+module
 
+public import DivSigma
+
+@[expose] public section
 /-! A large prime p can be replaced by the largest smaller multiple of j.
    Constants are the three exact divisor sums, before and after. -/
 

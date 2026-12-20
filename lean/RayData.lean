@@ -1,14 +1,17 @@
-import Mathlib.Data.Nat.Pairing
-import Mathlib.Data.Nat.Dist
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.List.Sort
-import Mathlib.Data.Finset.Card
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Tactic.IntervalCases
-import Mathlib.Data.Nat.GCD.Basic
+module
 
+public import Mathlib.Data.Nat.Pairing
+public import Mathlib.Data.Nat.Dist
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.List.Sort
+public import Mathlib.Data.Finset.Card
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Tactic.IntervalCases
+public import Mathlib.Data.Nat.GCD.Basic
+
+@[expose] public section
 /-! Data from the determinant enumeration of @para1lel, adapted for
 the standalone project. See NOTICE for source and license. -/
 namespace A372916Box

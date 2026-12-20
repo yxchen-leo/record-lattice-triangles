@@ -1,7 +1,10 @@
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
-import Mathlib.Algebra.Order.Ring.Abs
+module
 
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+public import Mathlib.Algebra.Order.Ring.Abs
+
+@[expose] public section
 /-! A coordinate lemma for integral triangles of area equal to the box side.
     The proof uses only the upper bound on twice the area. -/
 

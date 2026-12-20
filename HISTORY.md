@@ -1,5 +1,11 @@
 # History and related work
 
+## Repository release v1.1.0 · 20 December 2026
+
+The revised paper gives an explicit family proving $T(n)\ge n$ for $n\ge2$ and states the separate conditions on geometric counts, the finite comparison and the weight estimate. It distinguishes the strict comparison in Theorem 1.2 from the earlier weak reduction. The constants, four exceptional comparisons and conclusions of the paper are unchanged.
+
+The [Lean project](lean/README.md) now uses Lean 4.35.0. It proves infinitude, the correspondence of ranks, the exact reduction to records at indices at least 106, and the deduction of both formulations from the strict comparison. It preserves strictness through both branches of the conditional proof. Shared ray and arithmetic data are defined once within the proof project. The independent comparison file has 31 targets. [Two additional programs](computations/README.md) check the alternative sieve by column counts and recount the initial 666 positive rows by determinant rays.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 Restore the complete strict inequality for the second sieve and the lattice index in GitHub math. Clarify the counting convention and the scope of the Lean implication. The manuscript and proof sources are unchanged from v1.0.0.
@@ -30,9 +36,18 @@ lattice of index $2n$ under a box constraint.
   records a search through 10,000 by AmitPinchasi.
 * [PR 311866](https://github.com/lefttosolve2/open-math-agents/pull/311866)
   by yxchen-leo contains a Lean verification of the finite table required
-  in the first step. An earlier submission by mjkang-estrella for that
+  in the first step. It merged on 20 December 2026. An earlier submission by mjkang-estrella for that
   step also appeared in the site's queue (receipt 105818). No priority
   claim is made for the table or its formal verification.
+
+* [PR 312541](https://github.com/lefttosolve2/open-math-agents/pull/312541)
+  by yxchen-leo splits the remaining comparison into four inputs. It
+  merged on 20 December 2026. That merge accepts the reduction. The
+  fourth input has a local arithmetic proof in this repository.
+* [PR 328123](https://github.com/lefttosolve2/open-math-agents/pull/328123)
+  by survexman is a separate submission for the fourth input, made
+  after the initial release of this project. Its live status is on
+  GitHub. The proof here does not import that submission.
 
 The problem statements, proof searches and publication records were
 reviewed on 18 December 2026. Searches for the two OEIS identifiers,

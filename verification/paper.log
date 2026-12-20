@@ -1,8 +1,27 @@
-Tectonic 0.17.0+20260731
-SOURCE_DATE_EPOCH=1797552000
-python -B scripts/build_paper.py --cached
-PASS tectonic RecordLatticeTriangles.pdf (143091 bytes)
+PASS tectonic RecordLatticeTriangles.pdf (168064 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-The standalone rebuild and the tracked PDF have identical bytes.
-13 pages rendered and inspected. Title and author metadata checked.
-SHA-256 40547677b4ad302812d9db59cd6581f0a7d1b7787d60b49170415db72d4d616c
+PASS tectonic RecordLatticeTriangles.pdf (168064 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PASS rebuilt the manuscript from a fresh ZIP extraction
+ZIP RecordLatticeTriangles-arXiv.zip 61 files SHA256 4ac4474f95b66f67579e8820739e622b81d14393ac504036613273c2fab3544f
+
+Layout check using Poppler
+US Letter, 17 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  28.58  28.40  48.15  25.40
+02  28.58  28.40  27.52  37.57
+03  28.75  28.40  27.52  34.75
+04  28.58  28.58  27.52  41.80
+05  28.58  28.40  27.52  35.98
+06  28.75  28.40  27.52  43.22
+07  28.58  28.40  27.52  32.28
+08  28.58  28.40  27.52  36.16
+09  28.58  28.40  27.52  51.33
+10  28.75  28.40  27.52  43.57
+11  28.58  28.58  27.52  35.63
+12  28.58  28.40  27.52  43.92
+13  28.75  28.75  27.52  38.28
+14  28.58  28.40  27.52  31.75
+15  28.58  28.40  27.52  58.38
+16  28.58  28.40  27.52  41.27
+17  28.75  28.75  27.52  109.54
+All page margins passed, including the running heads and page numbers.

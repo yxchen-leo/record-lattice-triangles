@@ -1,18 +1,43 @@
 {
- "challenge_module": "Challenge",
- "solution_module": "Solution",
- "theorem_names": [
-  "RecordTriangleClaim.box",
-  "RecordTriangleClaim.gram",
-  "RecordTriangleClaim.initialTable",
-  "RecordTriangleClaim.initialRecords",
-  "RecordTriangleClaim.divisorReplacement",
-  "RecordTriangleClaim.conditionalRecords"
- ],
- "definition_names": [],
- "permitted_axioms": [
-  "propext",
-  "Quot.sound",
-  "Classical.choice"
- ]
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RecordTriangleClaim.box",
+    "RecordTriangleClaim.gram",
+    "RecordTriangleClaim.initialTable",
+    "RecordTriangleClaim.initialRecords",
+    "RecordTriangleClaim.divisorReplacement",
+    "RecordTriangleClaim.conditionalRecords",
+    "LatticeTriangles.projection_interval",
+    "LatticeTriangles.thin_lengths",
+    "LatticeTriangles.count_lower",
+    "LatticeTriangles.records_infinite",
+    "LatticeTriangles.nth_strictMono",
+    "LatticeTriangles.nth_record",
+    "LatticeTriangles.nth_rank",
+    "LatticeTriangles.nth_inverse",
+    "LatticeTriangles.indexed_iff",
+    "OMA.R_oeis_a372916_R1.grid_eq_ray",
+    "OMA.R_oeis_a372916_R1.grid_records",
+    "OMA.R_oeis_a372916_R1.grid_rank",
+    "OMA.R_oeis_a372916_R1.fifth",
+    "OMA.R_oeis_a372916_R1.thirty_second",
+    "OMA.R_oeis_a372916_R1.past_prefix",
+    "OMA.R_oeis_a372916_R1.tail_iff",
+    "OMA.R_oeis_a372916_R1.from_comparison",
+    "OMA.R_oeis_a372916_R1_H2_R1.scale_gain",
+    "OMA.R_oeis_a372916_R1_H2_R1.compare_counts",
+    "OMA.R_oeis_a372916_R1_H2_R1.finite_strict",
+    "LatticeTriangles.strict_transfer",
+    "LatticeTriangles.original_of_strict",
+    "LatticeTriangles.indexed_of_strict",
+    "LatticeTriangles.strict_conditional",
+    "LatticeTriangles.conditional_indexed"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

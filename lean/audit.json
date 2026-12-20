@@ -1,0 +1,369 @@
+{
+  "modules": [
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib.Data.Nat.Pairing",
+        "Mathlib.Data.Nat.Dist",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.List.Sort",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Data.Nat.GCD.Basic",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.NumberTheory.Divisors",
+        "Mathlib.Data.Nat.PrimeFin",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Data.Nat.Nth",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Algebra.Order.Ring.Abs"
+      ]
+    },
+    {
+      "module": "DirectionGram",
+      "imports": [
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.Positivity"
+      ]
+    },
+    {
+      "module": "DivData",
+      "imports": [
+        "Mathlib.NumberTheory.Divisors"
+      ]
+    },
+    {
+      "module": "RayData",
+      "imports": [
+        "Mathlib.Data.Nat.Pairing",
+        "Mathlib.Data.Nat.Dist",
+        "Mathlib.Data.Int.GCD",
+        "Mathlib.Data.List.Sort",
+        "Mathlib.Data.Finset.Card",
+        "Mathlib.Tactic.LinearCombination",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Tactic.IntervalCases",
+        "Mathlib.Data.Nat.GCD.Basic"
+      ]
+    },
+    {
+      "module": "LongEdge",
+      "imports": [
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Algebra.Order.Ring.Abs"
+      ]
+    },
+    {
+      "module": "DivSigma",
+      "imports": [
+        "DivData",
+        "Mathlib.NumberTheory.ArithmeticFunction.Misc",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "GridSpec",
+      "imports": [
+        "RayData",
+        "Mathlib.Data.Fintype.Prod",
+        "Mathlib.Data.Fintype.Basic",
+        "Mathlib.Data.Finset.Prod"
+      ]
+    },
+    {
+      "module": "RangeSpec",
+      "imports": [
+        "RayData",
+        "DivData",
+        "Mathlib.NumberTheory.Divisors",
+        "Mathlib.Data.Nat.PrimeFin",
+        "Mathlib.Data.Finset.Prod",
+        "Mathlib.Basic.Real.Basic",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "RayCount",
+      "imports": [
+        "RayData"
+      ]
+    },
+    {
+      "module": "DivLarge",
+      "imports": [
+        "DivSigma"
+      ]
+    },
+    {
+      "module": "DivTree",
+      "imports": [
+        "DivSigma"
+      ]
+    },
+    {
+      "module": "GridToRay",
+      "imports": [
+        "GridSpec",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Data.Int.ModEq"
+      ]
+    },
+    {
+      "module": "Sequence",
+      "imports": [
+        "GridSpec",
+        "Mathlib.Data.Nat.Nth",
+        "Mathlib.Data.Finset.Max",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "RayTable",
+      "imports": [
+        "RayCount"
+      ]
+    },
+    {
+      "module": "DivTree2",
+      "imports": [
+        "DivTree"
+      ]
+    },
+    {
+      "module": "DivTree3",
+      "imports": [
+        "DivTree"
+      ]
+    },
+    {
+      "module": "DivTree6",
+      "imports": [
+        "DivTree"
+      ]
+    },
+    {
+      "module": "AssembleRecords",
+      "imports": [
+        "GridToRay",
+        "RayTable",
+        "Sequence"
+      ]
+    },
+    {
+      "module": "DivResult",
+      "imports": [
+        "DivLarge",
+        "DivTree2",
+        "DivTree3",
+        "DivTree6"
+      ]
+    },
+    {
+      "module": "RangeBridge",
+      "imports": [
+        "RangeSpec",
+        "AssembleRecords"
+      ]
+    },
+    {
+      "module": "RecordResults",
+      "imports": [
+        "DivResult",
+        "RangeBridge",
+        "RayTable",
+        "LongEdge",
+        "DirectionGram"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "RecordResults"
+      ]
+    },
+    {
+      "module": "Audit",
+      "imports": [
+        "Solution"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "OMA.R_oeis_a372916_R1.grid_nth",
+    "OMA.R_oeis_a372916_R1.assemble_records",
+    "LatticeTriangles.short_coefficients",
+    "LatticeDivisors.prime_step",
+    "LatticeDivisors.replacement",
+    "LatticeDivisors.geometric_eq",
+    "LatticeDivisors.sigma_value",
+    "LatticeDivisors.S_value",
+    "LatticeDivisors.S_prime_mul",
+    "LatticeDivisors.pass",
+    "LatticeDivisors.terminal",
+    "LatticeDivisors.branch",
+    "LatticeDivisors.sound",
+    "LatticeDivisors.available_smooth",
+    "LatticeDivisors.cover2",
+    "LatticeDivisors.cover3",
+    "LatticeDivisors.cover6",
+    "LatticeTriangles.box_of_longest",
+    "OMA.R_oeis_a372916_R1_H2_R1.asymptotic_strict",
+    "OMA.R_oeis_a372916_R1_H2_R1.strict",
+    "OMA.R_oeis_a372916_R1_H2_R1.weaken",
+    "OMA.R_oeis_a372916_R1_H2_R1.main",
+    "A372916Box.mass_eq",
+    "A372916Box.push_ok",
+    "A372916Box.cp_lt",
+    "A372916Box.cp_inj",
+    "A372916Box.scramble_inj",
+    "A372916Box.tag_eq",
+    "A372916Box.tag_swap",
+    "A372916Box.tag_last",
+    "A372916Box.tag_tail",
+    "A372916Box.tag_perm",
+    "A372916Box.label_triple",
+    "A372916Box.triple_eq",
+    "A372916Box.line_iff",
+    "A372916Box.ray_iff",
+    "A372916Box.mem_raw",
+    "A372916Box.pivot_sig",
+    "A372916Box.forward",
+    "A372916Box.orient",
+    "A372916Box.image_raw",
+    "A372916Box.label_inj",
+    "A372916Box.spec_congr",
+    "A372916Box.spec_loop",
+    "A372916Box.spec_test",
+    "A372916Box.spec_record",
+    "A372916Box.spec_visit",
+    "A372916Box.rtag_eq",
+    "A372916Box.spec_block0",
+    "A372916Box.spec_block",
+    "A372916Box.spec_row",
+    "A372916Box.tree_semantics",
+    "A372916Box.all_sizes",
+    "A372916Box.countSmall",
+    "A372916Box.count6",
+    "A372916Box.count7",
+    "A372916Box.count8",
+    "A372916Box.count9",
+    "A372916Box.count10",
+    "A372916Box.count11",
+    "A372916Box.count12",
+    "A372916Box.count13",
+    "A372916Box.count14",
+    "A372916Box.count15",
+    "A372916Box.count16",
+    "A372916Box.count17",
+    "A372916Box.count18",
+    "A372916Box.count19",
+    "A372916Box.count20",
+    "A372916Box.count21",
+    "A372916Box.count22",
+    "A372916Box.count23",
+    "A372916Box.count24",
+    "A372916Box.count25",
+    "A372916Box.count26",
+    "A372916Box.count27",
+    "A372916Box.count28",
+    "A372916Box.count29",
+    "A372916Box.count30",
+    "A372916Box.count31",
+    "A372916Box.count32",
+    "A372916Box.count33",
+    "A372916Box.count34",
+    "A372916Box.count35",
+    "A372916Box.count36",
+    "A372916Box.count37",
+    "A372916Box.count38",
+    "A372916Box.count39",
+    "A372916Box.count40",
+    "A372916Box.count41",
+    "A372916Box.count42",
+    "A372916Box.count43",
+    "A372916Box.count44",
+    "A372916Box.count45",
+    "A372916Box.count46",
+    "A372916Box.count47",
+    "A372916Box.count48",
+    "A372916Box.count49",
+    "A372916Box.count50",
+    "A372916Box.count51",
+    "A372916Box.count52",
+    "A372916Box.count53",
+    "A372916Box.count54",
+    "A372916Box.count55",
+    "A372916Box.count56",
+    "A372916Box.count57",
+    "A372916Box.count58",
+    "A372916Box.count59",
+    "A372916Box.count60",
+    "A372916Box.count61",
+    "A372916Box.count62",
+    "A372916Box.count63",
+    "A372916Box.count64",
+    "A372916Box.count65",
+    "A372916Box.count66",
+    "A372916Box.count67",
+    "A372916Box.count68",
+    "A372916Box.count69",
+    "A372916Box.count70",
+    "A372916Box.count71",
+    "A372916Box.count72",
+    "A372916Box.count73",
+    "A372916Box.count74",
+    "A372916Box.count75",
+    "A372916Box.count76",
+    "A372916Box.count77",
+    "A372916Box.count78",
+    "A372916Box.count79",
+    "A372916Box.count80",
+    "A372916Box.count81",
+    "A372916Box.count82",
+    "A372916Box.count83",
+    "A372916Box.count84",
+    "A372916Box.count85",
+    "A372916Box.count86",
+    "A372916Box.count87",
+    "A372916Box.count88",
+    "A372916Box.count89",
+    "A372916Box.count90",
+    "A372916Box.count91",
+    "A372916Box.count92",
+    "A372916Box.count93",
+    "A372916Box.count94",
+    "A372916Box.count95",
+    "A372916Box.count96",
+    "A372916Box.count97",
+    "A372916Box.count98",
+    "A372916Box.count99",
+    "A372916Box.count100",
+    "A372916Box.count101",
+    "A372916Box.count102",
+    "A372916Box.count103",
+    "A372916Box.count104",
+    "A372916Box.count105",
+    "A372916Box.initial_table",
+    "A372916Box.initial_records",
+    "LatticeTriangles.finite_table",
+    "LatticeTriangles.arithmetic",
+    "LatticeTriangles.earlier_grid",
+    "LatticeTriangles.comparison",
+    "LatticeTriangles.conditional",
+    "LatticeTriangles.determinant",
+    "LatticeTriangles.family_sum",
+    "LatticeTriangles.prior_eq_count",
+    "LatticeTriangles.coprime_six"
+  ]
+}

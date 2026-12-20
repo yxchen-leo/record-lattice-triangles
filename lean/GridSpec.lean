@@ -1,8 +1,11 @@
-import RayData
-import Mathlib.Data.Fintype.Prod
-import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Finset.Prod
+module
 
+public import RayData
+public import Mathlib.Data.Fintype.Prod
+public import Mathlib.Data.Fintype.Basic
+public import Mathlib.Data.Finset.Prod
+
+@[expose] public section
 /-!
 Coordinate definitions adapted from AlfredMelson's A372916 Lean statement,
 Apache-2.0. See NOTICE. The original proof placeholder is excluded.
@@ -42,5 +45,10 @@ def RecordConjectures : Prop :=
     IsRecord 5 ∧ priorRecordCount 5 = 4 ∧
       (∀ n, IsRecord n → ((¬ 2 ∣ n ∧ ¬ 3 ∣ n) ↔ n = 5)) ∧
       (∀ n, IsRecord n → 32 ≤ priorRecordCount n → 6 ∣ n)
+
+/-- The strict comparison of the paper, stated directly on the grid. -/
+def StrictComparison : Prop :=
+  ∀ n, 106 ≤ n → ¬ 6 ∣ n →
+    ∃ m : ℕ, 0 < m ∧ m < n ∧ 6 ∣ m ∧ triangleCount n < triangleCount m
 
 end OMA.S_oeis_a372916

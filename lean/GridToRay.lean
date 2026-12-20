@@ -1,8 +1,11 @@
-import GridSpec
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.NormNum
-import Mathlib.Data.Int.ModEq
+module
 
+public import GridSpec
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Data.Int.ModEq
+
+@[expose] public section
 /-!
 Adapted from para1lel's reduction, Apache-2.0. The conclusion names the
 ray enumeration in RayData and is public here. The proof is the original
@@ -85,7 +88,7 @@ private lemma anchored (a b c : GridPoint n)
       unfold q y Nat.dist; omega
     rcases hor with ⟨h₁,h₂⟩ | ⟨h₁,h₂⟩ <;> rcases ver with ⟨h₃,h₄⟩ | ⟨h₃,h₄⟩ <;>
       rw [h₁,h₂,h₃,h₄]
-    all_goals first | rfl | (rw [← Int.natAbs_neg]; congr 1; ring1) | (congr 1; ring1)
+    all_goals first | (rw [← Int.natAbs_neg]; congr 1; ring1) | (congr 1; ring1)
   · have h₁ : b.1.val.dist c.1.val = p.dist x := by unfold p x Nat.dist; omega
     have h₂ : b.2.val.dist c.2.val = q.dist y := by unfold q y Nat.dist; omega
     unfold triangleSignature squaredLength

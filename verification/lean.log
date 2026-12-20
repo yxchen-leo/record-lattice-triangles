@@ -1,50 +1,236 @@
-Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
-PINNED 9 Git revisions including Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
-COMPILE RayData
-COMPILE RayCount
-COMPILE RayTable
-COMPILE GridSpec
-COMPILE GridToRay
-COMPILE AssembleRecords
-COMPILE LongEdge
-COMPILE DirectionGram
-COMPILE DivSigma
-COMPILE DivTree
-COMPILE DivTree2
-COMPILE DivTree3
-COMPILE DivTree6
-COMPILE DivLarge
-COMPILE DivResult
-COMPILE RangeSpec
-COMPILE RangeBridge
-COMPILE RecordResults
-COMPILE Challenge
-COMPILE Solution
-COMPILE Audit
-AXIOMS RecordTriangleClaim.box Classical.choice Quot.sound propext
-AXIOMS RecordTriangleClaim.gram Classical.choice Quot.sound propext
-AXIOMS RecordTriangleClaim.initialTable Classical.choice Quot.sound propext
-AXIOMS RecordTriangleClaim.initialRecords Classical.choice Quot.sound propext
-AXIOMS RecordTriangleClaim.divisorReplacement Classical.choice Quot.sound propext
-AXIOMS RecordTriangleClaim.conditionalRecords Classical.choice Quot.sound propext
-AXIOMS LatticeTriangles.thin_lengths Classical.choice Quot.sound propext
-AXIOMS LatticeTriangles.projection_interval Classical.choice Quot.sound propext
-AXIOMS OMA.R_oeis_a372916_R1.grid_eq_ray Classical.choice Quot.sound propext
-AXIOMS A372916Box.all_sizes Classical.choice Quot.sound propext
-AXIOMS LatticeTriangles.finite_table Classical.choice Quot.sound propext
-AXIOMS LatticeDivisors.sound Classical.choice Quot.sound propext
-AXIOMS LatticeDivisors.cover2 Classical.choice Quot.sound propext
-AXIOMS LatticeDivisors.cover3 Classical.choice Quot.sound propext
-AXIOMS LatticeDivisors.cover6 Classical.choice Quot.sound propext
-AXIOMS LatticeDivisors.prime_step Classical.choice Quot.sound propext
-AXIOMS LatticeDivisors.replacement Classical.choice Quot.sound propext
-AXIOMS OMA.R_oeis_a372916_R1_H2_R1.main Classical.choice Quot.sound propext
-AXIOMS LatticeTriangles.comparison Classical.choice Quot.sound propext
-MATCH RecordTriangleClaim.box
-MATCH RecordTriangleClaim.gram
-MATCH RecordTriangleClaim.initialTable
-MATCH RecordTriangleClaim.initialRecords
-MATCH RecordTriangleClaim.divisorReplacement
-MATCH RecordTriangleClaim.conditionalRecords
-REPLAY leanchecker -v --fresh Audit
-PASS fresh replay including the solution and its dependency closure
+Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
+PIN mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
+PIN plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
+PIN LeanSearchClient d6b4c7be5be75ec4917c873ac50c756dc1436372
+PIN importGraph a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93
+PIN proofwidgets df72b022e558978a1c50264cfc4d7fec86fa8e04
+PIN aesop 4a174c490d8707121c4a9290800489f105d85e07
+PIN Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
+PIN batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
+PIN Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+BUILD Challenge
+Challenge contains intentional placeholders outside the proof graph.
+BUILD DirectionGram
+BUILD DivData
+BUILD RayData
+BUILD LongEdge
+BUILD DivSigma
+BUILD GridSpec
+BUILD RangeSpec
+BUILD RayCount
+BUILD DivLarge
+BUILD DivTree
+BUILD GridToRay
+BUILD Sequence
+BUILD RayTable
+BUILD DivTree2
+BUILD DivTree3
+BUILD DivTree6
+BUILD AssembleRecords
+BUILD DivResult
+BUILD RangeBridge
+BUILD RecordResults
+BUILD Solution
+BUILD Audit
+AXIOMS RecordTriangleClaim.box [Classical.choice, Quot.sound, propext]
+AXIOMS RecordTriangleClaim.gram [Classical.choice, Quot.sound, propext]
+AXIOMS RecordTriangleClaim.initialTable [Classical.choice, Quot.sound, propext]
+AXIOMS RecordTriangleClaim.initialRecords [Classical.choice, Quot.sound, propext]
+AXIOMS RecordTriangleClaim.divisorReplacement [Classical.choice, Quot.sound, propext]
+AXIOMS RecordTriangleClaim.conditionalRecords [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.projection_interval [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.thin_lengths [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.count_lower [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.records_infinite [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.nth_strictMono [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.nth_record [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.nth_rank [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.nth_inverse [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.indexed_iff [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.grid_eq_ray [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.grid_records [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.grid_rank [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.fifth [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.thirty_second [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.past_prefix [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.tail_iff [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.from_comparison [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.scale_gain [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.compare_counts [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.finite_strict [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.strict_transfer [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.original_of_strict [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.indexed_of_strict [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.strict_conditional [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.conditional_indexed [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.grid_nth [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.assemble_records [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.short_coefficients [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.prime_step [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.replacement [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.geometric_eq [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.sigma_value [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.S_value [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.S_prime_mul [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.pass [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.terminal [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.branch [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.sound [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.available_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.cover2 [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.cover3 [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeDivisors.cover6 [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.box_of_longest [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.asymptotic_strict [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.strict [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.weaken [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1_H2_R1.main [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.mass_eq [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.push_ok [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.cp_lt [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.cp_inj [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.scramble_inj [propext]
+AXIOMS A372916Box.tag_eq [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.tag_swap [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.tag_last [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.tag_tail [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.tag_perm [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.label_triple [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.triple_eq [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.line_iff [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.ray_iff [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.mem_raw [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.pivot_sig [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.forward [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.orient [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.image_raw [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.label_inj [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.spec_congr [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.spec_loop [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.spec_test [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.spec_record [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.spec_visit [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.rtag_eq [Quot.sound, propext]
+AXIOMS A372916Box.spec_block0 [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.spec_block [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.spec_row [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.tree_semantics [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.all_sizes [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.countSmall [propext]
+AXIOMS A372916Box.count6 [propext]
+AXIOMS A372916Box.count7 [propext]
+AXIOMS A372916Box.count8 [propext]
+AXIOMS A372916Box.count9 [propext]
+AXIOMS A372916Box.count10 [propext]
+AXIOMS A372916Box.count11 [propext]
+AXIOMS A372916Box.count12 [propext]
+AXIOMS A372916Box.count13 [propext]
+AXIOMS A372916Box.count14 [propext]
+AXIOMS A372916Box.count15 [propext]
+AXIOMS A372916Box.count16 [propext]
+AXIOMS A372916Box.count17 [propext]
+AXIOMS A372916Box.count18 [propext]
+AXIOMS A372916Box.count19 [propext]
+AXIOMS A372916Box.count20 [propext]
+AXIOMS A372916Box.count21 [propext]
+AXIOMS A372916Box.count22 [propext]
+AXIOMS A372916Box.count23 [propext]
+AXIOMS A372916Box.count24 [propext]
+AXIOMS A372916Box.count25 [propext]
+AXIOMS A372916Box.count26 [propext]
+AXIOMS A372916Box.count27 [propext]
+AXIOMS A372916Box.count28 [propext]
+AXIOMS A372916Box.count29 [propext]
+AXIOMS A372916Box.count30 [propext]
+AXIOMS A372916Box.count31 [propext]
+AXIOMS A372916Box.count32 [propext]
+AXIOMS A372916Box.count33 [propext]
+AXIOMS A372916Box.count34 [propext]
+AXIOMS A372916Box.count35 [propext]
+AXIOMS A372916Box.count36 [propext]
+AXIOMS A372916Box.count37 [propext]
+AXIOMS A372916Box.count38 [propext]
+AXIOMS A372916Box.count39 [propext]
+AXIOMS A372916Box.count40 [propext]
+AXIOMS A372916Box.count41 [propext]
+AXIOMS A372916Box.count42 [propext]
+AXIOMS A372916Box.count43 [propext]
+AXIOMS A372916Box.count44 [propext]
+AXIOMS A372916Box.count45 [propext]
+AXIOMS A372916Box.count46 [propext]
+AXIOMS A372916Box.count47 [propext]
+AXIOMS A372916Box.count48 [propext]
+AXIOMS A372916Box.count49 [propext]
+AXIOMS A372916Box.count50 [propext]
+AXIOMS A372916Box.count51 [propext]
+AXIOMS A372916Box.count52 [propext]
+AXIOMS A372916Box.count53 [propext]
+AXIOMS A372916Box.count54 [propext]
+AXIOMS A372916Box.count55 [propext]
+AXIOMS A372916Box.count56 [propext]
+AXIOMS A372916Box.count57 [propext]
+AXIOMS A372916Box.count58 [propext]
+AXIOMS A372916Box.count59 [propext]
+AXIOMS A372916Box.count60 [propext]
+AXIOMS A372916Box.count61 [propext]
+AXIOMS A372916Box.count62 [propext]
+AXIOMS A372916Box.count63 [propext]
+AXIOMS A372916Box.count64 [propext]
+AXIOMS A372916Box.count65 [propext]
+AXIOMS A372916Box.count66 [propext]
+AXIOMS A372916Box.count67 [propext]
+AXIOMS A372916Box.count68 [propext]
+AXIOMS A372916Box.count69 [propext]
+AXIOMS A372916Box.count70 [propext]
+AXIOMS A372916Box.count71 [propext]
+AXIOMS A372916Box.count72 [propext]
+AXIOMS A372916Box.count73 [propext]
+AXIOMS A372916Box.count74 [propext]
+AXIOMS A372916Box.count75 [propext]
+AXIOMS A372916Box.count76 [propext]
+AXIOMS A372916Box.count77 [propext]
+AXIOMS A372916Box.count78 [propext]
+AXIOMS A372916Box.count79 [propext]
+AXIOMS A372916Box.count80 [propext]
+AXIOMS A372916Box.count81 [propext]
+AXIOMS A372916Box.count82 [propext]
+AXIOMS A372916Box.count83 [propext]
+AXIOMS A372916Box.count84 [propext]
+AXIOMS A372916Box.count85 [propext]
+AXIOMS A372916Box.count86 [propext]
+AXIOMS A372916Box.count87 [propext]
+AXIOMS A372916Box.count88 [propext]
+AXIOMS A372916Box.count89 [propext]
+AXIOMS A372916Box.count90 [propext]
+AXIOMS A372916Box.count91 [propext]
+AXIOMS A372916Box.count92 [propext]
+AXIOMS A372916Box.count93 [propext]
+AXIOMS A372916Box.count94 [propext]
+AXIOMS A372916Box.count95 [propext]
+AXIOMS A372916Box.count96 [propext]
+AXIOMS A372916Box.count97 [propext]
+AXIOMS A372916Box.count98 [propext]
+AXIOMS A372916Box.count99 [propext]
+AXIOMS A372916Box.count100 [propext]
+AXIOMS A372916Box.count101 [propext]
+AXIOMS A372916Box.count102 [propext]
+AXIOMS A372916Box.count103 [propext]
+AXIOMS A372916Box.count104 [propext]
+AXIOMS A372916Box.count105 [propext]
+AXIOMS A372916Box.initial_table [Classical.choice, Quot.sound, propext]
+AXIOMS A372916Box.initial_records [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.finite_table [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.arithmetic [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.earlier_grid [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.comparison [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.conditional [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.determinant [propext]
+AXIOMS LatticeTriangles.family_sum [Quot.sound, propext]
+AXIOMS LatticeTriangles.prior_eq_count [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.coprime_six [Classical.choice, Quot.sound, propext]
+EXPORT Challenge with dependencies
+EXPORT Solution with dependencies
+Lake.Check matched 31 statements and checked 196 theorem dependencies.
+REPLAY exported solution in an empty kernel environment
+Lean default kernel accepts the solution
+PASS 23 fresh builds, 196 axiom reports, 31 statement comparisons and kernel replay.

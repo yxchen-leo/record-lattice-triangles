@@ -1,8 +1,11 @@
-import DivLarge
-import DivTree2
-import DivTree3
-import DivTree6
+module
 
+public import DivLarge
+public import DivTree2
+public import DivTree3
+public import DivTree6
+
+@[expose] public section
 namespace LatticeDivisors
 
 private lemma by_class {n b j : ℕ} (hn : 5000000 ≤ n)

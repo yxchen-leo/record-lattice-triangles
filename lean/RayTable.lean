@@ -1,5 +1,8 @@
-import RayCount
+module
 
+public import RayCount
+
+@[expose] public section
 namespace A372916Box
 
 set_option maxRecDepth 100000 in

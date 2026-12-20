@@ -17,12 +17,16 @@ https://github.com/lefttosolve2/open-math-agents
 The original Lean contributions are available under Apache-2.0. AlfredMelson
 contributed the problem statement (PR 111678). The reduction by para1lel
 (PR 297652) supplies the ray parametrization, table and record argument.
-GridSpec, GridToRay, RayData and AssembleRecords contain adaptations. The
+GridSpec, GridToRay, RayData, AssembleRecords and Challenge contain
+adaptations. Sequence and RecordResults add proofs about the sequence
+and the strict comparison. The
 standalone development changes imports, splits definitions and arguments,
 exposes intermediate results and removes the original problem placeholder.
 The finite proof in PR 311866 was contributed by yxchen-leo and is adapted
-in RayCount and RayTable. See verification/provenance.json for source links.
-The upstream NOTICE is reproduced in docs/left-to-solve-notice.txt.
+in RayCount and RayTable. The second reduction in PR 312541 by the
+same contributor is adapted in RangeSpec and RangeBridge. See
+verification/provenance.json for source links.
+The upstream NOTICE is reproduced in lean/UPSTREAM-NOTICE.txt.
 
 The original conjectures and numerical sequences are due to Felix Huber.
 https://oeis.org/A372915
@@ -38,5 +42,6 @@ Verification and build tools include code reused or adapted from
 Chen Yanxi, powers-of-two-traces and planar-cosine-sums, Apache-2.0.
 https://github.com/yxchen-leo/powers-of-two-traces
 https://github.com/yxchen-leo/planar-cosine-sums
+https://github.com/yxchen-leo/trace-tilting-inequality/tree/v1.1.0
 The computation driver, Lean configuration and TeX packaging target this
 project. The external dependencies retain their respective licenses.

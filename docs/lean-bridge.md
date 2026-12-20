@@ -1,36 +1,22 @@
 # From the paper to the Lean statements
 
-The formal target [RecordConjectures](../lean/GridSpec.lean) uses points
-of the integer grid with both coordinates between $0$ and $n$, inclusive.
-It counts distinct sorted triples of squared side lengths with absolute
-determinant $2n$. The sign of the determinant disappears and the three
-side lengths specify the ordinary congruence class. The number of
-earlier strict records is one less than the position of a record.
-This accounts for the cutoffs 4 and 32 in the formal target.
+## The original question and the catalogue
 
-[GridToRay](../lean/GridToRay.lean) and [AssembleRecords](../lean/AssembleRecords.lean)
-adapt the existing Left to Solve reduction. Its first step is the
-initial table for $6\le n\le105$. Its second step asks for a comparison
-with an earlier multiple of six for $n\ge106$ and $6\nmid n$.
-The paper proves a strict comparison. The original target only needs a
-weak comparison.
+[OEIS A372915](https://oeis.org/A372915) counts unlabelled triangles of area $n$ in a square of side $n$ on the integer grid. Its example at $n=4$ and its coordinate enumeration use five possible coordinates on each axis. At $n=0$ the count is zero, and $T(1)=0$, $T(2)=2$, $T(4)=9$. A grid with only $n$ points along each axis could not give $T(2)=2$.
 
-## Six checked declarations
+The [catalogue formulation](https://github.com/lefttosolve2/open-math-agents/pull/111678) takes ordered triples, imposes $n>0$ and absolute determinant $2n$, and counts the image under the sorted triple of squared side lengths. Reordering and reflection leave this triple unchanged. Conversely, equality of the sorted triples gives the same three side lengths and thus ordinary congruence. This last identification uses the side-side-side criterion in the paper. The formal count in [GridSpec](../lean/GridSpec.lean) uses signatures directly.
 
-Each short name below has prefix `RecordTriangleClaim.` in
-[Solution](../lean/Solution.lean). The implementation also checks the
-auxiliary declarations listed in [Audit](../lean/Audit.lean).
+[OEIS A372916](https://oeis.org/A372916) indexes strict records starting at position 1. A tie is not a record, so the first two are $0,2$ and the fifth is $5$. A record with $j$ earlier records is at position $j+1$. In [Sequence](../lean/Sequence.lean), the triangles with vertices $(0,0),(2,0),(j+1,n)$ for $0\le j\lt n$ prove unboundedness for $n\ge2$. The proof of `indexed_iff` then works in both directions without assuming that the sequence has a term at every rank. The cutoff at position 33 means at least 32 **earlier** records.
 
-| Name | Content | Proof |
-| --- | --- | --- |
-| `box` | Coordinate inequalities for the longest edge | [LongEdge](../lean/LongEdge.lean) |
-| `gram` | Short-vector coefficient bound when the Gram matrix satisfies the stated inequalities | [DirectionGram](../lean/DirectionGram.lean) |
-| `initialTable` | All determinant counts through 105, including 0 | [RayCount](../lean/RayCount.lean), [RayTable](../lean/RayTable.lean) |
-| `initialRecords` | Exact record list through 105 | [RayTable](../lean/RayTable.lean) |
-| `divisorReplacement` | Integer witnesses and factor $53/50$ for all $n\ge5{,}000{,}000$ missing six | [DivResult](../lean/DivResult.lean) |
-| `conditionalRecords` | The two record assertions given H1, H2 and H3 below | [RecordResults](../lean/RecordResults.lean) |
+## First reduction
 
-The second step of the original reduction is split again in
+[GridToRay](../lean/GridToRay.lean) proves equality of the grid and ray counts at all indices. The [first reduction](https://github.com/lefttosolve2/open-math-agents/pull/297652) asks for the table from 6 through 105 and a weak comparison with an earlier multiple of six for $n\ge106$ with $6\nmid n$. The table [proof](https://github.com/lefttosolve2/open-math-agents/pull/311866) and the direct checks before six give the 32 terms ending at 105. [AssembleRecords](../lean/AssembleRecords.lean) proves that the remaining requirement for the two conjectures is precisely divisibility of all record indices from 106 on.
+
+Theorem 1.2 gives an earlier **positive** multiple with **strictly larger** count. In [RecordResults](../lean/RecordResults.lean), `strict_transfer` uses the grid equality and weakens that comparison. Then `original_of_strict` and `indexed_of_strict` deduce both formulations. These are proved implications. Their common premise is the universal comparison, whose own derivation still needs the three inputs below.
+
+## Second reduction
+
+The [second reduction](https://github.com/lefttosolve2/open-math-agents/pull/312541) splits that comparison in
 [RangeSpec](../lean/RangeSpec.lean). In what follows, **H1 to H4 refer
 to this new split**, with namespace `OMA.R_oeis_a372916_R1_H2_R1`.
 [RangeBridge](../lean/RangeBridge.lean) proves that these four statements
@@ -92,18 +78,18 @@ The computation yields 4,166,579 comparisons and minimum slack 167 at
 $n=315$. This slack is a difference of bounds for **twice** the count.
 The direct difference of counts at 312 and 315 is 118. Section 6
 proves the desired comparison with two polygons and four direct checks.
-The extra polygon permits a uniform finite statement in Lean.
+The extra polygon permits a uniform finite statement in Lean. [columns.py](../computations/columns.py) checks the same statement by a separate column count. Both sieves are external programs.
 
 ## H3. An estimate and a ratio
 
 Write $N=5{,}000{,}000$, take $w(t)=W(2t)/\zeta(2)$ for $t>0$ and
 $w(0)=0$. For $t\ge3$ the paper proves $w(t)\ge9/10$ and bounds the
-absolute error in $2T(t)$ by $E(t)+2t(1+\log(2t))$. The error bound
+absolute error in $2T(t)$ by $E(t)+2t(1+\log(2t))$. Equation (4.2) gives this error bound. It
 increases up to $N$, and after division by $t^2$ decreases for $t\ge N$.
 At $N$ the relative bound is at most
 
 $$
- (9\cdot216\cdot55+36)/5{,}000{,}000 <1/40.
+ (9\cdot216\cdot55+36)/5{,}000{,}000 \lt 1/40.
 $$
 
 This gives the stated error $\max(N,t)^2/40$. For the ratio in H3,
@@ -129,14 +115,10 @@ ratios of finite geometric sums used in Section 5.
 [DivLarge](../lean/DivLarge.lean) handles a prime factor at least 37.
 [DivTree](../lean/DivTree.lean) proves the traversal rule used with the
 three explicit trees for smaller primes. The tree data are checked with
-kernel reduction. The arithmetic theorem supplies $n=bsv$, $k<s$, $u\mid k$,
+kernel reduction. The arithmetic theorem supplies $n=bsv$, $k\lt s$, $u\mid k$,
 $6\mid bkv$ and $53suS(bs)\le50k^2S(bu)$. Using H3, the main term at
 $m=bkv$ is at least $53/50$ times the one at $n$. The relative gain
 is at least $27/500$ in units of $n^2$, larger than the combined
 error $2/40$.
 
-The two bounds on the original count, the finite inequality and the
-uniform comparison have no Lean proofs in this version. The separate
-[Challenge](../lean/Challenge.lean) file has six specification placeholders.
-No solution module imports that file. The declared hypotheses remain
-visible in the compared theorem types.
+The solution derives the strict comparison using H1 and H2 in the finite range, and H3 together with the proved H4 in the large range. The conditional statements expose their assumptions as arguments. See the full [theorem map](theorem-map.md) and [axiom reports](../verification/lean.log).

@@ -1,9 +1,13 @@
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.Ring
+module
 
+public import DivData
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 /-! Efficient positive certificates for the divisor-sum inequality.
    No numerical table of divisor sums is taken as an assumption. -/
 
@@ -11,13 +15,6 @@ namespace LatticeDivisors
 
 open ArithmeticFunction
 open scoped ArithmeticFunction.sigma
-
-def S (a : ℕ) := ∑ d ∈ (2*a).divisors, d
-
-def Witness (n : ℕ) : Prop :=
-  ∃ b s v u k : ℕ, n = b*s*v ∧ 0 < b ∧ 0 < s ∧ 0 < v ∧ 0 < k ∧ k < s ∧
-    u ∈ ([2,3,4,6,8,16] : List ℕ) ∧ u ∣ k ∧ Nat.Coprime u n ∧
-    6 ∣ b*k*v ∧ 0 < S (b*s) ∧ 53*s*u*S (b*s) ≤ 50*k^2*S (b*u)
 
 abbrev Factors := List (ℕ × ℕ)
 

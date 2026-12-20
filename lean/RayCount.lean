@@ -1,5 +1,8 @@
-import RayData
+module
 
+public import RayData
+
+@[expose] public section
 /-! The compression of the initial enumeration. Adapted by the same author
 from the Lean contribution to Left to Solve PR 311866. -/
 namespace A372916Box
@@ -236,7 +239,7 @@ def label : List ℕ → ℕ
 
 lemma label_triple (a b c : ℕ) : label (triple a b c) = tag a b c := by
   by_cases h₁ : a ≤ b <;> by_cases h₂ : a ≤ c <;> by_cases h₃ : b ≤ c <;>
-    simp [triple, List.insertionSort, List.orderedInsert, h₁, h₂, h₃, label]
+    simp [triple, h₁, h₂, h₃, label]
   all_goals rw [tag_eq]; refine ⟨?_,?_,?_⟩ <;> ring
 
 lemma triple_eq {a b c d e f : ℕ} (h : tag a b c = tag d e f) :

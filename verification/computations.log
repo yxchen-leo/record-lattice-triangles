@@ -1,3 +1,4 @@
+RUN triangle counts
 Records through 105: 32 [0, 2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 16, 18, 21, 24, 27, 28, 30, 33, 36, 42, 48, 54, 60, 63, 66, 72, 84, 90, 96, 105]
 n=117 m=108 T(n)=9144 T(m)=9966 difference=822
 n=189 m=180 T(n)=27731 T(m)=27892 difference=161
@@ -19,4 +20,7 @@ direct check required n=567
 limit=5000000 tested=4166579 raw_sufficient=4166480 direct=4 min_gap=539 at=123
 limit=5000000 checked=4166579 witnesses=558 simple=4166517 minimum_gap=167 at=315 unresolved=0
 limit=5000000 tested=4166579 raw_sufficient=4166480 corrected=95 exceptions=[117, 189, 315, 567]
+Three-polygon check by column sums 4166579 558 4166517 167 315
+Determinant rays agree on all 666 rows for isosceles, oriented and total counts
+Records through 666 including zero 72
 PASS integer calculations

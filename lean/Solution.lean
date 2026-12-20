@@ -1,5 +1,8 @@
-import RecordResults
+module
 
+public import RecordResults
+
+@[expose] public section
 namespace RecordTriangleClaim
 
 theorem box {n a b x y : ℤ} (hn : 0 < n)

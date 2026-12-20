@@ -8,6 +8,13 @@ work, deriving and testing the lattice argument, developing the arithmetic
 comparison and growth bound, writing the Lean and numerical code, running
 checks, and preparing the manuscript and repository.
 
+For the 20 December revision Codex also assisted with the sequence and
+rank proofs, the strict comparison, the two independent calculations,
+the exposition and the correspondence between statements and sources.
+The determinant parametrization and initial table follow the credited
+work of para1lel. See [the source record](../verification/provenance.json)
+for exact inputs, including the original statement by AlfredMelson.
+
 The checks in this release were run with AI assistance. There is no claim
 of independent human verification, peer review or established publication
 priority. Two implementations of a computation still share the underlying

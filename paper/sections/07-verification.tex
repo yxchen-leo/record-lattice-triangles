@@ -1,46 +1,112 @@
 \section{Reproducibility and scope}\label{sec:verification}
 
-The \href{https://github.com/yxchen-leo/record-lattice-triangles}{companion repository}
-contains the two finite calculations and direct checks used above.
-It also contains a separate implementation of \eqref{eq:M}. For this
-check one can compute $I(n)$ exactly as follows. For $ij=n^2$ write
+The proof of Theorem~\ref{thm:records} uses the divisor test in
+Section~\ref{sec:comparison} and the sieve and direct counts in
+Section~\ref{sec:finite}. The
+\href{https://github.com/yxchen-leo/record-lattice-triangles/tree/v1.1.0}{companion repository}
+contains the programs for these calculations. We describe two
+additional checks, one by enumeration and one in Lean.
+
+\subsection{Independent counts through 666}
+We compute $M(n)$ by \eqref{eq:M} and $H(2n)$ by \eqref{eq:H}.
+To obtain $T(n)$ from \eqref{eq:exact} we also need $I(n)$.
+For each factorization $ij=n^2$ in positive integers, write
 $t=\gcd(i,j)$, $i=ta^2$, $j=tb^2$ with $\gcd(a,b)=1$.
-A base of squared length $4i$ has even coordinates. The half-base
-and the perpendicular altitude from its midpoint are integral
-vectors of lengths $a\sqrt t,b\sqrt t$. Rotating the second by a
-quarter-turn and adjusting its sign gives two parallel vectors
-$a z,b z$. By B\'ezout's identity $z\in\Z[i]$ and $\Nm(z)=t$.
-Conversely every such $z$ gives the triangle with vertices
-$-az,az,ibz$, up to reflection. By Lemma~\ref{lem:box}, test the
-maximum norm of $2az$ if $4i\ge i+j$, or of $(a+ib)z$ otherwise,
-over the elements of norm $t$. Conjugation permits either choice
-of the sign of the altitude. Count $i$ once if any test succeeds.
-The resulting counts from $1$ through $666$ agree with Huber's
-table \cite{huberT}. This agreement is a check on the formula.
-The proof of the comparison uses no externally supplied counts.
+We denote the imaginary unit by $\mathrm{i}$ in this calculation.
 
-The accompanying Lean development proves the box criterion in
-coordinates, the key Gram matrix inequalities, the initial table
-and record list, and the integer divisor replacement in
-Lemma~\ref{lem:replacement}. For the latter, a verified traversal
-checks the smooth cases by kernel reduction. The initial table also
-appears as a separate submission to Left to Solve \cite{finiteproof}.
+A base of squared length $4i$ has even coordinates by reduction
+modulo four. The half-base and the altitude from its midpoint are
+integral vectors of lengths $a\sqrt t$ and $b\sqrt t$. After a
+quarter-turn of the altitude and a choice of sign, the two vectors
+are $az,bz$ for a common complex number $z$. By B\'ezout's identity,
+$z\in\Z[\mathrm{i}]$ and $\Nm(z)=t$. Conversely, every such $z$ gives
+a triangle with vertices $-az,az,\mathrm{i}bz$ and area $abt=n$.
+Conjugation accounts for the other sign of the altitude. By
+Lemma~\ref{lem:box} we count $i$ once if some $z$ of norm $t$ satisfies
+\[
+ \begin{cases}
+  \boxn{2az}\le n & \text{if }4i\ge i+j,\\
+  \boxn{(a+\mathrm{i}b)z}\le n & \text{if }4i<i+j.
+ \end{cases}
+\]
 
-The formal implication to both original conjectures has three explicit
-premises. They concern the geometric bounds, a finite arithmetic sieve
-and the uniform estimate with its divisibility comparison. The formal
-sieve uses the rotation over $13$ as well as that over $5$ to remove
-the need for separate small exceptions. Section~\ref{sec:finite}
-uses a shorter argument for the same conclusion. The full
-computer-assisted proof and Theorem~\ref{thm:growing} have not been
-verified end to end in Lean.
+For $3\le n\le666$ we compute
+$T(n)=(M(n)-H(2n)+1+I(n))/2$. The first two rows of the same
+calculation give $(M,H,I)=(2,3,0)$ and $(8,7,2)$, respectively.
+Direct enumeration as in Proposition~\ref{prop:sieve} gives
+$T(1)=0$ and $T(2)=2$, in agreement with these rows. The determinant
+enumeration and the rotation count agree on the isosceles, oriented
+and ordinary counts throughout this range. All $666$ positive values
+of $T(n)$ agree with Huber's table \cite{huberT}. The proof of
+Theorem~\ref{thm:compare} uses no externally supplied counts.
+
+\subsection{Formal statements and proofs}
+The Lean development checks the coordinate inequalities of
+Lemma~\ref{lem:box}, the coefficient restriction when $t\ge2r$ in
+Lemma~\ref{lem:minus2}, the projection inequalities for a longest
+edge and the restriction $s\in\{1,2,4\}$ when $t>n^2$ in
+Lemma~\ref{lem:thin}. It proves $T(n)\ge n$ for $n\ge2$, infinitude
+of the records, the equivalence of their ranks with the count of
+earlier records, and the exact table and record list through $105$.
+In particular $r_5=5$ and $r_{32}=105$. The comparison in
+Theorem~\ref{thm:compare} implies both conjectures in Lean.
+
+For $n\ge5\,000\,000$ with $6\nmid n$, Lean supplies positive
+integers $b,s,v,u,k$ with $n=bsv$, $0<k<s$, $u\mid k$, $\gcd(u,n)=1$,
+$u\in\{2,3,4,6,8,16\}$, $6\mid bkv$ and
+\[
+  50k^2\sigma_1(2bu)\ge53su\,\sigma_1(2bs).
+\]
+This is the inequality in \eqref{eq:integer-test} at the divisor
+$q=bs$. It suffices that $k$ be a positive multiple of $u$ below $s$
+satisfying the inequality. For inputs with all prime factors below $37$,
+the kernel checks three finite trees. To obtain the strict comparison
+for all $n$, the reduction in \cite{second} still requires three
+premises. We describe them to distinguish this implication from the
+argument of Sections~\ref{sec:comparison} and~\ref{sec:finite}.
+
+For $5\nmid n$ with $13\mid n$ the reduction uses $3+2\mathrm{i}$
+in place of $2+\mathrm{i}$ in Lemma~\ref{lem:intersection}.
+Thus $h_{13}(x,y)=\max(3x+2y,2x+3y)$ in the analogue of
+\eqref{eq:finiteC}. Let $d(n)$ be $5$ if $5\mid n$, $13$ if
+$5\nmid n$ and $13\mid n$, and $1$ otherwise. Put
+$U_*(n)=C_1(n)-C_{d(n)}(n)$ for $d(n)>1$ and $U_*(n)=C_1(n)$
+otherwise. Write $F(n)=U_*(n)-H(2n)+1$.
+The first premise is that for $n\ge3$,
+\[
+ 2T(n)\le F(n)+\tau(n^2),\qquad
+ F(n)\le 2T(n)\quad\text{if } S(2n)=d(n).
+\]
+The second requires, for $106\le n\le5\,000\,000$ with $6\nmid n$,
+some $3\le m<n$ with $6\mid m$, $S(2m)=d(m)$ and
+$F(n)+\tau(n^2)<F(m)$. Two separate integer computations check
+this variant without the four direct comparisons. The least difference
+of the bounds is $167$ at $n=315$. These are bounds for twice the
+count, whereas $T(312)-T(315)=118$.
+
+The third premise asks for a function $w$ with $w(n)\ge9/10$ and
+\[
+  |2T(n)-n^2w(n)|\le \max(5\,000\,000,n)^2/40\qquad(n\ge3),
+\]
+and a comparison under replacement. For $n=bsv$ and $m=bkv$ with
+$b,s,v,k>0$, $u\in\{2,3,4,6,8,16\}$, $u\mid k$ and $\gcd(u,n)=1$,
+this comparison is
+\[
+ w(n)s\sigma_1(2bu)\le w(m)u\sigma_1(2bs).
+\]
+The intended function is $W(2n)/\zeta(2)$ for $n>0$. The three
+premises, the full computer-assisted proof and
+Theorem~\ref{thm:growing} have not been proved in Lean in this work.
 
 \subsection*{Acknowledgments and provenance}
 The two conjectures and the original numerical table are due to
-Felix Huber. The Left to Solve statement by AlfredMelson
-\cite{statement} and the reduction by para1lel \cite{reduction}
-supply the record formulation and the determinant enumeration for
-the short initial range. The public problem board also records a
+Felix Huber. AlfredMelson \cite{statement} expressed the conjectures
+in Lean in terms of earlier records. The reduction by para1lel
+\cite{reduction} supplied the determinant enumeration, the table
+through $105$ and the comparison to be proved from $106$ onward.
+The verification of the table for $6\le n\le105$ and the further
+reduction of the comparison appear in \cite{finiteproof,second}.
+The public problem board also records a
 finite search through $10\,000$ by AmitPinchasi \cite{board}.
 OpenAI Codex (\texttt{gpt-6.3-astra}) contributed to the derivation,
 proof, computation, verification and writing. The repository documents

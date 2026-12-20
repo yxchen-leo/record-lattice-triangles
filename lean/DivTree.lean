@@ -1,5 +1,8 @@
-import DivSigma
+module
 
+public import DivSigma
+
+@[expose] public section
 /-! The tree checks multiples of a prefix q subject to a restriction on
 prime factors of the remaining quotient. Every split consumes a prime or
 deletes that prime from the list. -/

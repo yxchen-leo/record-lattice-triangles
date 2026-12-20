@@ -1,8 +1,10 @@
 \section{A uniform estimate}\label{sec:estimate}
 
-All logarithms are natural. We need a bound uniform in the number and
-orientation of the squares. If $\Omega$ is as above, put
-$A=\area(\Omega)/4$ and let $F(R)$ count all nonzero lattice points
+In \eqref{eq:M} the number and orientation of the squares depend on
+$f$ and $\gamma$. To sum the errors we need a bound independent of
+both. For any nonempty finite union $\Omega$ of rotated squares as
+in Definition~\ref{def:pairs}, put $A=\area(\Omega)/4$
+and let $F(R)$ count all nonzero lattice points
 of $R\Omega$, divided by four.
 
 \begin{lem}\label{lem:primitive}
@@ -30,16 +32,26 @@ $\sqrt2 R$. The total error is at most
  \le 3R(1+\log(\sqrt2 R))+\sqrt2 AR,
 \]
 where the first step uses $\sum_{h>l} h^{-2}\le 1/l$ and the
-second uses $l\ge R/\sqrt2$. This gives the stated bound.
+second uses $l\ge R/\sqrt2$. Since
+$3\log\sqrt2+\sqrt2 A<4$, this proves the estimate for $R\ge c$.
 For $0<R<c$, the count is zero and the inequality is immediate.
 \end{proof}
 
-For $S$ supported on split primes define
+All the regions $\Omega_{f,\gamma}$ for a given $f$ have the same
+area. Thus the main term of \eqref{eq:M} involves $A(f)$ alone for
+each such $f$.
+
+\begin{defn}\label{def:weight}
+For $S$ a positive integer supported on split primes and $d$ an
+arbitrary positive integer, set
 \[
  G(S)=\sum_{f\mid S}\frac{A(f)}f\prod_{p\mid S/f}(1-1/p),
- \qquad W(D)=\sig(D_0)G(S(D)).
+ \qquad W(d)=\sig(d_0)G(S(d)).
 \]
-In particular $G(1)=1$.
+\end{defn}
+
+In particular $G(1)=1$. We estimate the difference between $M(n)$
+and its main term in terms of $n$ alone.
 
 \begin{prop}\label{prop:estimate}
 For $n\ge3$ put $E(n)=9(2n)^{1/3}n(7+3\log n)$. Then
@@ -48,7 +60,8 @@ For $n\ge3$ put $E(n)=9(2n)^{1/3}n(7+3\log n)$. Then
 \]
 \end{prop}
 \begin{proof}
-Insert Lemma~\ref{lem:primitive} in \eqref{eq:M}. For fixed $f$,
+We apply Lemma~\ref{lem:primitive} to each count in
+\eqref{eq:M}, with $S=S(D)$. For fixed $f$,
 the main term after removing the factor $n^2 A(f)/(f\zeta(2))$ is
 \[
  \sum_{\Nm(\gamma)\mid S/f}
@@ -57,11 +70,18 @@ the main term after removing the factor $n^2 A(f)/(f\zeta(2))$ is
 \]
 At a split prime the local series for the index $D/f$ equals
 $(1-X/p)^2/((1-X)(1-X/p))$, with coefficient $1-1/p$ in
-every positive degree. This gives $W(D)$.
+every positive degree. At a nonsplit prime the factor is unchanged.
+The sum is therefore $\sig(D_0)\prod_{p\mid S/f}(1-1/p)$.
+Multiplying by $n^2 A(f)/(f\zeta(2))$ and summing over $f\mid S$,
+we obtain $n^2W(D)/\zeta(2)$.
 
-For the errors take absolute values before summation. The factor
-$g$ in $B$ cancels the $1/g$ in the radius, leaving an upper bound
-$n(7+3\log n)B_*(D)$, with
+For the errors we take absolute values before summation.
+The radius in the summand of $B$ is $n/(g\sqrt{f\Nm(\gamma)})$.
+Bounding the logarithmic term by $\log n$ before multiplying by $g$,
+we obtain a bound independent of $g$.
+Writing $s=f\Nm(\gamma)$, we have $\tau(D/s)$ choices of $g$ and
+one choice of $f$ for each $\Nm(\gamma)\mid s$. Thus the total
+error is at most $n(7+3\log n)B_*(D)$, with
 \[
  B_*(D)=\sum_{s\mid S}
  \frac{\tau(D/s)}{\sqrt{s}}
@@ -79,7 +99,7 @@ $B_*(p^e)\le(2+3/\sqrt p)B_*(p^{e-1})$ for $e\ge1$,
 by comparing coefficients of $p^{-j/2}$. Thus $B_*(p^e)\le p^{e/3}$
 for split $p\ge29$, and the same bound holds for nonsplit $p\ge11$.
 
-For clarity, the exceptional factors have the following upper bounds.
+For the remaining six primes we use the following bounds.
 \begin{center}
 \begin{tabular}{c rrrrrr}
 \toprule
@@ -101,8 +121,23 @@ For $e\ge6$ the quotient $4(e+1)p^{-e/3}$ decreases from $28/p^2$.
 The product of the six bounds is less than $9$, proving the claim.
 \end{proof}
 
+To return to the triangle count, we use
+\eqref{eq:exact}, \eqref{eq:iso} and \eqref{eq:H}. Since
+$1+I(n)\le 2n\le H(2n)$, we have, for $n\ge3$,
+\begin{equation}\label{eq:conversion}
+ M(n)-2n(1+\log(2n))\le 2T(n)\le M(n).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:estimateT}
+ \left|2T(n)-\frac{n^2 W(2n)}{\zeta(2)}\right|
+ \le E(n)+2n(1+\log(2n)).
+\end{equation}
+This gives the error term in Section~\ref{sec:records}. To compare
+the main terms at two indices we need to know how $W$ changes
+when we adjoin a prime factor.
+
 \begin{lem}[Change under divisibility]\label{lem:growth}
-For $d\mid d'$,
+For positive integers $d\mid d'$,
 \[
  1\le\frac{W(d')}{W(d)}
     \le\frac{\sig(d')}{\sig(d)} .
@@ -121,13 +156,16 @@ with probabilities
  \end{cases}
 \]
 Then $G(S)$ is the expectation of $A(\prod p^{J_p})$.
-This proves the bounds. Increasing the exponent of $p$ from
+Since $1\le A(f)\le\pi/2$, we obtain $1\le G(S)\le\pi/2$.
+For a split prime $p$, increasing its exponent from
 $e-1$ to $e$ moves mass $p^{-e}$ from $e-1$ to $e$.
 By monotonicity of $A$, the change of $G$ lies between zero
 and $(\pi/2-1)p^{-e}$. Its relative increase is at most this
 quantity, since $G\ge1$. It is bounded by
 $p^{-e}/\sig(p^{e-1})$ because $p\ge5$ and
 $\pi/2-1<4/5\le1/\sig(p^{e-1})$.
-At nonsplit primes the ratio is exact by definition.
-Multiplying the single-step comparisons gives the assertion.
+At a nonsplit prime $p$, $S(dp)=S(d)$. Hence
+$W(dp)/W(d)=\sig(dp)/\sig(d)$ by Definition~\ref{def:weight}.
+Multiplication over the prime factors of $d'/d$ gives both
+inequalities and the asserted equality.
 \end{proof}

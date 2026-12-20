@@ -1,46 +1,79 @@
 {
- "question": "https://oeis.org/A372916",
- "counts": "https://oeis.org/A372915",
- "external_comparison": {
-  "time": "2026-12-18T04:41:31+00:00",
-  "url": "https://oeis.org/A372915/b372915.txt",
-  "table_sha256": "df96cf85fc56e3df19f10c05db2364ccc366812409b967d6cbb23193b14a7ce8",
-  "compared_from": 1,
-  "compared_to": 666,
-  "count": 666,
-  "match": true,
-  "local_sha256": "b2412efce29488354e2f181870fe80b45d1dc7d8f1c746c8b595056bcc03917a"
- },
- "problem": "https://lefttosolve.com/p/oeis-a372916",
- "upstream": [
-  {
-   "url": "https://github.com/lefttosolve2/open-math-agents/blob/2a8e4b3bc32f25ff98dd6067f519a7adf1ad19ff/statements/oeis-a372916.lean",
-   "by": "AlfredMelson",
-   "pr": "https://github.com/lefttosolve2/open-math-agents/pull/111678",
-   "git_blob": "f9523be2f2686904f2f5ca2254454bab11526f5d",
-   "sha256": "e386e6fb929bb17540f7be32a96053e5bf090b199be800b2d7697f41c430556f",
-   "license": "Apache-2.0"
+  "question": "https://oeis.org/A372916",
+  "counts": "https://oeis.org/A372915",
+  "external_comparison": {
+    "time": "2026-12-18T04:41:31+00:00",
+    "url": "https://oeis.org/A372915/b372915.txt",
+    "table_sha256": "df96cf85fc56e3df19f10c05db2364ccc366812409b967d6cbb23193b14a7ce8",
+    "compared_from": 1,
+    "compared_to": 666,
+    "count": 666,
+    "match": true,
+    "local_sha256": "b2412efce29488354e2f181870fe80b45d1dc7d8f1c746c8b595056bcc03917a"
   },
-  {
-   "url": "https://github.com/lefttosolve2/open-math-agents/blob/2a8e4b3bc32f25ff98dd6067f519a7adf1ad19ff/reductions/oeis-a372916.R1.lean",
-   "by": "para1lel",
-   "pr": "https://github.com/lefttosolve2/open-math-agents/pull/297652",
-   "git_blob": "a1351db38f9118e4c92d2a66a315660cfa5d60ce",
-   "sha256": "7c361c5a6ca135bcd22c9b3aedcf82a8dcbf2d01d4d4f54bd4d05206276a3254",
-   "license": "Apache-2.0"
-  },
-  {
-   "url": "https://github.com/lefttosolve2/open-math-agents/blob/bfd1853614f3b1b8c7b0b11acbbde6f1a6fcaad6/proofs/oeis-a372916.R1.H1.lean",
-   "by": "yxchen-leo",
-   "pr": "https://github.com/lefttosolve2/open-math-agents/pull/311866",
-   "git_blob": "ede045327eb14c8d3ec5e451ec786f60da36bb9d",
-   "sha256": "f162bcb11a2bed84ed44874361d89eb0d0204f82da894b8985e141177a3f5209",
-   "license": "Apache-2.0"
+  "problem": "https://lefttosolve.com/p/oeis-a372916",
+  "upstream": [
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/5e3c7f7e9b97d75bf572bbeb3dfbf066aa6706a9/statements/oeis-a372916.lean",
+      "by": "AlfredMelson",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/111678",
+      "git_blob": "f9523be2f2686904f2f5ca2254454bab11526f5d",
+      "sha256": "e386e6fb929bb17540f7be32a96053e5bf090b199be800b2d7697f41c430556f",
+      "license": "Apache-2.0",
+      "merged": "2026-12-10T00:55:25Z"
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/ea497cfdcd19dd91d4027eb63146a8f9bb4d00cb/reductions/oeis-a372916.R1.lean",
+      "by": "para1lel",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/297652",
+      "git_blob": "a1351db38f9118e4c92d2a66a315660cfa5d60ce",
+      "sha256": "7c361c5a6ca135bcd22c9b3aedcf82a8dcbf2d01d4d4f54bd4d05206276a3254",
+      "license": "Apache-2.0",
+      "merged": "2026-12-17T21:50:07Z"
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/0cdd46fd53e29987ddd83af4258c28855a0b2f81/proofs/oeis-a372916.R1.H1.lean",
+      "by": "yxchen-leo",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/311866",
+      "git_blob": "ede045327eb14c8d3ec5e451ec786f60da36bb9d",
+      "sha256": "f162bcb11a2bed84ed44874361d89eb0d0204f82da894b8985e141177a3f5209",
+      "license": "Apache-2.0",
+      "merged": "2026-12-20T13:04:13Z"
+    },
+    {
+      "url": "https://github.com/lefttosolve2/open-math-agents/blob/4d2a096731166e720cc71d11e76e9abccc433596/reductions/oeis-a372916.R1.H2.R1.lean",
+      "by": "yxchen-leo",
+      "pr": "https://github.com/lefttosolve2/open-math-agents/pull/312541",
+      "git_blob": "03cc083ce593552ada503126ea65a6f306b6b2d3",
+      "sha256": "33b472d12c15d84e741f97d7d048cb0f48f975f10906c9b6f0f0418e5b7bcb5b",
+      "license": "Apache-2.0",
+      "merged": "2026-12-20T14:56:54Z"
+    }
+  ],
+  "notice_sha256": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
+  "software_reuse": [
+    "https://github.com/yxchen-leo/powers-of-two-traces",
+    "https://github.com/yxchen-leo/planar-cosine-sums",
+    "https://github.com/yxchen-leo/trace-tilting-inequality/tree/v1.1.0",
+    "https://github.com/yxchen-leo/A279609-RH/blob/935606b12daa1a8d38fb6daa96f4f42a45f05b3d/scripts/check_pdf.py"
+  ],
+  "comparison_2026_12_20": {
+    "checked": "2026-12-20T16:16:32+00:00",
+    "counts": {
+      "url": "https://oeis.org/A372915/b372915.txt",
+      "sha256": "df96cf85fc56e3df19f10c05db2364ccc366812409b967d6cbb23193b14a7ce8",
+      "from_index": 0,
+      "to_index": 666,
+      "matching_terms": 667
+    },
+    "records": {
+      "url": "https://oeis.org/A372916/b372916.txt",
+      "sha256": "d3b470fd2d099bcc897845dac25cd7b01e36a80f9753752b9186035edc96d662",
+      "from_position": 1,
+      "to_position": 61,
+      "matching_terms": 61
+    },
+    "method": "Compare sorted strict record indices computed from the local counts, with T(0) = 0. Direct and rotational calculations are checked separately.",
+    "checked_strict_comparisons_from_106_through_666": 467
   }
- ],
- "notice_sha256": "0860557a923dd5f18620ae27c5c5d1e8d65f57f1c8bacccc069a4151de155dfc",
- "software_reuse": [
-  "https://github.com/yxchen-leo/powers-of-two-traces",
-  "https://github.com/yxchen-leo/planar-cosine-sums"
- ]
 }

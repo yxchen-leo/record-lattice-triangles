@@ -5,23 +5,23 @@
   pdfkeywords={lattice triangles, record indices, Gaussian integers, OEIS A372915, OEIS A372916}}
 \title[Record indices for lattice triangles]{Record indices for congruence classes\\ of lattice triangles}
 \author{Chen Yanxi}
-\date{December 18, 2026\quad Version 1.0.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\date{December 20, 2026\quad Version 1.1.0\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
 \subjclass[2020]{Primary 11H06. Secondary 11P21, 52C05}
 \keywords{lattice triangle, congruence, record index, Gaussian integer, primitive vector}
 \begin{document}
 \begin{abstract}
-Let $T(n)$ count the congruence classes of triangles of area $n$ with
-vertices in the integer square $[0,n]^2$. We prove both conjectures of
-Felix Huber on the strict record indices of $T$. The only index coprime
-to six is five, and every record from the thirty-third onward is a
-multiple of six. We count triangles in each lattice by its primitive
-directions, with a correction of two. Rational rotations lead to a
-bounded factor given by areas of unions of squares. An explicit error
-bound allows us to compare each sufficiently large index not divisible
-by six with an earlier multiple of six. Two finite integer calculations
-complete the argument. We also prove that for any fixed
-$0<\theta<2/3$, every sufficiently large record index $n$
-is divisible by all positive integers at most $(\log n)^\theta$.
+Let $T(n)$ count the congruence classes of triangles of area $n$
+with vertices in $\Z^2\cap[0,n]^2$, allowing reflections. We count
+$0$ as the first strict record index, with $T(0)=0$. We prove two
+conjectures of Felix Huber. The fifth record index, $5$, is the only
+one coprime to six, and every record index from the thirty-third
+onward is divisible by six. In fact, if $n\ge106$ and $6\nmid n$,
+then $T(m)>T(n)$ for some positive multiple $m$ of six below $n$.
+We count primitive directions in lattices of index $2n$ and compare
+the areas of unions of rotated squares. The proof includes finite
+integer calculations. We also prove that for $0<\theta<2/3$ every
+sufficiently large record index $n$ is divisible by all positive
+integers up to $(\log n)^\theta$.
 \end{abstract}
 \maketitle
 \input{sections/01-records}
