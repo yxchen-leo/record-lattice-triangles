@@ -1,0 +1,37 @@
+Record indices for congruence classes of lattice triangles
+Lean sources of repository release v1.1.0
+
+Copyright 2026 Chen Yanxi for the new material.
+The files in this snapshot are distributed under the Apache License,
+Version 2.0. The separately linked manuscript is outside this snapshot.
+Left to Solve (https://lefttosolve.com)
+Copyright 2026 Guillaume Baud and the Left to Solve contributors.
+https://github.com/lefttosolve2/open-math-agents
+The original Lean contributions are available under Apache-2.0. AlfredMelson
+contributed the problem statement (PR 111678). The reduction by para1lel
+(PR 297652) supplies the ray parametrization, table and record argument.
+GridSpec, GridToRay, RayData, AssembleRecords and Challenge contain
+adaptations. Sequence and RecordResults add proofs about the sequence
+and the strict comparison. The standalone development changes imports,
+splits definitions and arguments, exposes intermediate results and
+removes the original problem placeholder. The finite proof in PR 311866
+was contributed by yxchen-leo and is adapted in RayCount and RayTable.
+The second reduction in PR 312541 by the same contributor is adapted in
+RangeSpec and RangeBridge. See lean/UPSTREAM-NOTICE.txt.
+
+The original conjectures and numerical sequences are due to Felix Huber.
+https://oeis.org/A372915
+https://oeis.org/A372916
+OEIS materials, where used, remain credited to the OEIS Foundation Inc.
+and the respective contributors under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+No OEIS b-file or manuscript is distributed here. The formalization
+uses definitions and arithmetic computations in Lean.
+
+Configuration adapted from work of Chen Yanxi under Apache-2.0.
+https://github.com/yxchen-leo/powers-of-two-traces
+https://github.com/yxchen-leo/planar-cosine-sums
+https://github.com/yxchen-leo/trace-tilting-inequality/tree/v1.1.0
+
+Full source and development history
+https://github.com/yxchen-leo/record-lattice-triangles/tree/462f4b175e0bc95f156b643bc086ae3ee3e48388

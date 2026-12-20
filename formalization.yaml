@@ -1,0 +1,1172 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: Record indices for congruence classes of lattice triangles
+  description: For the strict records in the lattice triangle counts of OEIS A372915, Lean proves infinitude,
+    the equivalence of two formulations of A372916, the exact record prefix through 105 and a divisor
+    construction beyond the sieve cutoff. A strict comparison implies the two conjectures. Its formal
+    proof depends on three explicit hypotheses.
+  authors:
+  - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+  - Chen Yanxi
+sources:
+- title: Record indices for congruence classes of lattice triangles
+  authors:
+  - Chen Yanxi
+  id: https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/output/pdf/RecordLatticeTriangles.pdf
+  type: paper
+  relationship: formalizes
+  location: Sections 1, 2, 5, 6 and 8.2. Exact scopes are in the theorem map.
+  note: Author manuscript at a fixed revision. All rights reserved. The software snapshot contains only
+    the formalization and supporting documentation.
+- title: OEIS A372916
+  authors:
+  - Felix Huber
+  id: https://oeis.org/A372916
+  type: web discussion
+  relationship: adapts
+  note: Record indices of A372915. The formal wording follows the Left to Solve statement.
+related_formalizations:
+- id: https://github.com/lefttosolve2/open-math-agents/pull/111678
+  relationship: adapts
+  note: Problem statement by AlfredMelson. The standalone version retains the finite grid definitions.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/297652
+  relationship: adapts
+  note: Reduction by para1lel. The coordinate parametrization and the record deduction are adapted here.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/311866
+  relationship: adapts
+  note: Public submission for the initial table by the present contributor. See https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/HISTORY.md.
+- id: https://github.com/lefttosolve2/open-math-agents/pull/312541
+  relationship: adapts
+  note: The second reduction by the present contributor. We factor out repeated definitions and preserve
+    a strict inequality before deducing its weak conclusion.
+- id: https://github.com/yxchen-leo/record-lattice-triangles/tree/462f4b175e0bc95f156b643bc086ae3ee3e48388
+  relationship: builds-on
+  note: This is the substantive Lean development of release v1.1.0. All proof modules, targets, configuration
+    and the dependency lock are unchanged.
+classification:
+  arxiv:
+  - math.NT
+  - math.CO
+  msc2020:
+  - 11H06
+  - 11P21
+  - 52C05
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    models:
+    - gpt-6.3-astra
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
+      Computation drivers use C11 and Python.
+  notes: Extensive AI assistance in derivation, implementation, checks and exposition. See https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/docs/contributions.md.
+    OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification.
+    Earlier credits refer to the corresponding editions.
+status:
+  scope: Lean proves that the record sequence is infinite, determines its first 32 terms and proves the
+    equivalence between the two OEIS assertions and the catalogue formulation. It proves that the strict
+    comparison in Theorem 1.2 implies both conjectures, and derives the strict comparison under three
+    explicit hypotheses. The integer replacement, several geometric estimates and the equivalence between
+    determinant rays and grid counts hold without these hypotheses. The independent statement file is
+    outside the proof closure.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: RecordTriangleClaim.box
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: RecordTriangleClaim.gram
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: RecordTriangleClaim.initialTable
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: RecordTriangleClaim.initialRecords
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: RecordTriangleClaim.divisorReplacement
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: RecordTriangleClaim.conditionalRecords
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.projection_interval
+    file: lean/DirectionGram.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.thin_lengths
+    file: lean/DirectionGram.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.count_lower
+    file: lean/Sequence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.records_infinite
+    file: lean/Sequence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.nth_strictMono
+    file: lean/Sequence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.nth_record
+    file: lean/Sequence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.nth_rank
+    file: lean/Sequence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.nth_inverse
+    file: lean/Sequence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.indexed_iff
+    file: lean/Sequence.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.grid_eq_ray
+    file: lean/GridToRay.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.grid_records
+    file: lean/AssembleRecords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.grid_rank
+    file: lean/AssembleRecords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.fifth
+    file: lean/AssembleRecords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.thirty_second
+    file: lean/AssembleRecords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.past_prefix
+    file: lean/AssembleRecords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.tail_iff
+    file: lean/AssembleRecords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1.from_comparison
+    file: lean/AssembleRecords.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1_H2_R1.scale_gain
+    file: lean/RangeBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1_H2_R1.compare_counts
+    file: lean/RangeBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: OMA.R_oeis_a372916_R1_H2_R1.finite_strict
+    file: lean/RangeBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.strict_transfer
+    file: lean/RecordResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.original_of_strict
+    file: lean/RecordResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.indexed_of_strict
+    file: lean/RecordResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.strict_conditional
+    file: lean/RecordResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.conditional_indexed
+    file: lean/RecordResults.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+fidelity:
+  divergences: Theorem 1.2 and the divisibility clauses of Theorem 1.1 remain conditional in Lean. The
+    three missing proofs concern a geometric bound, the finite sieve using the extra polygon at 13, and
+    a uniform approximation with a weight comparison. The paper uses one fewer polygon and four direct
+    comparisons. Theorem 7.2 and Corollary 7.3 are on paper. The C and Python checks are external to Lean.
+review:
+  status: agent-reviewed
+  notes: Agent review of sources and local verification. Human peer review and originality have not been
+    established.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+  - source: Lemma 2.1. Integer coordinate spans under the determinant and longest edge bounds
+    lean: RecordTriangleClaim.box
+    module: lean/Solution.lean
+    status: proved
+  - source: Lemma 2.2. Restrict the first basis coefficient and its partner when t is at least twice the
+      inner product
+    lean: RecordTriangleClaim.gram
+    module: lean/Solution.lean
+    status: proved
+  - source: Proposition 6.2 and Theorem 1.1. Exact ray counts for all 106 indices from 0 through 105
+    lean: RecordTriangleClaim.initialTable
+    module: lean/Solution.lean
+    status: proved
+  - source: Theorem 1.1. Exact list of strict records for the ray counts through 105
+    lean: RecordTriangleClaim.initialRecords
+    module: lean/Solution.lean
+    status: proved
+  - source: Lemma 5.1 and Section 8.2. The arithmetic witness for all n at least 5,000,000 with six not
+      dividing n
+    lean: RecordTriangleClaim.divisorReplacement
+    module: lean/Solution.lean
+    status: proved
+  - source: Theorem 1.1. Catalogue form assuming the three hypotheses of Section 8.2
+    lean: RecordTriangleClaim.conditionalRecords
+    module: lean/Solution.lean
+    status: proved
+  - source: Lemma 2.2. The projection on a longest edge lies strictly between its endpoints
+    lean: LatticeTriangles.projection_interval
+    module: lean/DirectionGram.lean
+    status: proved
+  - source: Lemma 2.3. The possible shortest squared lengths are 1, 2 and 4 when the reduced partner is
+      too long
+    lean: LatticeTriangles.thin_lengths
+    module: lean/DirectionGram.lean
+    status: proved
+  - source: Proof of Theorem 1.1. At least n ordinary congruence classes for every n at least two
+    lean: LatticeTriangles.count_lower
+    module: lean/Sequence.lean
+    status: proved
+  - source: Theorem 1.1. Infinitely many strict records for the grid counts
+    lean: LatticeTriangles.records_infinite
+    module: lean/Sequence.lean
+    status: proved
+  - source: Section 1. The enumeration of the strict records is strictly increasing
+    lean: LatticeTriangles.nth_strictMono
+    module: lean/Sequence.lean
+    status: proved
+  - source: Section 1. Every term of the enumeration is a strict record
+    lean: LatticeTriangles.nth_record
+    module: lean/Sequence.lean
+    status: proved
+  - source: Sections 1 and 8.2. Exactly j earlier records precede the term of zero-based rank j
+    lean: LatticeTriangles.nth_rank
+    module: lean/Sequence.lean
+    status: proved
+  - source: Sections 1 and 8.2. The term at the number of previous records recovers the record
+    lean: LatticeTriangles.nth_inverse
+    module: lean/Sequence.lean
+    status: proved
+  - source: Theorem 1.1. Equivalence of the sequence formulation and the catalogue predicate, counting
+      zero first
+    lean: LatticeTriangles.indexed_iff
+    module: lean/Sequence.lean
+    status: proved
+  - source: Proposition 6.2. Equality of grid and determinant-ray counts for every n including zero
+    lean: OMA.R_oeis_a372916_R1.grid_eq_ray
+    module: lean/GridToRay.lean
+    status: proved
+  - source: Theorem 1.1. Exact record list through 105 for the original grid formulation
+    lean: OMA.R_oeis_a372916_R1.grid_records
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Theorem 1.1. Read the prior record count for any index through 106 from the finite list
+    lean: OMA.R_oeis_a372916_R1.grid_rank
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Theorem 1.1. The fifth record is 5
+    lean: OMA.R_oeis_a372916_R1.fifth
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Section 1 and proof of Theorem 1.1. The thirty-second record is 105
+    lean: OMA.R_oeis_a372916_R1.thirty_second
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Proof of Theorem 1.1. A record is in position at least 33 exactly when its index is at least
+      106
+    lean: OMA.R_oeis_a372916_R1.past_prefix
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Theorem 1.1. After checking the initial list, both conjectures are equivalent to divisibility
+      of all records from index 106
+    lean: OMA.R_oeis_a372916_R1.tail_iff
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Reduction of Theorem 1.1 to the weak comparison of the first Left to Solve reduction
+    lean: OMA.R_oeis_a372916_R1.from_comparison
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Lemma 5.1. Convert the divisor inequality and the weight comparison into the main term factor
+      53/50
+    lean: OMA.R_oeis_a372916_R1_H2_R1.scale_gain
+    module: lean/RangeBridge.lean
+    status: proved
+  - source: Section 8.2. Two errors bounded by one fortieth still allow strict comparison under the stated
+      main term gain
+    lean: OMA.R_oeis_a372916_R1_H2_R1.compare_counts
+    module: lean/RangeBridge.lean
+    status: proved
+  - source: Proposition 6.2, alternative proof in Section 8.2. Strict comparison given the geometric bound
+      and the three-polygon sieve
+    lean: OMA.R_oeis_a372916_R1_H2_R1.finite_strict
+    module: lean/RangeBridge.lean
+    status: proved
+  - source: Theorem 1.2 implies the weak comparison in the first reduction, including the change from
+      grid counts to rays
+    lean: LatticeTriangles.strict_transfer
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Theorem 1.2 implies both record assertions in the catalogue form
+    lean: LatticeTriangles.original_of_strict
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Theorem 1.2 implies the two assertions about the sequence indexed as in OEIS
+    lean: LatticeTriangles.indexed_of_strict
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Theorem 1.2 with the three hypotheses of Section 8.2. The earlier multiple is positive and
+      its grid count is strictly larger
+    lean: LatticeTriangles.strict_conditional
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Theorem 1.1 in the sequence formulation, assuming the three hypotheses of Section 8.2
+    lean: LatticeTriangles.conditional_indexed
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Proof of Theorem 1.1. Identify a record by membership in the initial list and its rank
+    lean: OMA.R_oeis_a372916_R1.grid_nth
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: First reduction in its original two-input form, using the locally proved finite table
+    lean: OMA.R_oeis_a372916_R1.assemble_records
+    module: lean/AssembleRecords.lean
+    status: proved
+  - source: Lemma 2.2. Short-vector coefficients when t is at least twice the inner product
+    lean: LatticeTriangles.short_coefficients
+    module: lean/DirectionGram.lean
+    status: proved
+  - source: Lemma 5.1. A prime factor at least 37 supplies a replacement
+    lean: LatticeDivisors.prime_step
+    module: lean/DivLarge.lean
+    status: proved
+  - source: Lemma 5.1. Combine the prime and finite tree cases
+    lean: LatticeDivisors.replacement
+    module: lean/DivResult.lean
+    status: proved
+  - source: Section 5. Recursive value of a finite geometric series
+    lean: LatticeDivisors.geometric_eq
+    module: lean/DivSigma.lean
+    status: proved
+  - source: Section 5. Evaluation of the divisor sum from a verified factorization
+    lean: LatticeDivisors.sigma_value
+    module: lean/DivSigma.lean
+    status: proved
+  - source: Section 5. Check the divisor sum of twice a positive integer from factorization data
+    lean: LatticeDivisors.S_value
+    module: lean/DivSigma.lean
+    status: proved
+  - source: Section 5. Multiplication by a prime larger than twice the base
+    lean: LatticeDivisors.S_prime_mul
+    module: lean/DivSigma.lean
+    status: proved
+  - source: Section 5. A successful integer test covers the corresponding multiples
+    lean: LatticeDivisors.pass
+    module: lean/DivTree.lean
+    status: proved
+  - source: Section 5. A terminal branch below the threshold cannot be an uncovered input
+    lean: LatticeDivisors.terminal
+    module: lean/DivTree.lean
+    status: proved
+  - source: Section 5. Combining the two branches of a divisibility test
+    lean: LatticeDivisors.branch
+    module: lean/DivTree.lean
+    status: proved
+  - source: Section 5. Soundness of the recursive test for a replacement tree
+    lean: LatticeDivisors.sound
+    module: lean/DivTree.lean
+    status: proved
+  - source: Section 5. Admissible factors smaller than 37 in the three cases
+    lean: LatticeDivisors.available_smooth
+    module: lean/DivTree.lean
+    status: proved
+  - source: Section 5. Checked tree for j equal to 2
+    lean: LatticeDivisors.cover2
+    module: lean/DivTree2.lean
+    status: proved
+  - source: Section 5. Checked tree for j equal to 3
+    lean: LatticeDivisors.cover3
+    module: lean/DivTree3.lean
+    status: proved
+  - source: Section 5. Checked tree for j equal to 6
+    lean: LatticeDivisors.cover6
+    module: lean/DivTree6.lean
+    status: proved
+  - source: Lemma 2.1. Coordinate form of containment in a translate of the prescribed box
+    lean: LatticeTriangles.box_of_longest
+    module: lean/LongEdge.lean
+    status: proved
+  - source: Proposition 5.2. Strict comparison for the large range from the weight estimate and the arithmetic
+      witness
+    lean: OMA.R_oeis_a372916_R1_H2_R1.asymptotic_strict
+    module: lean/RangeBridge.lean
+    status: proved
+  - source: Theorem 1.2. Join the finite and large ranges with four premises
+    lean: OMA.R_oeis_a372916_R1_H2_R1.strict
+    module: lean/RangeBridge.lean
+    status: proved
+  - source: Theorem 1.2. Discard strictness and write the earlier multiple in the form six times an integer
+    lean: OMA.R_oeis_a372916_R1_H2_R1.weaken
+    module: lean/RangeBridge.lean
+    status: proved
+  - source: Section 8.2. The second reduction to four premises in its original weak form
+    lean: OMA.R_oeis_a372916_R1_H2_R1.main
+    module: lean/RangeBridge.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Tree size equals the cardinality of its keys
+    lean: A372916Box.mass_eq
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Correctness of insertion in an ordered tree
+    lean: A372916Box.push_ok
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Monotonicity of the encoding in the sum of its arguments
+    lean: A372916Box.cp_lt
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Injectivity of the ordered pair encoding
+    lean: A372916Box.cp_inj
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Injectivity of the change of keys
+    lean: A372916Box.scramble_inj
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Equivalence between equal codes and three equal
+      elementary symmetric polynomials
+    lean: A372916Box.tag_eq
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Swapping the first two lengths
+    lean: A372916Box.tag_swap
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Swapping the last two lengths
+    lean: A372916Box.tag_last
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Equal codes and a fixed leading length imply a permutation
+    lean: A372916Box.tag_tail
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Equality of the codes recovers a permutation
+    lean: A372916Box.tag_perm
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Code of a sorted triple
+    lean: A372916Box.label_triple
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Equality of the sorted triples with equal codes
+    lean: A372916Box.triple_eq
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Characterization of the integer points on one line
+    lean: A372916Box.line_iff
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Existence of a ray parameter under the determinant
+      condition
+    lean: A372916Box.ray_iff
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Membership in the raw list of signatures
+    lean: A372916Box.mem_raw
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Preservation of a signature when changing the vertex
+    lean: A372916Box.pivot_sig
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. From a determinant solution with width at least
+      height to the encoded set
+    lean: A372916Box.forward
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. A choice of orientation for the encoded count
+    lean: A372916Box.orient
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Set of codes in the enumeration
+    lean: A372916Box.image_raw
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Injectivity on the enumerated signatures
+    lean: A372916Box.label_inj
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Change to an equivalent predicate
+    lean: A372916Box.spec_congr
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Specification of a bounded loop
+    lean: A372916Box.spec_loop
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Specification of a conditional update
+    lean: A372916Box.spec_test
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Recording one signature
+    lean: A372916Box.spec_record
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Visiting one point of a ray
+    lean: A372916Box.spec_visit
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Equality between two codes when the third vertex
+      has smaller first coordinate
+    lean: A372916Box.rtag_eq
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Loop bounds for the block before simplifying the
+      determinant test
+    lean: A372916Box.spec_block0
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Block for a fixed pair of coordinates
+    lean: A372916Box.spec_block
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Row for a fixed first coordinate
+    lean: A372916Box.spec_row
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Correctness of the whole tree construction
+    lean: A372916Box.tree_semantics
+    module: lean/RayCount.lean
+    status: proved
+  - source: Proposition 6.2, determinant enumeration. Exact ray count via the ordered tree for every positive
+      input
+    lean: A372916Box.all_sizes
+    module: lean/RayCount.lean
+    status: proved
+  - source: Section 6. Determinant counts before index six
+    lean: A372916Box.countSmall
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 6
+    lean: A372916Box.count6
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 7
+    lean: A372916Box.count7
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 8
+    lean: A372916Box.count8
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 9
+    lean: A372916Box.count9
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 10
+    lean: A372916Box.count10
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 11
+    lean: A372916Box.count11
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 12
+    lean: A372916Box.count12
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 13
+    lean: A372916Box.count13
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 14
+    lean: A372916Box.count14
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 15
+    lean: A372916Box.count15
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 16
+    lean: A372916Box.count16
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 17
+    lean: A372916Box.count17
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 18
+    lean: A372916Box.count18
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 19
+    lean: A372916Box.count19
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 20
+    lean: A372916Box.count20
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 21
+    lean: A372916Box.count21
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 22
+    lean: A372916Box.count22
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 23
+    lean: A372916Box.count23
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 24
+    lean: A372916Box.count24
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 25
+    lean: A372916Box.count25
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 26
+    lean: A372916Box.count26
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 27
+    lean: A372916Box.count27
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 28
+    lean: A372916Box.count28
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 29
+    lean: A372916Box.count29
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 30
+    lean: A372916Box.count30
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 31
+    lean: A372916Box.count31
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 32
+    lean: A372916Box.count32
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 33
+    lean: A372916Box.count33
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 34
+    lean: A372916Box.count34
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 35
+    lean: A372916Box.count35
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 36
+    lean: A372916Box.count36
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 37
+    lean: A372916Box.count37
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 38
+    lean: A372916Box.count38
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 39
+    lean: A372916Box.count39
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 40
+    lean: A372916Box.count40
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 41
+    lean: A372916Box.count41
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 42
+    lean: A372916Box.count42
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 43
+    lean: A372916Box.count43
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 44
+    lean: A372916Box.count44
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 45
+    lean: A372916Box.count45
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 46
+    lean: A372916Box.count46
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 47
+    lean: A372916Box.count47
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 48
+    lean: A372916Box.count48
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 49
+    lean: A372916Box.count49
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 50
+    lean: A372916Box.count50
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 51
+    lean: A372916Box.count51
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 52
+    lean: A372916Box.count52
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 53
+    lean: A372916Box.count53
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 54
+    lean: A372916Box.count54
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 55
+    lean: A372916Box.count55
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 56
+    lean: A372916Box.count56
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 57
+    lean: A372916Box.count57
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 58
+    lean: A372916Box.count58
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 59
+    lean: A372916Box.count59
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 60
+    lean: A372916Box.count60
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 61
+    lean: A372916Box.count61
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 62
+    lean: A372916Box.count62
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 63
+    lean: A372916Box.count63
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 64
+    lean: A372916Box.count64
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 65
+    lean: A372916Box.count65
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 66
+    lean: A372916Box.count66
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 67
+    lean: A372916Box.count67
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 68
+    lean: A372916Box.count68
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 69
+    lean: A372916Box.count69
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 70
+    lean: A372916Box.count70
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 71
+    lean: A372916Box.count71
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 72
+    lean: A372916Box.count72
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 73
+    lean: A372916Box.count73
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 74
+    lean: A372916Box.count74
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 75
+    lean: A372916Box.count75
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 76
+    lean: A372916Box.count76
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 77
+    lean: A372916Box.count77
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 78
+    lean: A372916Box.count78
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 79
+    lean: A372916Box.count79
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 80
+    lean: A372916Box.count80
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 81
+    lean: A372916Box.count81
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 82
+    lean: A372916Box.count82
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 83
+    lean: A372916Box.count83
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 84
+    lean: A372916Box.count84
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 85
+    lean: A372916Box.count85
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 86
+    lean: A372916Box.count86
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 87
+    lean: A372916Box.count87
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 88
+    lean: A372916Box.count88
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 89
+    lean: A372916Box.count89
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 90
+    lean: A372916Box.count90
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 91
+    lean: A372916Box.count91
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 92
+    lean: A372916Box.count92
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 93
+    lean: A372916Box.count93
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 94
+    lean: A372916Box.count94
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 95
+    lean: A372916Box.count95
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 96
+    lean: A372916Box.count96
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 97
+    lean: A372916Box.count97
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 98
+    lean: A372916Box.count98
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 99
+    lean: A372916Box.count99
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 100
+    lean: A372916Box.count100
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 101
+    lean: A372916Box.count101
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 102
+    lean: A372916Box.count102
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 103
+    lean: A372916Box.count103
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 104
+    lean: A372916Box.count104
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Verified equality for the table entry at index 105
+    lean: A372916Box.count105
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Assemble the 106 individual counts
+    lean: A372916Box.initial_table
+    module: lean/RayTable.lean
+    status: proved
+  - source: Section 6. Extract the strict record indices from the verified table
+    lean: A372916Box.initial_records
+    module: lean/RayTable.lean
+    status: proved
+  - source: First reduction, step H1. Equality to the table at indices 6 through 105
+    lean: LatticeTriangles.finite_table
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Section 8.2. Complete the fourth input of the second reduction
+    lean: LatticeTriangles.arithmetic
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Section 6. Equivalence of strict comparison on rays and on grid points
+    lean: LatticeTriangles.earlier_grid
+    module: lean/RecordResults.lean
+    status: proved
+  - source: First reduction, step H2 under the three remaining premises of Section 8.2
+    lean: LatticeTriangles.comparison
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Theorem 1.1. Both divisibility clauses in catalogue form from the three premises of Section
+      8.2
+    lean: LatticeTriangles.conditional
+    module: lean/RecordResults.lean
+    status: proved
+  - source: Proof of Theorem 1.1. Determinant of the triangles with a common base of length two
+    lean: LatticeTriangles.determinant
+    module: lean/Sequence.lean
+    status: proved
+  - source: Proof of Theorem 1.1. Sum of squared lengths in the explicit family
+    lean: LatticeTriangles.family_sum
+    module: lean/Sequence.lean
+    status: proved
+  - source: Section 8.2. Identify the number of earlier records with the count function on naturals
+    lean: LatticeTriangles.prior_eq_count
+    module: lean/Sequence.lean
+    status: proved
+  - source: Section 1. The coprimality predicate is equivalent to both divisibility exclusions
+    lean: LatticeTriangles.coprime_six
+    module: lean/Sequence.lean
+    status: proved
+  - source: Theorem 1.1, divisibility claims
+    status: not-formalized
+    note: Infinitude is unconditional. The implication from the strict comparison to both conjectures
+      is unconditional. The proof of the strict comparison in Lean takes the three premises in Section
+      8.2.
+  - source: Theorem 1.2 and Proposition 5.2
+    status: not-formalized
+    note: The combined argument gives a positive, strictly earlier multiple with larger count after the
+      three premises. The large range uses the estimate and weight comparison, together with the verified
+      arithmetic witness.
+  - source: Lemma 2.1 and Lemma 2.2
+    status: not-formalized
+    note: Coordinate inequalities, the projection bounds and the short coefficient calculation are in
+      Lean. The geometry of the classification and the count by ordering directions are on paper.
+  - source: Lemma 2.3 and equations (2.1) and (2.2)
+    status: not-formalized
+    note: The restriction to three possible squared lengths is in Lean. The classification of the thin
+      lattice, orbit corrections and the isosceles formula are on paper.
+  - source: Definitions 2 and 3, equation (3.1) and Proposition 3.1
+    status: not-formalized
+    note: Unit orbits, Gaussian inclusion-exclusion and the exact formula for marked vectors are on paper.
+      Two computations compare the resulting counts with determinant enumeration through 666.
+  - source: Lemma 4.1, Proposition 4.2 and equations (4.1) and (4.2)
+    status: not-formalized
+    note: The lattice discrepancy bound, Möbius inversion and estimates on the sum of errors are on paper,
+      with rational checks of individual constants in constants.py.
+  - source: Definition 4 and Lemma 4.3
+    status: not-formalized
+    note: The average area, the probability distribution and both weight ratios are on paper.
+  - source: Lemma 5.1
+    status: not-formalized
+    note: Lean checks the arithmetic replacement for every input in the large range. Its application to
+      the weight W uses the comparison from Lemma 4.3 on paper.
+  - source: Lemma 6.1 and first premise of Section 8.2
+    status: not-formalized
+    note: The identification of embeddings, forest argument and its variant for the prime 13 are on paper
+      and in the mathematical notes.
+  - source: Proposition 6.2 and second premise of Section 8.2
+    status: not-formalized
+    note: The sieve through 5,000,000 and the four direct pairs are checked by external programs. Lean
+      proves the implication from the alternative geometric bound and sieve and also the determinant parametrization.
+  - source: Lemma 7.1 and Figure 1
+    status: not-formalized
+    note: The lower bound on the increase in area is a paper proof. The finite checks of corner rectangles
+      illustrate individual instances.
+  - source: Theorem 7.2 and Corollary 7.3
+    status: not-formalized
+    note: Growing divisibility, the prime-power argument and the bound on the number of records are paper
+      results.
+  - source: Section 8.1 and third premise of Section 8.2
+    status: not-formalized
+    note: The independent 666-row check is external to Lean. Existence of the uniform approximation and
+      comparison of its weights is a hypothesis in Lean.
+acknowledgements: Felix Huber posed the conjectures. AlfredMelson and para1lel contributed the formal
+  problem and its first reduction. See NOTICE for attribution.
+repository:
+  role: substantive-development
