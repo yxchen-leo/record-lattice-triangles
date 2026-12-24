@@ -5,7 +5,9 @@ project:
   description: Among strict record indices of the numbers of congruence classes of lattice triangles of
     area n in the square [0,n]², 5 is the only record coprime to six. Every record from the 33rd onward
     is divisible by six, with zero counted first. Lean proves both conjectures of Felix Huber, infinitude
-    and a strictly stronger comparison at every nonmultiple of six from 106 onward.
+    and a strictly stronger comparison at every nonmultiple of six from 106 onward. For every positive integer
+    n, the number of isosceles triangle congruence classes of area n in the same grid is one less than the
+    product over prime powers p^e exactly dividing n, with factor e + 1 if p ≡ 3 (mod 4) and 2e + 1 otherwise.
   authors:
   - Chen Yanxi
   license: Apache-2.0
