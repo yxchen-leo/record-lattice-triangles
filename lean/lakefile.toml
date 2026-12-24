@@ -1,5 +1,5 @@
 name = "RecordLatticeTriangles"
-version = "1.1.0"
+version = "1.2.0"
 defaultTargets = ["Solution", "Audit"]
 
 [[require]]
@@ -9,7 +9,7 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 
 [[lean_lib]]
 name = "RecordResults"
-roots = ["RayData", "RayCount", "RayTable", "GridSpec", "Sequence", "GridToRay", "AssembleRecords", "LongEdge", "DirectionGram", "DivData", "DivSigma", "DivTree", "DivTree2", "DivTree3", "DivTree6", "DivLarge", "DivResult", "RangeSpec", "RangeBridge", "RecordResults"]
+roots = ["DirectionGram", "DivData", "RayData", "LongEdge", "DivSigma", "GridSpec", "RangeSpec", "RayCount", "DivLarge", "DivTree", "GridToRay", "Sequence", "RayTable", "DivTree2", "DivTree3", "DivTree6", "AssembleRecords", "DivResult", "RangeBridge", "RecordResults", "IsoArithmetic", "IsoData", "IsoFit", "IsoCount", "IsoProduct", "IsoSharp", "IsoBridge", "WeightMass", "WeightParts", "WeightAverage", "WeightIncrement", "WeightBounds", "WeightGrowth", "WeightTransfer", "WeightMain", "MarkedConversion", "UniformCutoff", "LatticeCorrection", "MarkedEstimate", "ZetaInv", "TileBounds", "PrimitiveError", "PrimitiveWindow", "PrimitiveInversion", "TileCells", "WindowArea", "PrimitiveTiling", "SquareGauge", "SquareArea", "NormFrames", "OrientedLabels", "PrimeCost", "GridLabels", "PrimeBounds", "RotatedFrames", "FrameBasics", "WindowSums", "ErrorProduct", "FrameGrid", "PrimitiveEdge", "Partners", "SplitKernel", "EmbeddedMarks", "UnsignedKernel", "ReducedPairs", "SignedKernel", "AreaKernel", "MissingLabel", "FrameSpan", "WindowTerm", "TriangularBasis", "WindowExpansion", "EmbeddedWindow", "UniqueBasis", "BalancedBasis", "ChooseBalanced", "CommonAxis", "BalancedOrbit", "FreeCount", "GaussianFrame", "GaussianPrimes", "CoprimeRatio", "RegularFrame", "UniqueReduction", "RotationCount", "PrimeProducts", "RadicalSum", "RegularTotal", "FreeCorrection", "GaussianWindow", "WindowPreimage", "GridIdentity", "DirectionQuarter", "DirectionCount", "ConjugateSquares", "PolygonStep", "KeepLabels", "PolygonPeriod", "DirectionTable", "PolygonContents", "RigidDirections", "DirectionEstimate", "PolygonError", "TableSound", "DirectionBounds", "SieveDivisors", "FactorLists", "RoughBounds", "SieveScores", "SievePrune", "SieveTree", "SieveChain", "ShortComparisons", "SieveBlock00", "SieveBlock01", "SieveBlock02", "SieveBlock03", "SieveBlock04", "SieveBlock05", "SieveBlock06", "SieveBlock07", "SieveBlock08", "SieveBlock09", "RecordTheorem"]
 
 [[lean_lib]]
 name = "Challenge"

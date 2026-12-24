@@ -41,7 +41,7 @@ theorem indexed_of_strict (h : StrictComparison) :
 theorem strict_conditional (h₁ : H1) (h₂ : H2) (h₃ : H3) : StrictComparison :=
   fun n hn hd => (earlier_grid n).mp (strict h₁ h₂ h₃ arithmetic n hn hd)
 
-/-- Three open formalization tasks remain in this implication. -/
+/-- The three hypotheses are proved separately in RecordTheorem. -/
 theorem comparison (h₁ : H1) (h₂ : H2) (h₃ : H3) :
     OMA.R_oeis_a372916_R1.H2 :=
   strict_transfer (strict_conditional h₁ h₂ h₃)

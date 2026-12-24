@@ -1,66 +1,30 @@
 # Record indices for congruence classes of lattice triangles
 
-**Chen Yanxi** · Lean 4.35.0 · [Release v1.1.0](https://github.com/yxchen-leo/record-lattice-triangles/releases/tag/v1.1.0) · [Manuscript](https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/output/pdf/RecordLatticeTriangles.pdf) · [Complete development](https://github.com/yxchen-leo/record-lattice-triangles/tree/462f4b175e0bc95f156b643bc086ae3ee3e48388)
+Chen Yanxi · Lean 4.35.0 · [Paper](https://github.com/yxchen-leo/record-lattice-triangles/blob/4526efa45786ffccc30c9f8b5be4bba48f30651d/output/pdf/RecordLatticeTriangles.pdf) · [Complete source](https://github.com/yxchen-leo/record-lattice-triangles/tree/4526efa45786ffccc30c9f8b5be4bba48f30651d) · [Theorem map](https://github.com/yxchen-leo/record-lattice-triangles/blob/4526efa45786ffccc30c9f8b5be4bba48f30651d/docs/theorem-map.md)
 
-[Statement file](lean/Challenge.lean) · [Solutions](lean/Solution.lean) · [Comparator](lean/comparator.json) · [Metadata](formalization.yaml) · [Paper correspondence](https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/docs/theorem-map.md)
+For each positive integer $n$, count triangles of area $n$ with lattice vertices in the closed square $[0,n]^2$. Two triangles have the same signature when their sorted lists of squared side lengths agree. This identifies congruence classes, including reflections. We assign count zero at index zero and include it as the first strict record.
 
-For the strict records in the lattice triangle counts of OEIS A372915, Lean proves infinitude, the equivalence of two formulations of A372916, the exact record prefix through 105 and a divisor construction beyond the sieve cutoff. A strict comparison implies the two conjectures. Its formal proof depends on three explicit hypotheses.
+Felix Huber asked about the record indices [A372916](https://oeis.org/A372916) of the counts [A372915](https://oeis.org/A372915). The fifth record, 5, is the only one coprime to six. All records from the 33rd onward are divisible by six. The [final proof](lean/RecordTheorem.lean) gives a stronger assertion. For every $n\geq 106$ with $6\nmid n$, some positive multiple of six below $n$ has a strictly larger count. There are infinitely many records.
 
-Zero is the first record. The fifth record is 5 and the 32nd is 105. The [Left to Solve comparison step](https://lefttosolve.com/p/oeis-a372916.R1.H2) follows from the strict improvement after this prefix. The geometric bound, the finite sieve and the uniform estimate with weight comparison are still hypotheses in the Lean reduction. The complete computer-assisted proof and the separate theorem on growing divisibility are in the manuscript. For the precise boundary and credits for the earlier reductions see [the two reductions](https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/docs/lean-bridge.md).
+## What is compared
 
-## Compared statements
+The [independent statement](lean/Challenge.lean) uses only Mathlib. The [configuration](lean/comparator.json) selects 18 declarations. It includes the strict comparison, the conjectures, their grid and indexed consequences, infinitude, rank identities, the initial records and the exact count of isosceles classes. A zero-based position of 32 corresponds to the 33rd record. The [metadata](formalization.yaml) maps each selected name to its proof.
 
-- `RecordTriangleClaim.box`. Lemma 2.1. Integer coordinate spans under the determinant and longest edge bounds.
-- `RecordTriangleClaim.gram`. Lemma 2.2. Restrict the first basis coefficient and its partner when t is at least twice the inner product.
-- `RecordTriangleClaim.initialTable`. Proposition 6.2 and Theorem 1.1. Exact ray counts for all 106 indices from 0 through 105.
-- `RecordTriangleClaim.initialRecords`. Theorem 1.1. Exact list of strict records for the ray counts through 105.
-- `RecordTriangleClaim.divisorReplacement`. Lemma 5.1 and Section 8.2. The arithmetic witness for all n at least 5,000,000 with six not dividing n.
-- `RecordTriangleClaim.conditionalRecords`. Theorem 1.1. Catalogue form assuming the three hypotheses of Section 8.2.
-- `LatticeTriangles.projection_interval`. Lemma 2.2. The projection on a longest edge lies strictly between its endpoints.
-- `LatticeTriangles.thin_lengths`. Lemma 2.3. The possible shortest squared lengths are 1, 2 and 4 when the reduced partner is too long.
-- `LatticeTriangles.count_lower`. Proof of Theorem 1.1. At least n ordinary congruence classes for every n at least two.
-- `LatticeTriangles.records_infinite`. Theorem 1.1. Infinitely many strict records for the grid counts.
-- `LatticeTriangles.nth_strictMono`. Section 1. The enumeration of the strict records is strictly increasing.
-- `LatticeTriangles.nth_record`. Section 1. Every term of the enumeration is a strict record.
-- `LatticeTriangles.nth_rank`. Sections 1 and 8.2. Exactly j earlier records precede the term of zero-based rank j.
-- `LatticeTriangles.nth_inverse`. Sections 1 and 8.2. The term at the number of previous records recovers the record.
-- `LatticeTriangles.indexed_iff`. Theorem 1.1. Equivalence of the sequence formulation and the catalogue predicate, counting zero first.
-- `OMA.R_oeis_a372916_R1.grid_eq_ray`. Proposition 6.2. Equality of grid and determinant-ray counts for every n including zero.
-- `OMA.R_oeis_a372916_R1.grid_records`. Theorem 1.1. Exact record list through 105 for the original grid formulation.
-- `OMA.R_oeis_a372916_R1.grid_rank`. Theorem 1.1. Read the prior record count for any index through 106 from the finite list.
-- `OMA.R_oeis_a372916_R1.fifth`. Theorem 1.1. The fifth record is 5.
-- `OMA.R_oeis_a372916_R1.thirty_second`. Section 1 and proof of Theorem 1.1. The thirty-second record is 105.
-- `OMA.R_oeis_a372916_R1.past_prefix`. Proof of Theorem 1.1. A record is in position at least 33 exactly when its index is at least 106.
-- `OMA.R_oeis_a372916_R1.tail_iff`. Theorem 1.1. After checking the initial list, both conjectures are equivalent to divisibility of all records from index 106.
-- `OMA.R_oeis_a372916_R1.from_comparison`. Reduction of Theorem 1.1 to the weak comparison of the first Left to Solve reduction.
-- `OMA.R_oeis_a372916_R1_H2_R1.scale_gain`. Lemma 5.1. Convert the divisor inequality and the weight comparison into the main term factor 53/50.
-- `OMA.R_oeis_a372916_R1_H2_R1.compare_counts`. Section 8.2. Two errors bounded by one fortieth still allow strict comparison under the stated main term gain.
-- `OMA.R_oeis_a372916_R1_H2_R1.finite_strict`. Proposition 6.2, alternative proof in Section 8.2. Strict comparison given the geometric bound and the three-polygon sieve.
-- `LatticeTriangles.strict_transfer`. Theorem 1.2 implies the weak comparison in the first reduction, including the change from grid counts to rays.
-- `LatticeTriangles.original_of_strict`. Theorem 1.2 implies both record assertions in the catalogue form.
-- `LatticeTriangles.indexed_of_strict`. Theorem 1.2 implies the two assertions about the sequence indexed as in OEIS.
-- `LatticeTriangles.strict_conditional`. Theorem 1.2 with the three hypotheses of Section 8.2. The earlier multiple is positive and its grid count is strictly larger.
-- `LatticeTriangles.conditional_indexed`. Theorem 1.1 in the sequence formulation, assuming the three hypotheses of Section 8.2.
+The [solution](lean/Solution.lean) imports the full geometric and analytic argument. The [sieve](lean/SieveChain.lean) covers the finite range through 5,000,000, with [two direct comparisons](lean/ShortComparisons.lean) at 189 and 315. Three direction tables and 535 adjacent intervals are verified by kernel reduction. The proof supplies every premise of the final comparison. It does not read a result file or depend on the correctness of a search program.
 
-Theorem 1.2 and the divisibility clauses of Theorem 1.1 remain conditional in Lean. The three missing proofs concern a geometric bound, the finite sieve using the extra polygon at 13, and a uniform approximation with a weight comparison. The paper uses one fewer polygon and four direct comparisons. Theorem 7.2 and Corollary 7.3 are on paper. The C and Python checks are external to Lean.
+The full development compares 95 statements and includes the C and Python cross-checks. The stronger asymptotic divisibility theorem and record-count bound in Section 7 have written proofs. This snapshot contains only software, attribution and metadata.
 
-## Verification
+## Reproduce
 
-The only allowed axioms are `Classical.choice`, `Quot.sound` and `propext`. The independent statement file imports no proof modules. Its 31 placeholders specify the questions. The solution supplies the proofs. The configuration, sources of the proofs and pinned dependencies are identical to those in the linked release.
+Run these commands from the repository root with the pinned Lean toolchain available.
 
-From the repository root, with Git and elan installed, run the following commands. The final command uses Linux with bubblewrap and user namespaces enabled.
-
-```sh
+~~~sh
 cd lean
 lake exe cache get
-lake build Challenge Solution
+lake build Solution Challenge Audit
 lake comparator --config comparator.json
-```
+~~~
 
-For additional axiom reports and portable replay, use the [verification instructions](https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/docs/reproducibility.md) in the source release. The [workflow](.github/workflows/palomar.yml) calls the full Palomar mechanical preflight.
+There are 18 deliberate placeholders in the question. The proof graph does not import the question. The [audit](lean/Audit.lean) reports the axioms of all 870 selected and supporting declarations. The linked development also has [instructions for fresh builds and export replay](https://github.com/yxchen-leo/record-lattice-triangles/blob/4526efa45786ffccc30c9f8b5be4bba48f30651d/docs/reproducibility.md).
 
-## Authorship and use
-
-Chen Yanxi is the author and maintainer. OpenAI Codex assisted extensively in research, proof development, writing and validation. [Contributions](https://github.com/yxchen-leo/record-lattice-triangles/blob/462f4b175e0bc95f156b643bc086ae3ee3e48388/docs/contributions.md) and [formalization.yaml](formalization.yaml) record the sources, earlier results and model attribution. Independent peer review is unconfirmed and priority is unknown.
-
-The contents of this branch are distributed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for attribution. The manuscript retains its separate copyright.
+The [source notice](NOTICE) and [upstream notice](lean/UPSTREAM-NOTICE.txt) credit the adapted problem, reductions and earlier proofs. The manuscript remains at its source. See the [Apache License](LICENSE) for the software terms.

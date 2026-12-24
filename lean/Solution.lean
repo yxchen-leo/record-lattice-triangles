@@ -1,6 +1,9 @@
 module
 
-public import RecordResults
+public import MarkedEstimate
+public import LatticeCorrection
+public import SquareArea
+public import RecordTheorem
 
 @[expose] public section
 namespace RecordTriangleClaim
@@ -35,5 +38,17 @@ theorem conditionalRecords (h₁ : OMA.R_oeis_a372916_R1_H2_R1.H1)
     (h₃ : OMA.R_oeis_a372916_R1_H2_R1.H3) :
     OMA.S_oeis_a372916.RecordConjectures := by
   exact LatticeTriangles.conditional h₁ h₂ h₃
+
+open OMA.S_oeis_a372916
+
+/-- Count isosceles classes in the grid without reference to any reduction. -/
+theorem isoscelesFormula (n : ℕ) (hn : 0 < n) :
+    let vertices : Finset (GridPoint n × GridPoint n × GridPoint n) := Finset.univ
+    let shapes := (vertices.filter fun s => 0 < n ∧ twiceArea s.1 s.2.1 s.2.2 = 2*n).image
+      fun s => triangleSignature s.1 s.2.1 s.2.2
+    (shapes.filter fun s => ¬ s.Nodup).card + 1 =
+      ∏ p ∈ n.primeFactors,
+        if p % 4 = 3 then n.factorization p + 1 else 2 * n.factorization p + 1 := by
+  exact LatticeTriangles.iso_product hn
 
 end RecordTriangleClaim
