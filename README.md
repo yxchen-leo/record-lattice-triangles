@@ -4,7 +4,7 @@
 
 [Read the paper (PDF)](output/pdf/RecordLatticeTriangles.pdf) ·
 [TeX](paper/main.tex) · [Reproduce the checks](docs/reproducibility.md) ·
-[Theorem map](docs/theorem-map.md) · [Lean proofs](lean/README.md) · [Verification logs](verification/README.md) · [Releases](https://github.com/yxchen-leo/record-lattice-triangles/releases)
+[Theorem map](docs/theorem-map.md) · [Lean proofs](lean/README.md) · [Verification logs](verification/README.md) · [Releases](https://github.com/yxchen-leo/record-lattice-triangles/releases) · [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000316&version=1)
 
 For a positive integer $n$, let $T(n)$ count congruence classes of unlabelled triangles of area $n$ with integer vertices in $[0,n]^2$. Reflections are allowed. An index $n$ sets a strict record when all earlier counts are smaller. We include $0$ as the first
 record, with $T(0)=0$.
@@ -52,6 +52,8 @@ then allows a divisor replacement to produce an earlier, larger value.
 | Sufficiently large records | Lower bound for the gain at every prime power | [Growing divisibility bound](paper/sections/07-divisibility.tex) |
 
 ## The proof in Lean
+
+[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000316&version=1). The [registered list](https://github.com/yxchen-leo/record-lattice-triangles/blob/a17e5ed0dc4a43bb3f30fb1c60c96c175e22a7be/lean/comparator.json) at commit [`a17e5ed0`](https://github.com/yxchen-leo/record-lattice-triangles/tree/a17e5ed0dc4a43bb3f30fb1c60c96c175e22a7be/lean) contains 18 of the [95 comparison targets](lean/comparator.json) in this repository. These include both unconditional record conjectures and the strict comparison theorem. Section 7 of the paper gives a further asymptotic result outside that list.
 
 Start with [RecordTheorem.lean](lean/RecordTheorem.lean). Its main declarations live in the namespace `LatticeTriangles`.
 
