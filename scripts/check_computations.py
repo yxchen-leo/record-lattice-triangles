@@ -10,6 +10,8 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 
+import sieve_intervals
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'computations'
@@ -46,6 +48,17 @@ def verify(lean_llvm=None, second_pass=False):
         raise SystemExit('Different exact enumeration of the rotated boxes')
     digest = hashlib.sha256(exact.encode('utf-8')).hexdigest()
     print('Recomputed 666 positive indices, CSV sha256',digest,flush=True)
+    import csv
+    from io import StringIO
+    sys.path.insert(0,str(SRC))
+    from columns import terms
+    rows = list(csv.DictReader(StringIO(exact)))
+    if len(rows) != 666:
+        raise SystemExit('Incomplete count table')
+    for n, row in enumerate(rows, 1):
+        if int(row['n']) != n or int(row['isosceles'])+1 != terms(n)[3]:
+            raise SystemExit(f'Wrong prime product at index {n}')
+    print('Prime product agrees with the 666 isosceles counts',flush=True)
     if lean_llvm:
         base = lean_llvm.resolve()
         cc = [str(base/'bin/clang.exe'),'-target','x86_64-w64-windows-gnu',
@@ -54,18 +67,25 @@ def verify(lean_llvm=None, second_pass=False):
         cc = compiler()
     (ROOT/'build').mkdir(exist_ok=True)
     with TemporaryDirectory(dir=ROOT/'build') as directory:
-        for name in ('range','three_polygons'):
+        for name in ('range','three_polygons','exact_isosceles'):
             binary = Path(directory) / (name+('.exe' if os.name=='nt' else ''))
-            call([*cc,'-O3','-std=c11','-Wall','-Wextra',SRC/(name+'.c'),'-o',binary],
+            exact = name == 'exact_isosceles'
+            source = 'three_polygons' if exact else name
+            flags = ['-DEXACT_ISOSCELES'] if exact else (
+                ['-DSIEVE_RECORDS'] if name == 'three_polygons' else [])
+            call([*cc,'-O3','-std=c11','-Wall','-Wextra',*flags,SRC/(source+'.c'),'-o',binary],
                  show=False)
-            text = call([binary])
+            text = call([binary], show=name != 'three_polygons')
+            if name == 'three_polygons':
+                print(text.strip().splitlines()[-1], flush=True)
+                sieve_intervals.verify(text)
             if name=='range':
                 if ('tested=4166579 raw_sufficient=4166480 direct=4 min_gap=539 at=123'
                     not in text or re.findall(r'direct check required n=(\d+)',text)
                     != ['117','189','315','567']):
                     raise SystemExit('Unexpected count or list of exceptions')
             elif ('checked=4166579 witnesses=558 simple=4166517' not in text or
-                  'minimum_gap=167 at=315 unresolved=0' not in text):
+                  f'minimum_gap={236 if exact else 167} at=315 unresolved=0' not in text):
                 raise SystemExit('Unexpected three-polygon result')
     bound = 5_000_000 if second_pass else 20_000
     call([*py,SRC/'independent.py','--limit',str(bound)])

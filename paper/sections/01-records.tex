@@ -25,13 +25,14 @@ The first 32 record indices end with $r_{32}=105$, which is divisible
 by three but not by two. In the reduction by para1lel \cite{reduction}
 one computes the counts through $105$ and then seeks, for each
 $n\ge106$ with $6\nmid n$, an earlier multiple $m$ of six with
-$T(m)\ge T(n)$. We prove a strict inequality with $m>0$.
+$T(m)\ge T(n)$. We prove the following strict inequality.
 
 \begin{thm}\label{thm:compare}
 If $n\ge106$ and $6\nmid n$, there is a positive multiple $m$ of six
 with $m<n$ and $T(m)>T(n)$.
 \end{thm}
 
+We also prove Theorems~\ref{thm:records} and~\ref{thm:compare} in Lean.
 The count depends on which rotations of a given integral triangle
 are again integral. A concrete comparison is
 \[

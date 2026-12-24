@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import hashlib
 import json
 import os
@@ -86,7 +87,7 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 31 and len(names) == 196 and len(set(names)) == len(names)
+    need(len(targets) == 95 and len(names) == 870 and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
@@ -100,6 +101,7 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         rel = name.replace(".", "/") + ".lean"
         need(name not in done and rel in files, f"Bad module {name}")
         text = (PACKAGE / rel).read_text("utf-8")
+        need(text.startswith("module\n"), f"Missing module header in {name}")
         imports = re.findall(r"(?m)^(?:public )?import (.+)$", text)
         need(imports == row["imports"] and "Challenge" not in imports
              and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
@@ -115,6 +117,15 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
         done.add(name)
     need(sources == {f for f in files if f.endswith(".lean")} and
          {"Challenge", "Solution", "RecordResults"} <= done, "Module inventory mismatch")
+    actual = (PACKAGE / "Audit.lean").read_text("utf-8")
+    need(re.findall(r"(?m)^#print axioms (.+)$", actual) == names, "Audit list drift")
+    lake = (PACKAGE / "lakefile.toml").read_text("utf-8")
+    roots = re.findall(r"(?m)^roots = (.+)$", lake)
+    need(len(roots) == 1 and json.loads(roots[0]) == [
+        row["module"] for row in audit["modules"]
+        if row["module"] not in ("Challenge", "Solution", "Audit")
+    ], "Lake library inventory mismatch")
+    print(f"PASS module headers and inventory for {len(sources)} Lean sources", flush=True)
     return names
 
 
@@ -142,6 +153,8 @@ def compile_modules(audit: dict, work: Path, lean: Path, env: dict) -> None:
 def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--mathlib", type=Path, help="An already cached, pinned Mathlib checkout")
     parser.add_argument("--temp-dir", "--tmp", type=Path, help="Parent for isolated build and export files")
+    parser.add_argument("--keep-build", type=Path,
+                        help="Retain the fresh objects and exports in a new directory")
     parser.add_argument("--lake-comparator", action="store_true",
                         help="Also run the Linux Lake comparator command (requires bubblewrap)")
 
@@ -151,7 +164,12 @@ def verify(opts: argparse.Namespace) -> None:
     audit = load("audit.json")
     config = load("comparator.json")
     names = inspect(audit, config, snapshot)
-    with tempfile.TemporaryDirectory(prefix="lean-proof-", dir=opts.temp_dir) as tmp:
+    if opts.keep_build:
+        opts.keep_build.mkdir(parents=True, exist_ok=False)
+        location = nullcontext(opts.keep_build)
+    else:
+        location = tempfile.TemporaryDirectory(prefix="lean-proof-", dir=opts.temp_dir)
+    with location as tmp:
         work = Path(tmp).resolve()
         tools, env = environment(work, opts.mathlib.resolve() if opts.mathlib else None)
         compile_modules(audit, work, tools["lean"], env)

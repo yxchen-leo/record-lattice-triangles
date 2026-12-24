@@ -19,7 +19,7 @@ for the article, its TeX sources and rendered copies. The software in this
 directory is under the Apache License, Version 2.0. See LICENSE, NOTICE and
 lean/UPSTREAM-NOTICE.txt for attribution, changes and license scope.
 
-The self-contained interface is in lean/Challenge.lean. Its 31 placeholders
+The self-contained interface is in lean/Challenge.lean. Its 95 placeholders
 belong to the question only. The proof modules are imported by lean/Solution.lean. Each
 interface is compiled separately. The scripts need Python 3.10+, Git, and
 a C11 compiler and the Lean installation selected by lean/lean-toolchain.
@@ -60,16 +60,20 @@ def gather() -> dict[str, bytes]:
         raise SystemExit("TeX source inventory mismatch")
     files = ["LICENSE", "NOTICE", "computations/README.md", "lean/UPSTREAM-NOTICE.txt", "lean/lean-toolchain",
              "lean/lakefile.toml", "lean/lake-manifest.json", "lean/comparator.json",
-             "lean/audit.json", "scripts/CheckTypes.lean", "scripts/check_axioms.py",
+             "lean/audit.json", "scripts/CheckTypes.lean", "scripts/CheckSieve.lean",
+             "scripts/check_axioms.py",
              "scripts/check_comparator.py", "scripts/check_lean.py",
-             "scripts/check_computations.py"]
+             "scripts/check_computations.py", "scripts/sieve_intervals.py"]
     files += ["computations/columns.py", "computations/constants.py", "computations/counts-1-666.csv", "computations/divisor_test.py", "computations/generate_trees.py", "computations/independent.py", "computations/lattice_count.py", "computations/range.c", "computations/recount.py", "computations/small_cases.py", "computations/three_polygons.c"]
     files.extend(p.relative_to(ROOT).as_posix() for p in (ROOT / "lean").glob("*.lean"))
     for name in files:
         file = ROOT / name
         if not file.is_file() or file.is_symlink() or not file.resolve().is_relative_to(ROOT):
             raise SystemExit(f"Invalid package source {name}")
-        parts["anc/" + name] = file.read_bytes()
+        data = file.read_bytes()
+        if name.endswith(".lean") and b"\r" in data:
+            raise SystemExit(f"Use LF line endings before packaging {name}")
+        parts["anc/" + name] = data
     parts["anc/README.md"] = ANC.encode("utf-8")
     return parts
 
@@ -79,7 +83,7 @@ def package(out: Path, test: bool, engine: str, cached: bool) -> None:
     out.parent.mkdir(parents=True, exist_ok=True)
     with ZipFile(out, "w", compression=ZIP_STORED) as archive:
         for name in sorted(parts):
-            info = ZipInfo(name, (2026, 12, 18, 0, 0, 0))
+            info = ZipInfo(name, (2026, 12, 24, 0, 0, 0))
             info.create_system = 3
             info.external_attr = 0o100644 << 16
             archive.writestr(info, parts[name])

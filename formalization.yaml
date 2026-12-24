@@ -2,10 +2,10 @@
 version: v0.4
 project:
   name: Record indices for congruence classes of lattice triangles
-  description: The paper gives a computer-assisted proof of two conjectures about record indices in OEIS
-    A372915, and a growing divisibility bound. Lean verifies infinitude, the initial records, the arithmetic
-    replacement and the implication from strict comparison to both conjectures. Its derivation of the
-    comparison has three hypotheses.
+  description: The article proves both conjectures on record indices in OEIS A372916 for the triangle counts
+    A372915. Lean proves that the fifth record, 5, is the only one coprime to six, that every record from
+    the 33rd onward is a multiple of six, and that there are infinitely many records. The growing divisibility
+    bound is proved on paper.
   authors:
   - Chen Yanxi
   license: Apache-2.0
@@ -18,7 +18,8 @@ sources:
   id: output/pdf/RecordLatticeTriangles.pdf
   type: paper
   relationship: formalizes
-  location: Sections 1, 2, 5, 6 and 8.2. Exact scopes are in the theorem map.
+  location: Theorems 1.1 and 1.2. Sections 2–6 and 8 explain the two finite comparisons and the independent
+    formal proof. See docs/theorem-map.md for the checked statements.
   note: The manuscript is excluded from the software license.
 - title: OEIS A372916
   authors:
@@ -55,18 +56,17 @@ automation:
     framework: OpenAI Codex
     models:
     - gpt-6.3-astra
-    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition.
-      Computation drivers use C11 and Python.
-  notes: Extensive AI assistance in derivation, implementation, checks and exposition. See docs/contributions.md.
-    OpenAI Codex (gpt-6.3-astra) assisted with the 20 December revision, formal proofs and verification.
-    Earlier credits refer to the corresponding editions.
+    tool_setup: Lean 4.35.0, pinned Mathlib, Lake.Check, leanchecker, Python and TeX for this edition. Computation
+      drivers use C11 and Python.
+  notes: OpenAI Codex (gpt-6.3-astra) assisted extensively in research, implementation, computation, formalization
+    and exposition, including the 24 December update. The author is responsible for the work. Earlier credits
+    are recorded in HISTORY.md and docs/contributions.md.
 status:
-  scope: Lean proves that the record sequence is infinite, determines its first 32 terms and proves the
-    equivalence between the two OEIS assertions and the catalogue formulation. It proves that the strict
-    comparison in Theorem 1.2 implies both conjectures, and derives the strict comparison under three
-    explicit hypotheses. The integer replacement, several geometric estimates and the equivalence between
-    determinant rays and grid counts hold without these hypotheses. The independent statement file is
-    outside the proof closure.
+  scope: Lean proves both record conjectures and the stronger strict comparison. It proves infinitude separately.
+    For every integer n at least 106 not divisible by six, some positive multiple m of six below n has a
+    strictly larger count. The proof includes the whole finite range and the uniform estimate for the remaining
+    indices. No geometric, computational or analytic premise remains on these conclusions. Challenge contains
+    95 specification placeholders. No proof file imports Challenge.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -291,15 +291,463 @@ status:
     - propext
     - Quot.sound
     - Classical.choice
+  - declaration: RecordTriangleClaim.isoscelesFormula
+    file: lean/Solution.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.side_identity
+    file: lean/IsoArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.iso_factors
+    file: lean/IsoArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.no_equilateral
+    file: lean/IsoArithmetic.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.split_norm
+    file: lean/IsoData.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.realize_norm
+    file: lean/IsoFit.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.iso_param
+    file: lean/IsoCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.iso_injective
+    file: lean/IsoCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.iso_image
+    file: lean/IsoCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.iso_count
+    file: lean/IsoCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.iso_bound
+    file: lean/IsoCount.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.norm_product
+    file: lean/IsoProduct.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.divisor_lower
+    file: lean/IsoSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.divisor_equality
+    file: lean/IsoSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.count_with_product
+    file: lean/IsoSharp.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.corrected
+    file: lean/IsoBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.original_geometry
+    file: lean/IsoBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.precise_of_old
+    file: lean/IsoBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.precise_finite
+    file: lean/IsoBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.precise_strict
+    file: lean/IsoBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.precise_records
+    file: lean/IsoBridge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.ratio_mul
+    file: lean/WeightMass.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.reciprocal_sum
+    file: lean/WeightBounds.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.average_formula
+    file: lean/WeightAverage.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.increment
+    file: lean/WeightIncrement.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.average_range
+    file: lean/WeightMain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.growth
+    file: lean/WeightGrowth.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.exchange
+    file: lean/WeightTransfer.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.replacement
+    file: lean/WeightTransfer.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Weight.lower
+    file: lean/WeightMain.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.H_formula
+    file: lean/LatticeCorrection.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.H_lower
+    file: lean/MarkedConversion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.H_upper
+    file: lean/MarkedConversion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.adjusted_exact
+    file: lean/MarkedConversion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.conversion
+    file: lean/MarkedConversion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.uniform_errors
+    file: lean/UniformCutoff.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.error_cutoff
+    file: lean/UniformCutoff.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.grid_error
+    file: lean/MarkedEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.uniform_of_marked
+    file: lean/MarkedEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.main_gain
+    file: lean/MarkedEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.large_of_marked
+    file: lean/MarkedEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.comparison_of_marked
+    file: lean/MarkedEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.records_of_marked
+    file: lean/MarkedEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Primitive.inv_zeta_sum
+    file: lean/ZetaInv.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Primitive.zeta_tail
+    file: lean/ZetaInv.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Primitive.inversion
+    file: lean/PrimitiveInversion.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Primitive.region_area
+    file: lean/WindowArea.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Primitive.tiling
+    file: lean/PrimitiveTiling.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Primitive.count_error
+    file: lean/PrimitiveTiling.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Squares.valid
+    file: lean/SquareGauge.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Squares.frame_comparison
+    file: lean/SquareArea.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Squares.lower_area
+    file: lean/SquareArea.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Squares.upper_area
+    file: lean/SquareArea.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Squares.primitive_discrepancy
+    file: lean/SquareArea.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.Marks.direction_estimate
+    file: lean/DirectionEstimate.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.area_estimate
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.geometry
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.finite_sieve
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.precise_sieve
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.uniform_estimate
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.strict_comparison
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.record_conjectures
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.record_tail
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
+  - declaration: LatticeTriangles.indexed_records
+    file: lean/RecordTheorem.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Quot.sound
+    - Classical.choice
 fidelity:
-  divergences: Theorem 1.2 and the divisibility clauses of Theorem 1.1 remain conditional in Lean. The
-    three missing proofs concern a geometric bound, the finite sieve using the extra polygon at 13, and
-    a uniform approximation with a weight comparison. The paper uses one fewer polygon and four direct
-    comparisons. Theorem 7.2 and Corollary 7.3 are on paper. The C and Python checks are external to Lean.
+  divergences: Section 6 uses two polygons and four direct counts. Lean follows the three-polygon argument
+    of Section 8.4, verifies every interval by kernel reduction and treats 189 and 315 separately by divisor
+    sums. The C and Python runs are independent cross-checks. The growing divisibility theorem and the upper
+    bound on the number of records in Section 7 are paper results.
 review:
   status: agent-reviewed
-  notes: Codex checked the proof sources and their relation to the manuscript. This is an author edition.
-    No independent peer review or priority determination is claimed.
+  notes: Codex reviewed the selected statements and their relationship to the paper. No claim of independent
+    human review, peer review or priority is made.
 alignment:
   challenge: lean/Challenge.lean
   solution: lean/Solution.lean
@@ -322,12 +770,12 @@ alignment:
     lean: RecordTriangleClaim.initialRecords
     module: lean/Solution.lean
     status: proved
-  - source: Lemma 5.1 and Section 8.2. The arithmetic witness for all n at least 5,000,000 with six not
+  - source: Lemma 5.1 and Section 8.3. The arithmetic witness for all n at least 5,000,000 with six not
       dividing n
     lean: RecordTriangleClaim.divisorReplacement
     module: lean/Solution.lean
     status: proved
-  - source: Theorem 1.1. Catalogue form assuming the three hypotheses of Section 8.2
+  - source: Theorem 1.1. Catalogue form assuming the three hypotheses proved in Sections 8.3 and 8.4
     lean: RecordTriangleClaim.conditionalRecords
     module: lean/Solution.lean
     status: proved
@@ -356,16 +804,16 @@ alignment:
     lean: LatticeTriangles.nth_record
     module: lean/Sequence.lean
     status: proved
-  - source: Sections 1 and 8.2. Exactly j earlier records precede the term of zero-based rank j
+  - source: Sections 1 and 8.5. Exactly j earlier records precede the term of zero-based rank j
     lean: LatticeTriangles.nth_rank
     module: lean/Sequence.lean
     status: proved
-  - source: Sections 1 and 8.2. The term at the number of previous records recovers the record
+  - source: Sections 1 and 8.3. The term at the number of previous records recovers the record
     lean: LatticeTriangles.nth_inverse
     module: lean/Sequence.lean
     status: proved
-  - source: Theorem 1.1. Equivalence of the sequence formulation and the catalogue predicate, counting
-      zero first
+  - source: Theorem 1.1. Equivalence of the sequence formulation and the catalogue predicate, counting zero
+      first
     lean: LatticeTriangles.indexed_iff
     module: lean/Sequence.lean
     status: proved
@@ -408,18 +856,18 @@ alignment:
     lean: OMA.R_oeis_a372916_R1_H2_R1.scale_gain
     module: lean/RangeBridge.lean
     status: proved
-  - source: Section 8.2. Two errors bounded by one fortieth still allow strict comparison under the stated
+  - source: Section 8.3. Two errors bounded by one fortieth still allow strict comparison under the stated
       main term gain
     lean: OMA.R_oeis_a372916_R1_H2_R1.compare_counts
     module: lean/RangeBridge.lean
     status: proved
-  - source: Proposition 6.2, alternative proof in Section 8.2. Strict comparison given the geometric bound
+  - source: Proposition 6.2, alternative proof in Section 8.4. Strict comparison given the geometric bound
       and the three-polygon sieve
     lean: OMA.R_oeis_a372916_R1_H2_R1.finite_strict
     module: lean/RangeBridge.lean
     status: proved
-  - source: Theorem 1.2 implies the weak comparison in the first reduction, including the change from
-      grid counts to rays
+  - source: Theorem 1.2 implies the weak comparison in the first reduction, including the change from grid
+      counts to rays
     lean: LatticeTriangles.strict_transfer
     module: lean/RecordResults.lean
     status: proved
@@ -431,14 +879,276 @@ alignment:
     lean: LatticeTriangles.indexed_of_strict
     module: lean/RecordResults.lean
     status: proved
-  - source: Theorem 1.2 with the three hypotheses of Section 8.2. The earlier multiple is positive and
-      its grid count is strictly larger
+  - source: Theorem 1.2 with the three hypotheses proved in Sections 8.3 and 8.4. The earlier multiple is
+      positive and its grid count is strictly larger
     lean: LatticeTriangles.strict_conditional
     module: lean/RecordResults.lean
     status: proved
-  - source: Theorem 1.1 in the sequence formulation, assuming the three hypotheses of Section 8.2
+  - source: Theorem 1.1 in the sequence formulation, assuming the three hypotheses proved in Sections 8.3
+      and 8.4
     lean: LatticeTriangles.conditional_indexed
     module: lean/RecordResults.lean
+    status: proved
+  - source: Section 8.1, equation (8.1). Product formula for one plus the number of isosceles grid signatures
+      for every positive index
+    lean: RecordTriangleClaim.isoscelesFormula
+    module: lean/Solution.lean
+    status: proved
+  - source: Section 2. Heron's identity for squared grid lengths and prescribed area
+    lean: LatticeTriangles.side_identity
+    module: lean/IsoArithmetic.lean
+    status: proved
+  - source: Section 2. Factor the squared base as four times a divisor of the square of the index
+    lean: LatticeTriangles.iso_factors
+    module: lean/IsoArithmetic.lean
+    status: proved
+  - source: Section 2. Exclude a positive integral equilateral triangle
+    lean: LatticeTriangles.no_equilateral
+    module: lean/IsoArithmetic.lean
+    status: proved
+  - source: Section 8.1. Split a sum-of-two-squares divisor into its square and common norm factors
+    lean: LatticeTriangles.split_norm
+    module: lean/IsoData.lean
+    status: proved
+  - source: Section 8.1. Every proper norm divisor yields an isosceles triangle in the box
+    lean: LatticeTriangles.realize_norm
+    module: lean/IsoFit.lean
+    status: proved
+  - source: Section 8.1. Every isosceles signature comes from a proper norm divisor
+    lean: LatticeTriangles.iso_param
+    module: lean/IsoCount.lean
+    status: proved
+  - source: Section 8.1. Injectivity of the map from the half-base parameter to the sorted squared lengths
+    lean: LatticeTriangles.iso_injective
+    module: lean/IsoCount.lean
+    status: proved
+  - source: Section 8.1. Equality of the grid set with the image of the proper norm divisors
+    lean: LatticeTriangles.iso_image
+    module: lean/IsoCount.lean
+    status: proved
+  - source: Section 8.1. Removing the last square divisor changes the cardinality by one
+    lean: LatticeTriangles.iso_count
+    module: lean/IsoCount.lean
+    status: proved
+  - source: Equation (2.2). Bound the isosceles count plus one by the number of divisors of the square
+    lean: LatticeTriangles.iso_bound
+    module: lean/IsoCount.lean
+    status: proved
+  - source: Equation (8.1). Evaluate the norm-divisor count prime by prime
+    lean: LatticeTriangles.norm_product
+    module: lean/IsoProduct.lean
+    status: proved
+  - source: Section 8.1. Lower bound the correction by the ordinary divisor count
+    lean: LatticeTriangles.divisor_lower
+    module: lean/IsoSharp.lean
+    status: proved
+  - source: Section 8.1. Criterion for equality with the divisor count of the square
+    lean: LatticeTriangles.divisor_equality
+    module: lean/IsoSharp.lean
+    status: proved
+  - source: Sections 2 and 8.1. Recover twice the grid count from the oriented count and the prime product
+    lean: LatticeTriangles.count_with_product
+    module: lean/IsoSharp.lean
+    status: proved
+  - source: Section 8.4. From the oriented estimate to the corrected inequalities, including the equality
+      case
+    lean: LatticeTriangles.corrected
+    module: lean/IsoBridge.lean
+    status: proved
+  - source: Section 8.4. Recover the geometric part H1 from the oriented estimate
+    lean: LatticeTriangles.original_geometry
+    module: lean/IsoBridge.lean
+    status: proved
+  - source: Section 8.4. Deduce the comparison with exact corrections from the divisor test H2
+    lean: LatticeTriangles.precise_of_old
+    module: lean/IsoBridge.lean
+    status: proved
+  - source: Section 8.4. Finite strict comparison assuming the oriented estimate and corrected sieve
+    lean: LatticeTriangles.precise_finite
+    module: lean/IsoBridge.lean
+    status: proved
+  - source: Theorem 1.2. Reduction to the oriented estimate, corrected sieve and uniform estimate
+    lean: LatticeTriangles.precise_strict
+    module: lean/IsoBridge.lean
+    status: proved
+  - source: Theorem 1.1. Conditional version using the corrected comparison
+    lean: LatticeTriangles.precise_records
+    module: lean/IsoBridge.lean
+    status: proved
+  - source: Lemma 4.3. The marginal divisor-sum ratio decreases on multiplication and stays equal under
+      coprimality
+    lean: LatticeTriangles.Weight.ratio_mul
+    module: lean/WeightMass.lean
+    status: proved
+  - source: Section 4. Write the normalized mass as a reciprocal divisor sum
+    lean: LatticeTriangles.Weight.reciprocal_sum
+    module: lean/WeightBounds.lean
+    status: proved
+  - source: Definition 4. The totient-weighted average in divisor-product form
+    lean: LatticeTriangles.Weight.average_formula
+    module: lean/WeightAverage.lean
+    status: proved
+  - source: Lemma 4.3. Change in the unnormalized sum when one prime exponent increases
+    lean: LatticeTriangles.Weight.increment
+    module: lean/WeightIncrement.lean
+    status: proved
+  - source: Lemma 4.3. Bounds for the weighted average of an admissible area function
+    lean: LatticeTriangles.Weight.average_range
+    module: lean/WeightMain.lean
+    status: proved
+  - source: Lemma 4.3. Both weight ratios, including equality for a quotient with no split prime
+    lean: LatticeTriangles.Weight.growth
+    module: lean/WeightGrowth.lean
+    status: proved
+  - source: Section 5. Weight exchange with a nonsplit replacement factor
+    lean: LatticeTriangles.Weight.exchange
+    module: lean/WeightTransfer.lean
+    status: proved
+  - source: Section 8.3. The ratio test for a replacement from the specified list
+    lean: LatticeTriangles.Weight.replacement
+    module: lean/WeightTransfer.lean
+    status: proved
+  - source: Section 8.3. Strict lower bound of nine tenths for the normalized main weight
+    lean: LatticeTriangles.Weight.lower
+    module: lean/WeightMain.lean
+    status: proved
+  - source: Equation (3.1). Express the correction using the split part and the divisor sum on the remaining
+      core
+    lean: LatticeTriangles.H_formula
+    module: lean/LatticeCorrection.lean
+    status: proved
+  - source: Section 3. Lower bound for the correction by twice the index
+    lean: LatticeTriangles.H_lower
+    module: lean/MarkedConversion.lean
+    status: proved
+  - source: Section 3. Logarithmic upper bound for the correction
+    lean: LatticeTriangles.H_upper
+    module: lean/MarkedConversion.lean
+    status: proved
+  - source: Sections 2 and 8.3. Exact conversion from the adjusted count to the grid count
+    lean: LatticeTriangles.adjusted_exact
+    module: lean/MarkedConversion.lean
+    status: proved
+  - source: Section 4. Bound twice the grid count between the adjusted count and its logarithmic correction
+    lean: LatticeTriangles.conversion
+    module: lean/MarkedConversion.lean
+    status: proved
+  - source: Proposition 5.2. Uniform bounds for the separate errors with cutoff 5,000,000
+    lean: LatticeTriangles.uniform_errors
+    module: lean/UniformCutoff.lean
+    status: proved
+  - source: Sections 5 and 8.3. Combined errors at the comparison scale
+    lean: LatticeTriangles.error_cutoff
+    module: lean/UniformCutoff.lean
+    status: proved
+  - source: Section 8.3. Transfer a marked-count discrepancy to the actual grid count
+    lean: LatticeTriangles.grid_error
+    module: lean/MarkedEstimate.lean
+    status: proved
+  - source: Section 8.3. Recover H3 from the area assumptions and the marked estimate
+    lean: LatticeTriangles.uniform_of_marked
+    module: lean/MarkedEstimate.lean
+    status: proved
+  - source: Lemma 5.1. An earlier index with main term gain at least 53/50 for any admissible area function
+    lean: LatticeTriangles.main_gain
+    module: lean/MarkedEstimate.lean
+    status: proved
+  - source: Proposition 5.2. Strict comparison at large indices assuming the area and marked estimates
+    lean: LatticeTriangles.large_of_marked
+    module: lean/MarkedEstimate.lean
+    status: proved
+  - source: Theorem 1.2. Reduction to four specified inputs using the corrected sieve
+    lean: LatticeTriangles.comparison_of_marked
+    module: lean/MarkedEstimate.lean
+    status: proved
+  - source: Theorem 1.1. Deduction from the same four inputs
+    lean: LatticeTriangles.records_of_marked
+    module: lean/MarkedEstimate.lean
+    status: proved
+  - source: Lemma 4.1. The Möbius Dirichlet series at two
+    lean: LatticeTriangles.Primitive.inv_zeta_sum
+    module: lean/ZetaInv.lean
+    status: proved
+  - source: Lemma 4.1. Bound its absolute truncation error by the reciprocal cutoff
+    lean: LatticeTriangles.Primitive.zeta_tail
+    module: lean/ZetaInv.lean
+    status: proved
+  - source: Lemma 4.1. Recover the primitive count by Möbius inversion with a finite cutoff
+    lean: LatticeTriangles.Primitive.inversion
+    module: lean/PrimitiveInversion.lean
+    status: proved
+  - source: Lemma 4.1. Quadratic scaling of area for a gauge region
+    lean: LatticeTriangles.Primitive.region_area
+    module: lean/WindowArea.lean
+    status: proved
+  - source: Lemma 4.1. Inner and outer bounds from the unit-square tiling
+    lean: LatticeTriangles.Primitive.tiling
+    module: lean/PrimitiveTiling.lean
+    status: proved
+  - source: Lemma 4.1. Uniform primitive-point error for gauges with the stated area bounds
+    lean: LatticeTriangles.Primitive.count_error
+    module: lean/PrimitiveTiling.lean
+    status: proved
+  - source: Definition 3. The minimum of rotated square gauges has the required regularity
+    lean: LatticeTriangles.Squares.valid
+    module: lean/SquareGauge.lean
+    status: proved
+  - source: Section 3.2. Area comparison under rotated frame inclusion
+    lean: LatticeTriangles.Squares.frame_comparison
+    module: lean/SquareArea.lean
+    status: proved
+  - source: Section 3.2. Normalized area is at least one
+    lean: LatticeTriangles.Squares.lower_area
+    module: lean/SquareArea.lean
+    status: proved
+  - source: Section 3.2. Normalized area is at most half of pi
+    lean: LatticeTriangles.Squares.upper_area
+    module: lean/SquareArea.lean
+    status: proved
+  - source: Lemma 4.1. Primitive discrepancy for each nonempty finite family of rotated squares
+    lean: LatticeTriangles.Squares.primitive_discrepancy
+    module: lean/SquareArea.lean
+    status: proved
+  - source: Section 8.4. Oriented estimate for every n at least three, with the reverse bound when the selected
+      prime exhausts the split part
+    lean: LatticeTriangles.Marks.direction_estimate
+    module: lean/DirectionEstimate.lean
+    status: proved
+  - source: Sections 3 and 4. A single area function is admissible and satisfies the marked-count estimate
+    lean: LatticeTriangles.area_estimate
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Section 8.4. Both geometric inequalities of H1 on the full stated domain
+    lean: LatticeTriangles.geometry
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Section 8.4, equation (8.2). H2 for all eligible indices from 106 through 5,000,000
+    lean: LatticeTriangles.finite_sieve
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Section 8.4. The same finite test with the exact isosceles correction at both indices
+    lean: LatticeTriangles.precise_sieve
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Section 8.3. H3 with the lower bound, the uniform error and the replacement inequality
+    lean: LatticeTriangles.uniform_estimate
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Theorem 1.2. Strict comparison at every index at least 106 not divisible by six
+    lean: LatticeTriangles.strict_comparison
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Theorem 1.1. The two conjectures in the catalogue formulation, including the rank of five
+    lean: LatticeTriangles.record_conjectures
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Theorem 1.1. Every record index at least 106 is divisible by six
+    lean: LatticeTriangles.record_tail
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Theorem 1.1. Both conclusions for the indexed sequence with zero-based ranks four and 32
+    lean: LatticeTriangles.indexed_records
+    module: lean/RecordTheorem.lean
     status: proved
   - source: Proof of Theorem 1.1. Identify a record by membership in the initial list and its rank
     lean: OMA.R_oeis_a372916_R1.grid_nth
@@ -525,7 +1235,7 @@ alignment:
     lean: OMA.R_oeis_a372916_R1_H2_R1.weaken
     module: lean/RangeBridge.lean
     status: proved
-  - source: Section 8.2. The second reduction to four premises in its original weak form
+  - source: Section 8.3. The second reduction to four premises in its original weak form
     lean: OMA.R_oeis_a372916_R1_H2_R1.main
     module: lean/RangeBridge.lean
     status: proved
@@ -549,8 +1259,8 @@ alignment:
     lean: A372916Box.scramble_inj
     module: lean/RayCount.lean
     status: proved
-  - source: Proposition 6.2, determinant enumeration. Equivalence between equal codes and three equal
-      elementary symmetric polynomials
+  - source: Proposition 6.2, determinant enumeration. Equivalence between equal codes and three equal elementary
+      symmetric polynomials
     lean: A372916Box.tag_eq
     module: lean/RayCount.lean
     status: proved
@@ -595,8 +1305,8 @@ alignment:
     lean: A372916Box.pivot_sig
     module: lean/RayCount.lean
     status: proved
-  - source: Proposition 6.2, determinant enumeration. From a determinant solution with width at least
-      height to the encoded set
+  - source: Proposition 6.2, determinant enumeration. From a determinant solution with width at least height
+      to the encoded set
     lean: A372916Box.forward
     module: lean/RayCount.lean
     status: proved
@@ -632,13 +1342,13 @@ alignment:
     lean: A372916Box.spec_visit
     module: lean/RayCount.lean
     status: proved
-  - source: Proposition 6.2, determinant enumeration. Equality between two codes when the third vertex
-      has smaller first coordinate
+  - source: Proposition 6.2, determinant enumeration. Equality between two codes when the third vertex has
+      smaller first coordinate
     lean: A372916Box.rtag_eq
     module: lean/RayCount.lean
     status: proved
-  - source: Proposition 6.2, determinant enumeration. Loop bounds for the block before simplifying the
-      determinant test
+  - source: Proposition 6.2, determinant enumeration. Loop bounds for the block before simplifying the determinant
+      test
     lean: A372916Box.spec_block0
     module: lean/RayCount.lean
     status: proved
@@ -1075,7 +1785,7 @@ alignment:
     lean: LatticeTriangles.finite_table
     module: lean/RecordResults.lean
     status: proved
-  - source: Section 8.2. Complete the fourth input of the second reduction
+  - source: Section 8.3. Complete the fourth input of the second reduction
     lean: LatticeTriangles.arithmetic
     module: lean/RecordResults.lean
     status: proved
@@ -1083,12 +1793,12 @@ alignment:
     lean: LatticeTriangles.earlier_grid
     module: lean/RecordResults.lean
     status: proved
-  - source: First reduction, step H2 under the three remaining premises of Section 8.2
+  - source: First reduction, step H2 under the three premises discharged in Sections 8.3 and 8.4
     lean: LatticeTriangles.comparison
     module: lean/RecordResults.lean
     status: proved
-  - source: Theorem 1.1. Both divisibility clauses in catalogue form from the three premises of Section
-      8.2
+  - source: Theorem 1.1. Both divisibility clauses in catalogue form from the three premises proved in Sections
+      8.3 and 8.4
     lean: LatticeTriangles.conditional
     module: lean/RecordResults.lean
     status: proved
@@ -1100,7 +1810,7 @@ alignment:
     lean: LatticeTriangles.family_sum
     module: lean/Sequence.lean
     status: proved
-  - source: Section 8.2. Identify the number of earlier records with the count function on naturals
+  - source: Section 8.5. Identify the number of earlier records with the count function on naturals
     lean: LatticeTriangles.prior_eq_count
     module: lean/Sequence.lean
     status: proved
@@ -1108,60 +1818,145 @@ alignment:
     lean: LatticeTriangles.coprime_six
     module: lean/Sequence.lean
     status: proved
-  - source: Theorem 1.1, divisibility claims
+  - source: Definition 3. Area bounds and monotonicity for the concrete function used in the proof
+    lean: LatticeTriangles.Squares.splitArea_admissible
+    module: lean/NormFrames.lean
+    status: proved
+  - source: Section 8.3. The exact count of labels including the unique missing label
+    lean: LatticeTriangles.Marks.exact_label_count
+    module: lean/MissingLabel.lean
+    status: proved
+  - source: Proposition 4.2. Discrepancy uniform in the rotations of all summands
+    lean: LatticeTriangles.Inversion.expansion_error
+    module: lean/WindowExpansion.lean
+    status: proved
+  - source: Section 8.3. Count the uncharged frames before identifying rotations
+    lean: LatticeTriangles.Marks.free_count
+    module: lean/FreeCount.lean
+    status: proved
+  - source: Section 3.1. Uniqueness of the reduced representative up to a unit
+    lean: LatticeTriangles.Marks.unique_regular
+    module: lean/UniqueReduction.lean
+    status: proved
+  - source: Section 3.1. Count classes by fibers of the reduction map
+    lean: LatticeTriangles.Marks.count_reduced
+    module: lean/RotationCount.lean
+    status: proved
+  - source: Section 3.1. Inclusion-exclusion over Gaussian split factors
+    lean: LatticeTriangles.Marks.weighted_reduced
+    module: lean/FreeCorrection.lean
+    status: proved
+  - source: Equation (3.1). Evaluate the uncharged orbit count
+    lean: LatticeTriangles.Marks.free_formula
+    module: lean/FreeCorrection.lean
+    status: proved
+  - source: Section 8.3. Identify the correction with the split-free divisor sum
+    lean: LatticeTriangles.Marks.free_correction
+    module: lean/FreeCorrection.lean
+    status: proved
+  - source: Section 3.2. Identify exactly the preimage of the rotated region
+    lean: LatticeTriangles.Marks.window_preimage
+    module: lean/WindowPreimage.lean
+    status: proved
+  - source: Proposition 3.1. Exact marked count for the concrete rotations
+    lean: LatticeTriangles.Marks.marked_expansion
+    module: lean/GridIdentity.lean
+    status: proved
+  - source: Section 8.3. Realize the expansion at each grid index at least three
+    lean: LatticeTriangles.Marks.grid_identity
+    module: lean/GridIdentity.lean
+    status: proved
+  - source: Proposition 4.2. Uniform discrepancy for the actual marked count
+    lean: LatticeTriangles.Marks.marked_estimate
+    module: lean/GridIdentity.lean
+    status: proved
+  - source: Section 8.4. Three polygon counts including unit multiples
+    lean: LatticeTriangles.Marks.directed_card
+    module: lean/DirectionCount.lean
+    status: proved
+  - source: Section 8.4. Translate the interior after removing one row and one column
+    lean: LatticeTriangles.Sieve.total_step
+    module: lean/PolygonStep.lean
+    status: proved
+  - source: Section 8.4. Quadratic formula with a bounded periodic correction
+    lean: LatticeTriangles.Sieve.total_scaled
+    module: lean/PolygonPeriod.lean
+    status: proved
+  - source: Section 8.4. Möbius inversion of the content decomposition
+    lean: LatticeTriangles.Sieve.primitive_sum
+    module: lean/PolygonContents.lean
+    status: proved
+  - source: Section 8.4. Upper bound for marked labels and equality when the split part is exhausted
+    lean: LatticeTriangles.Marks.bound_by_polygon
+    module: lean/DirectionEstimate.lean
+    status: proved
+  - source: Section 8.4. Uniform error up to five million for each polygon
+    lean: LatticeTriangles.Sieve.polygon_error
+    module: lean/PolygonError.lean
+    status: proved
+  - source: Section 8.4. Soundness of each packed count in a verified table
+    lean: LatticeTriangles.Sieve.slot_correct
+    module: lean/TableSound.lean
+    status: proved
+  - source: Section 8.4. Bounds using the table and the analytic enclosure respectively
+    lean: LatticeTriangles.Sieve.boundsJ
+    module: lean/DirectionBounds.lean
+    status: proved
+  - source: Section 8.4. Control of the square sum by the divisor count and divisor sum
+    lean: LatticeTriangles.Sieve.square_bound
+    module: lean/SieveDivisors.lean
+    status: proved
+  - source: Section 8.4. Reconstruct a divisor sum from a checked factorization
+    lean: LatticeTriangles.Sieve.certified_sum
+    module: lean/FactorLists.lean
+    status: proved
+  - source: Section 8.4. Validate the earlier multiple and its lower bound
+    lean: LatticeTriangles.Sieve.earlier_sound
+    module: lean/SieveScores.lean
+    status: proved
+  - source: Section 8.4. Exclude all remaining multiples at once
+    lean: LatticeTriangles.Sieve.prune_sound
+    module: lean/SievePrune.lean
+    status: proved
+  - source: Section 8.4. A successful check bounds every eligible integer in a node
+    lean: LatticeTriangles.Sieve.tree_sound
+    module: lean/SieveTree.lean
+    status: proved
+  - source: Section 8.4. Strict comparison on one interval
+    lean: LatticeTriangles.Sieve.row_sound
+    module: lean/SieveTree.lean
+    status: proved
+  - source: Section 8.4. Join verified adjacent intervals
+    lean: LatticeTriangles.Sieve.chain_sound
+    module: lean/SieveChain.lean
+    status: proved
+  - source: Section 8.4. Check the comparison at 189 using 180
+    lean: LatticeTriangles.Sieve.at189
+    module: lean/ShortComparisons.lean
+    status: proved
+  - source: Section 8.4. Check the comparison at 315 using 312
+    lean: LatticeTriangles.Sieve.at315
+    module: lean/ShortComparisons.lean
+    status: proved
+  - source: Section 8.4. Combine ten blocks into the full range of the division tree
+    lean: LatticeTriangles.Sieve.all_intervals
+    module: lean/RecordTheorem.lean
+    status: proved
+  - source: Section 6, two-polygon computation
     status: not-formalized
-    note: Infinitude is unconditional. The implication from the strict comparison to both conjectures
-      is unconditional. The proof of the strict comparison in Lean takes the three premises in Section
-      8.2.
-  - source: Theorem 1.2 and Proposition 5.2
+    note: The four direct counts and this particular external implementation are cross-checks. The formal
+      proof of Proposition 6.2 follows the alternative finite argument of Section 8.4.
+  - source: Section 7, Lemma 7.1 and Figure 1
     status: not-formalized
-    note: The combined argument gives a positive, strictly earlier multiple with larger count after the
-      three premises. The large range uses the estimate and weight comparison, together with the verified
-      arithmetic witness.
-  - source: Lemma 2.1 and Lemma 2.2
+    note: The lower bound for the corner area is proved on paper. The figure illustrates one instance.
+  - source: Section 7, Theorem 7.2 and Corollary 7.3
     status: not-formalized
-    note: Coordinate inequalities, the projection bounds and the short coefficient calculation are in
-      Lean. The geometry of the classification and the count by ordering directions are on paper.
-  - source: Lemma 2.3 and equations (2.1) and (2.2)
+    note: The growing divisibility bound and its consequence for the density of records are paper results.
+  - source: Section 8.2, independent computations
     status: not-formalized
-    note: The restriction to three possible squared lengths is in Lean. The classification of the thin
-      lattice, orbit corrections and the isosceles formula are on paper.
-  - source: Definitions 2 and 3, equation (3.1) and Proposition 3.1
-    status: not-formalized
-    note: Unit orbits, Gaussian inclusion-exclusion and the exact formula for marked vectors are on paper.
-      Two computations compare the resulting counts with determinant enumeration through 666.
-  - source: Lemma 4.1, Proposition 4.2 and equations (4.1) and (4.2)
-    status: not-formalized
-    note: The lattice discrepancy bound, Möbius inversion and estimates on the sum of errors are on paper,
-      with rational checks of individual constants in constants.py.
-  - source: Definition 4 and Lemma 4.3
-    status: not-formalized
-    note: The average area, the probability distribution and both weight ratios are on paper.
-  - source: Lemma 5.1
-    status: not-formalized
-    note: Lean checks the arithmetic replacement for every input in the large range. Its application to
-      the weight W uses the comparison from Lemma 4.3 on paper.
-  - source: Lemma 6.1 and first premise of Section 8.2
-    status: not-formalized
-    note: The identification of embeddings, forest argument and its variant for the prime 13 are on paper
-      and in the mathematical notes.
-  - source: Proposition 6.2 and second premise of Section 8.2
-    status: not-formalized
-    note: The sieve through 5,000,000 and the four direct pairs are checked by external programs. Lean
-      proves the implication from the alternative geometric bound and sieve and also the determinant parametrization.
-  - source: Lemma 7.1 and Figure 1
-    status: not-formalized
-    note: The lower bound on the increase in area is a paper proof. The finite checks of corner rectangles
-      illustrate individual instances.
-  - source: Theorem 7.2 and Corollary 7.3
-    status: not-formalized
-    note: Growing divisibility, the prime-power argument and the bound on the number of records are paper
-      results.
-  - source: Section 8.1 and third premise of Section 8.2
-    status: not-formalized
-    note: The independent 666-row check is external to Lean. Existence of the uniform approximation and
-      comparison of its weights is a hypothesis in Lean.
-acknowledgements: Felix Huber posed the conjectures. AlfredMelson and para1lel contributed the formal
-  problem and its first reduction. See NOTICE for attribution.
+    note: The 666 comparisons are external tests. The Lean table used for the two conjectures covers zero
+      through 105. No downloaded table is assumed.
+acknowledgements: Felix Huber posed the conjectures. AlfredMelson and para1lel contributed the formal problem
+  and its first reduction. See NOTICE for attribution.
 repository:
   role: substantive-development

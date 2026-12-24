@@ -12,7 +12,7 @@ The [catalogue formulation](https://github.com/lefttosolve2/open-math-agents/pul
 
 [GridToRay](../lean/GridToRay.lean) proves equality of the grid and ray counts at all indices. The [first reduction](https://github.com/lefttosolve2/open-math-agents/pull/297652) asks for the table from 6 through 105 and a weak comparison with an earlier multiple of six for $n\ge106$ with $6\nmid n$. The table [proof](https://github.com/lefttosolve2/open-math-agents/pull/311866) and the direct checks before six give the 32 terms ending at 105. [AssembleRecords](../lean/AssembleRecords.lean) proves that the remaining requirement for the two conjectures is precisely divisibility of all record indices from 106 on.
 
-Theorem 1.2 gives an earlier **positive** multiple with **strictly larger** count. In [RecordResults](../lean/RecordResults.lean), `strict_transfer` uses the grid equality and weakens that comparison. Then `original_of_strict` and `indexed_of_strict` deduce both formulations. These are proved implications. Their common premise is the universal comparison, whose own derivation still needs the three inputs below.
+Theorem 1.2 gives an earlier **positive** multiple with **strictly larger** count. In [RecordResults](../lean/RecordResults.lean), `strict_transfer` uses the grid equality and weakens that comparison. Then `original_of_strict` and `indexed_of_strict` deduce both formulations. The [unconditional proof](../lean/RecordTheorem.lean) supplies this universal comparison, then gives `record_conjectures` and `indexed_records`. The separate [infinitude argument](../lean/Sequence.lean) ensures that each sequence position exists.
 
 ## Second reduction
 
@@ -20,8 +20,11 @@ The [second reduction](https://github.com/lefttosolve2/open-math-agents/pull/312
 [RangeSpec](../lean/RangeSpec.lean). In what follows, **H1 to H4 refer
 to this new split**, with namespace `OMA.R_oeis_a372916_R1_H2_R1`.
 [RangeBridge](../lean/RangeBridge.lean) proves that these four statements
-suffice. H4 is proved here. The following mathematical explanations
-of H1 to H3 describe the outstanding formalization work.
+suffice. The corresponding proofs are `geometry`, `finite_sieve` and
+`uniform_estimate` in [RecordTheorem](../lean/RecordTheorem.lean), and
+`arithmetic` in [RecordResults](../lean/RecordResults.lean). Each is
+proved without assumptions. Below, $H(2n)$ in the paper is `H n` in Lean,
+while $S(2n)$ denotes the split part of $2n$.
 
 ## H1. A geometric bound
 
@@ -54,6 +57,12 @@ $\pi$ and $\bar\pi$. Whenever both marked vectors fit, they are the
 two ends of the corresponding forest edge. Hence all identifications
 are accounted for, $M=U$, and $U+1\le2T+H$.
 
+[DirectionEstimate](../lean/DirectionEstimate.lean) proves this assertion for
+the oriented count using [KeepLabels](../lean/KeepLabels.lean) and
+[RigidDirections](../lean/RigidDirections.lean). The exact formula
+[I(n)+1](../lean/IsoProduct.lean) is a product over the prime powers in $n$.
+The [bridge](../lean/IsoBridge.lean) then gives both original inequalities.
+
 ## H2. A finite inequality
 
 [three_polygons.c](../computations/three_polygons.c) maintains the
@@ -79,6 +88,17 @@ $n=315$. This slack is a difference of bounds for **twice** the count.
 The direct difference of counts at 312 and 315 is 118. Section 6
 proves the desired comparison with two polygons and four direct checks.
 The extra polygon permits a uniform finite statement in Lean. [columns.py](../computations/columns.py) checks the same statement by a separate column count. Both sieves are external programs.
+
+The proof does not trust either program. [TableSound](../lean/TableSound.lean)
+checks 1,025 radii per polygon using the content recurrence. [DirectionBounds](../lean/DirectionBounds.lean)
+proves outward bounds for larger radii. At each node of the [division tree](../lean/SieveTree.lean),
+the proof either bounds all remaining candidates at once, checks a single
+candidate, or splits on divisibility. Each successful comparison supplies
+the left endpoint of its interval as the required witness. The two
+[short comparisons](../lean/ShortComparisons.lean) use $m=180$ at $n=189$
+and $m=312$ at $n=315$. [RecordTheorem](../lean/RecordTheorem.lean)
+joins all ten blocks and derives both H2 and the stronger test with the
+exact isosceles correction.
 
 ## H3. An estimate and a ratio
 
@@ -110,6 +130,15 @@ of $s$, the relative cost of adjoining $s$ decreases or stays constant
 as the initial exponent increases. This is the monotonicity of successive
 ratios of finite geometric sums used in Section 5.
 
+The concrete area function is `Squares.splitArea` from
+[NormFrames](../lean/NormFrames.lean). Its divisibility monotonicity and the
+area bounds hold for the same function. [GridIdentity](../lean/GridIdentity.lean)
+realizes the signed expansion on actual grid labels, including the rotation
+of each summand. [WindowExpansion](../lean/WindowExpansion.lean) and
+[MarkedEstimate](../lean/MarkedEstimate.lean) give the required estimates.
+The result concerns every $n\ge3$, including the smaller arguments needed
+when the earlier multiple falls below the cutoff.
+
 ## H4. Arithmetic replacement
 
 [DivLarge](../lean/DivLarge.lean) handles a prime factor at least 37.
@@ -121,4 +150,4 @@ $m=bkv$ is at least $53/50$ times the one at $n$. The relative gain
 is at least $27/500$ in units of $n^2$, larger than the combined
 error $2/40$.
 
-The solution derives the strict comparison using H1 and H2 in the finite range, and H3 together with the proved H4 in the large range. The conditional statements expose their assumptions as arguments. See the full [theorem map](theorem-map.md) and [axiom reports](../verification/lean.log).
+The solution derives the strict comparison using H1 and H2 in the finite range, and H3 together with the proved H4 in the large range. The intermediate implications expose their assumptions as arguments. The final proof discharges all four. See the full [theorem map](theorem-map.md) and [axiom reports](../verification/lean.log).

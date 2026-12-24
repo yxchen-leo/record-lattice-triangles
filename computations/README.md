@@ -45,6 +45,27 @@ omits the full determinant recount.
   lower bound or reduce the current positive slack. Both implementations
   give a least slack of 167 at n = 315 in the bounds on twice the count.
 
+## Generating the Lean data
+
+[The generator](../scripts/sieve_intervals.py) independently enumerates
+coprime pairs for each of the three polygons at radii 0 through 1,024.
+It also filters the 558 increasing C candidates to 535 successive
+witness intervals by computing conservative lower scores. Those scores
+use all divisors in the correction at the earlier index. The files
+contain endpoints and thresholds. The proof checks every inequality.
+
+~~~sh
+cc -O3 -std=c11 -DSIEVE_RECORDS computations/three_polygons.c -o three_polygons
+./three_polygons | python -B scripts/sieve_intervals.py -
+~~~
+
+The default operation compares the result with the Lean sources.
+Use `--write` only when regenerating the numeric literals and interval files.
+The main computation checker runs the comparison automatically.
+The switch `-DEXACT_ISOSCELES` instead uses the product from (8.1) at
+both indices. Both C and Python find a minimum difference of 236 at 315,
+twice the difference of the two ordinary counts.
+
 ## Other checks
 
 divisor_test.py searches for replacement factors. generate_trees.py

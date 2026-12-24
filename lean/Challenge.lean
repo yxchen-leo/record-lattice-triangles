@@ -16,6 +16,16 @@ public import Mathlib.Data.Nat.Nth
 public import Mathlib.Data.Finset.Max
 public import Mathlib.Data.Nat.Prime.Basic
 public import Mathlib.Algebra.Order.Ring.Abs
+public import Mathlib.NumberTheory.SumTwoSquares
+public import Mathlib.NumberTheory.ArithmeticFunction.Zeta
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+public import Mathlib.Data.Nat.Totient
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.Analysis.Complex.Isometry
+public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
+public import Mathlib.MeasureTheory.Measure.Real
 
 @[expose] public section
 /-!
@@ -352,6 +362,449 @@ theorem strict_conditional (h₁ : H1) (h₂ : H2) (h₃ : H3) : StrictCompariso
   sorry
 
 theorem conditional_indexed (h₁ : H1) (h₂ : H2) (h₃ : H3) :
+    Nat.nth IsRecord 4 = 5 ∧
+    (∀ j, (Nat.nth IsRecord j).Coprime 6 ↔ j = 4) ∧
+    (∀ j, 32 ≤ j → 6 ∣ Nat.nth IsRecord j) := by
+  sorry
+
+end LatticeTriangles
+
+namespace RecordTriangleClaim
+
+open OMA.S_oeis_a372916
+
+/-- Count isosceles classes in the grid without reference to any reduction. -/
+theorem isoscelesFormula (n : ℕ) (hn : 0 < n) :
+    let vertices : Finset (GridPoint n × GridPoint n × GridPoint n) := Finset.univ
+    let shapes := (vertices.filter fun s => 0 < n ∧ twiceArea s.1 s.2.1 s.2.2 = 2*n).image
+      fun s => triangleSignature s.1 s.2.1 s.2.2
+    (shapes.filter fun s => ¬ s.Nodup).card + 1 =
+      ∏ p ∈ n.primeFactors,
+        if p % 4 = 3 then n.factorization p + 1 else 2 * n.factorization p + 1 := by
+  sorry
+
+end RecordTriangleClaim
+
+namespace LatticeTriangles
+open OMA.S_oeis_a372916
+open OMA.R_oeis_a372916_R1_H2_R1
+
+/-- Grid shapes are sorted triples of squared lengths. -/
+def classes (n : ℕ) : Finset (List ℕ) :=
+  let grid : Finset (GridPoint n × GridPoint n × GridPoint n) := Finset.univ
+  (grid.filter fun s => 0 < n ∧ twiceArea s.1 s.2.1 s.2.2 = 2*n).image
+    fun s => triangleSignature s.1 s.2.1 s.2.2
+
+def isosceles (n : ℕ) : Finset (List ℕ) :=
+  (classes n).filter fun s => ¬ s.Nodup
+
+def isoSides (n i : ℕ) : List ℕ :=
+  let t := i + n^2 / i
+  [t,t,4*i].mergeSort (· ≤ ·)
+
+def normDivisors (n : ℕ) : Finset ℕ :=
+  (n^2).divisors.filter fun d => ∃ x y : ℕ, d = x^2 + y^2
+
+def normFactor (p e : ℕ) : ℕ := if p % 4 = 3 then e + 1 else 2*e + 1
+
+/-- Only scalene classes have two distinct orientations. -/
+def oriented (n : ℕ) : ℕ :=
+  (classes n).card + ((classes n).filter fun s => s.Nodup).card
+
+def correction (n : ℕ) : ℕ :=
+  ∏ p ∈ n.primeFactors, normFactor p (n.factorization p)
+
+def DirectionEstimate : Prop :=
+  ∀ n : ℕ, 3 ≤ n → oriented n + H n ≤ U n + 1 ∧
+    (clean (n / D n) → U n + 1 ≤ oriented n + H n)
+
+def PreciseSieve : Prop :=
+  ∀ n : ℕ, 106 ≤ n → n ≤ 5000000 → ¬ 6 ∣ n →
+    ∃ m : ℕ, 3 ≤ m ∧ m < n ∧ 6 ∣ m ∧ clean (m / D m) ∧
+      U n + correction n + H m < U m + correction m + H n
+
+theorem side_identity {n : ℕ} {p q r : GridPoint n} (ha : twiceArea p q r = 2*n) :
+    let x := squaredLength p q
+    let y := squaredLength p r
+    let z := squaredLength q r
+    2*(x*y+x*z+y*z) = x^2+y^2+z^2+16*n^2 := by
+  sorry
+
+theorem iso_factors {n t b : ℕ} (hn : 0 < n) (h : 4*t*b = b^2+16*n^2) :
+    ∃ i j : ℕ, 0 < i ∧ 0 < j ∧ i*j = n^2 ∧ b = 4*i ∧ t = i+j := by
+  sorry
+
+theorem no_equilateral {n : ℕ} {p q r : GridPoint n} (hn : 0 < n)
+    (ha : twiceArea p q r = 2*n) (he : squaredLength p q = squaredLength p r) :
+    squaredLength q r ≠ squaredLength p q := by
+  sorry
+
+theorem split_norm {n i : ℕ} (hi : i ∈ normDivisors n) :
+    ∃ a b x y : ℕ, 0 < a ∧ 0 < b ∧
+      i = a^2*(x^2+y^2) ∧ n = a*b*(x^2+y^2) := by
+  sorry
+
+theorem realize_norm {n i : ℕ} (hi : i ∈ normDivisors n) (hne : i ≠ n^2) :
+    isoSides n i ∈ isosceles n := by
+  sorry
+
+theorem iso_param {n : ℕ} {l : List ℕ} (hl : l ∈ isosceles n) :
+    ∃ i ∈ (normDivisors n).erase (n^2), isoSides n i = l := by
+  sorry
+
+theorem iso_injective (n : ℕ) : Function.Injective (isoSides n) := by
+  sorry
+
+theorem iso_image (n : ℕ) :
+    isosceles n = ((normDivisors n).erase (n^2)).image (isoSides n) := by
+  sorry
+
+theorem iso_count {n : ℕ} (hn : 0 < n) :
+    (isosceles n).card + 1 = (normDivisors n).card := by
+  sorry
+
+theorem iso_bound {n : ℕ} (hn : 0 < n) :
+    (isosceles n).card + 1 ≤ (n^2).divisors.card ∧ (n^2).divisors.card ≤ 2*n-1 := by
+  sorry
+
+theorem norm_product {n : ℕ} (hn : 0 < n) :
+    (normDivisors n).card = ∏ p ∈ n.primeFactors, normFactor p (n.factorization p) := by
+  sorry
+
+theorem divisor_lower {n : ℕ} (hn : 0 < n) :
+    n.divisors.card ≤ (isosceles n).card + 1 := by
+  sorry
+
+theorem divisor_equality {n : ℕ} (hn : 0 < n) :
+    (isosceles n).card + 1 = (n^2).divisors.card ↔
+      ∀ p ∈ n.primeFactors, p % 4 ≠ 3 := by
+  sorry
+
+theorem count_with_product {n : ℕ} (hn : 0 < n) :
+    2*triangleCount n + 1 = oriented n +
+      ∏ p ∈ n.primeFactors, normFactor p (n.factorization p) := by
+  sorry
+
+theorem corrected (hg : DirectionEstimate) (n : ℕ) (hn : 3 ≤ n) :
+    2*triangleCount n + H n ≤ U n + correction n ∧
+    (clean (n / D n) → 2*triangleCount n + H n = U n + correction n) := by
+  sorry
+
+theorem original_geometry (hg : DirectionEstimate) : H1 := by
+  sorry
+
+theorem precise_of_old (hs : H2) : PreciseSieve := by
+  sorry
+
+theorem precise_finite (hg : DirectionEstimate) (hs : PreciseSieve)
+    (n : ℕ) (hn : 106 ≤ n) (he : n ≤ 5000000) (hd : ¬ 6 ∣ n) :
+    ∃ m : ℕ, 0 < m ∧ m < n ∧ 6 ∣ m ∧ triangleCount n < triangleCount m := by
+  sorry
+
+theorem precise_strict (hg : DirectionEstimate) (hs : PreciseSieve) (hu : H3) :
+    StrictComparison := by
+  sorry
+
+theorem precise_records (hg : DirectionEstimate) (hs : PreciseSieve) (hu : H3) :
+    RecordConjectures := by
+  sorry
+
+end LatticeTriangles
+
+namespace LatticeTriangles.Weight
+
+open ArithmeticFunction Real
+open scoped ArithmeticFunction.sigma
+open LatticeDivisors
+
+def mass (d : ℕ) : ℝ := (σ 1 d : ℕ)
+
+def splitPart (n : ℕ) : ℕ :=
+  n.factorization.prod fun p e => (if p % 4 = 1 then p else 1)^e
+
+def core (n : ℕ) : ℕ :=
+  n.factorization.prod fun p e => (if p % 4 = 1 then 1 else p)^e
+
+noncomputable def reciprocal (d : ℕ) : ℝ := mass d / d
+
+noncomputable def weightedSum (A : ℕ → ℝ) (s : ℕ) : ℝ :=
+  ∑ f ∈ s.divisors, ((s/f).totient : ℝ) * A f
+
+noncomputable def average (A : ℕ → ℝ) (s : ℕ) : ℝ := weightedSum A s / s
+
+noncomputable def W (A : ℕ → ℝ) (d : ℕ) : ℝ :=
+  reciprocal (core d) * average A (splitPart d)
+
+def AreaBounds (A : ℕ → ℝ) : Prop :=
+  (∀ d, 0 < d → 1 ≤ A d ∧ A d ≤ 11 / 7) ∧
+    ∀ m n, 0 < n → m ∣ n → A m ≤ A n
+
+def Admissible (A : ℕ → ℝ) : Prop :=
+  (∀ d, 0 < d → 1 ≤ A d ∧ A d ≤ π / ((2:ℕ):ℝ)) ∧
+    ∀ m n, 0 < n → m ∣ n → A m ≤ A n
+
+noncomputable def zetaTwo : ℝ := π^2 / 6
+
+noncomputable def mainWeight (A : ℕ → ℝ) (z : ℝ) (n : ℕ) : ℝ := W A (2*n) / z
+
+theorem ratio_mul {n s v : ℕ} (hn : 0 < n) (hv : 0 < v) (hs : 0 < s) :
+    mass (s*(n*v)) / mass (n*v) ≤ mass (s*n) / mass n ∧
+      (s.Coprime v → mass (s*(n*v)) / mass (n*v) = mass (s*n) / mass n) := by
+  sorry
+
+theorem reciprocal_sum {n : ℕ} (hn : 0 < n) :
+    reciprocal n = ∑ d ∈ n.divisors, 1 / (d:ℝ) := by
+  sorry
+
+theorem average_formula {n : ℕ} (A : ℕ → ℝ) (hn : 0 < n) :
+    average A n = ∑ f ∈ n.divisors, A f / f *
+      ∏ p ∈ (n/f).primeFactors, (1 - (p:ℝ)⁻¹) := by
+  sorry
+
+theorem increment {p t : ℕ} (A : ℕ → ℝ) (hp : p.Prime) (ht : 0 < t)
+    (hc : p.Coprime t) (e : ℕ) :
+    weightedSum A (p^(e+1)*t) - p * weightedSum A (p^e*t) =
+      ∑ d ∈ t.divisors, ((t/d).totient:ℝ) * (A (p^(e+1)*d) - A (p^e*d)) := by
+  sorry
+
+theorem average_range {A : ℕ → ℝ} {n : ℕ} (ha : Admissible A) (hn : 0 < n) :
+    1 ≤ average A n ∧ average A n ≤ π / ((2:ℕ):ℝ) := by
+  sorry
+
+theorem growth {A : ℕ → ℝ} {m n : ℕ} (ha : AreaBounds A)
+    (hm : 0 < m) (hn : 0 < n) (h : m ∣ n) :
+    1 ≤ W A n / W A m ∧ W A n / W A m ≤ reciprocal n / reciprocal m ∧
+      (splitPart (n/m) = 1 → W A n / W A m = reciprocal n / reciprocal m) := by
+  sorry
+
+theorem exchange {A : ℕ → ℝ} {x s u k v : ℕ} (ha : AreaBounds A)
+    (hx : 0 < x) (hv : 0 < v) (hs : 0 < s) (hu : 0 < u) (hk : 0 < k)
+    (hd : u ∣ k) (he : splitPart u = 1) (hc : u.Coprime v) :
+    W A (s*(x*v)) * mass (u*x) * s ≤ W A (k*(x*v)) * mass (s*x) * u := by
+  sorry
+
+theorem replacement {A : ℕ → ℝ} {b s u k v : ℕ} (ha : AreaBounds A)
+    {z : ℝ} (hz : 0 < z) (hb : 0 < b) (hs : 0 < s) (hv : 0 < v) (hk : 0 < k)
+    (hu : u ∈ ([2,3,4,6,8,16] : List ℕ)) (hd : u ∣ k) (hc : u.Coprime (b*s*v)) :
+    mainWeight A z (b*s*v) * S (b*u) * s ≤ mainWeight A z (b*k*v) * S (b*s) * u := by
+  sorry
+
+theorem lower {A : ℕ → ℝ} {n : ℕ} (ha : Admissible A) (hn : 0 < n) :
+    9/10 < mainWeight A zetaTwo n := by
+  sorry
+
+end LatticeTriangles.Weight
+
+namespace LatticeTriangles
+open Weight
+open OMA.S_oeis_a372916
+open OMA.R_oeis_a372916_R1_H2_R1
+
+def adjusted (n : ℕ) : ℕ := oriented n + H n - 1
+
+noncomputable def discrepancy (x : ℝ) : ℝ :=
+  ((9:ℕ):ℝ) * (((2:ℕ):ℝ)*x)^(1 / ((3:ℕ):ℝ)) * x * (((7:ℕ):ℝ)+((3:ℕ):ℝ)*Real.log x)
+
+def MarkedEstimate (A : ℕ → ℝ) : Prop :=
+  ∀ n : ℕ, 3 ≤ n →
+    |(adjusted n:ℝ) - (n:ℝ)^2*mainWeight A zetaTwo n| ≤ discrepancy n
+
+theorem H_formula {n : ℕ} (hn : 0 < n) :
+    (H n : ℝ) = 2*n*reciprocal (core (2*n)) ∧
+      (H n : ℝ) = splitPart (2*n) * mass (core (2*n)) := by
+  sorry
+
+theorem H_lower {n : ℕ} (hn : 0 < n) : 2*n ≤ H n := by
+  sorry
+
+theorem H_upper {n : ℕ} (hn : 0 < n) :
+    (H n : ℝ) ≤ 2*n*(1+Real.log (2*n)) := by
+  sorry
+
+theorem adjusted_exact {n : ℕ} (hn : 0 < n) :
+    2*triangleCount n + H n = adjusted n + correction n := by
+  sorry
+
+theorem conversion {n : ℕ} (hn : 0 < n) :
+    (adjusted n:ℝ) - 2*n*(1+Real.log (2*n)) ≤ 2*triangleCount n ∧
+    2*(triangleCount n:ℝ) ≤ adjusted n := by
+  sorry
+
+theorem uniform_errors {x : ℝ} (hx : 1 ≤ x) :
+    discrepancy x ≤ 106920/5000000 * (max 5000000 x)^2 ∧
+    2*x*(1+Real.log (2*x)) ≤ 36/5000000 * (max 5000000 x)^2 := by
+  sorry
+
+theorem error_cutoff {x : ℝ} (hx : 1 ≤ x) :
+    discrepancy x + 2*x*(1+Real.log (2*x)) ≤ (max 5000000 x)^2 / 40 ∧
+    2*discrepancy x + 2*x*(1+Real.log (2*x)) < 43/1000 * (max 5000000 x)^2 := by
+  sorry
+
+theorem grid_error {A : ℕ → ℝ} (hM : MarkedEstimate A) (n : ℕ) (hn : 3 ≤ n) :
+    |(2:ℝ)*triangleCount n - (n:ℝ)^2*mainWeight A zetaTwo n| ≤
+      discrepancy n + 2*n*(1+Real.log (2*n)) := by
+  sorry
+
+theorem uniform_of_marked {A : ℕ → ℝ} (ha : Admissible A) (hM : MarkedEstimate A) :
+    H3 := by
+  sorry
+
+theorem main_gain {A : ℕ → ℝ} (ha : Admissible A) (n : ℕ) (hn : 5000000 ≤ n)
+    (hd : ¬ 6 ∣ n) : ∃ m : ℕ, 0 < m ∧ m < n ∧ 6 ∣ m ∧
+      53*(n:ℝ)^2*W A (2*n) ≤ 50*(m:ℝ)^2*W A (2*m) := by
+  sorry
+
+theorem large_of_marked {A : ℕ → ℝ} (ha : Admissible A) (hM : MarkedEstimate A)
+    (n : ℕ) (hn : 5000000 ≤ n) (hd : ¬ 6 ∣ n) :
+    ∃ m : ℕ, 0 < m ∧ m < n ∧ 6 ∣ m ∧ triangleCount n < triangleCount m := by
+  sorry
+
+theorem comparison_of_marked {A : ℕ → ℝ} (ha : Admissible A) (hM : MarkedEstimate A)
+    (hg : DirectionEstimate) (hs : PreciseSieve) : StrictComparison := by
+  sorry
+
+theorem records_of_marked {A : ℕ → ℝ} (ha : Admissible A) (hM : MarkedEstimate A)
+    (hg : DirectionEstimate) (hs : PreciseSieve) : RecordConjectures := by
+  sorry
+
+end LatticeTriangles
+
+namespace LatticeTriangles.Primitive
+
+open Real Finset Weight ArithmeticFunction
+open scoped ArithmeticFunction.Moebius
+
+theorem inv_zeta_sum : HasSum (fun k : ℕ => (μ k:ℝ) / (k:ℝ)^2) (1 / zetaTwo) := by
+  sorry
+
+theorem zeta_tail {l : ℕ} (hl : 0 < l) :
+    |(∑ k ∈ Icc 1 l, (μ k:ℝ) / (k:ℝ)^2) - 1 / zetaTwo| ≤ 1/(l:ℝ) := by
+  sorry
+
+def point (v : ℤ × ℤ) : ℝ × ℝ := (v.1,v.2)
+
+def Gauge (q : ℝ × ℝ → ℝ) : Prop :=
+  (∀ x, max |x.1| |x.2| ≤ √((2:ℕ):ℝ) * q x) ∧
+  (∀ r : ℝ, 0 ≤ r → ∀ x : ℝ × ℝ, q (r*x.1,r*x.2) = r * q x) ∧
+    ∀ x y, q x - q y ≤ √((2:ℕ):ℝ) * max |x.1 - y.1| |x.2 - y.2|
+
+noncomputable def window (q : ℝ × ℝ → ℝ) (R : ℝ) : Finset (ℤ × ℤ) :=
+  let l : ℤ := ⌊√((2:ℕ):ℝ) * R⌋₊
+  (Icc (-l) l ×ˢ Icc (-l) l).filter fun v => q (point v) ≤ R
+
+noncomputable def nonzeroPoints (q : ℝ × ℝ → ℝ) (R : ℝ) : Finset (ℤ × ℤ) :=
+  (window q R).erase (0,0)
+
+noncomputable def latticeCount (q : ℝ × ℝ → ℝ) (R : ℝ) : ℝ :=
+  ((nonzeroPoints q R).card:ℝ) / 4
+
+noncomputable def primitiveCount (q : ℝ × ℝ → ℝ) (R : ℝ) : ℝ :=
+  (((nonzeroPoints q R).filter fun v => Int.gcd v.1 v.2 = 1).card:ℝ) / 4
+
+noncomputable def estimate (F : ℝ → ℝ) (R : ℝ) : ℝ :=
+  ∑ d ∈ Icc 1 ⌊√((2:ℕ):ℝ) * R⌋₊, (μ d:ℝ) * F (R / d)
+
+theorem inversion {q : ℝ × ℝ → ℝ} (hq : Gauge q) (R : ℝ) :
+    primitiveCount q R = estimate (latticeCount q) R := by
+  sorry
+
+def region (q : ℝ × ℝ → ℝ) (R : ℝ) : Set (ℝ × ℝ) := {x | q x ≤ R}
+
+open MeasureTheory
+
+noncomputable def area (q : ℝ × ℝ → ℝ) : ℝ :=
+  volume.real (region q 1) / ((4:ℕ):ℝ)
+
+theorem region_area {q : ℝ × ℝ → ℝ} {R : ℝ} (hq : Gauge q) (hR : 0 < R) :
+    volume.real (region q R) = 4 * area q * R^2 := by
+  sorry
+
+def TileBounds (F : ℝ → ℝ) (A : ℝ) : Prop :=
+  (∀ R, 0 < R → √((2:ℕ):ℝ) * R < 1 → F R = 0) ∧
+    ∀ R, 1 ≤ √((2:ℕ):ℝ) * R →
+      A * (R - √((2:ℕ):ℝ) / ((2:ℕ):ℝ))^2 - 1 / ((4:ℕ):ℝ) ≤ F R ∧ F R ≤ A * (R + √((2:ℕ):ℝ) / ((2:ℕ):ℝ))^2 - 1 / ((4:ℕ):ℝ)
+
+theorem tiling {q : ℝ × ℝ → ℝ} (hq : Gauge q) :
+    TileBounds (latticeCount q) (area q) := by
+  sorry
+
+theorem count_error {q : ℝ × ℝ → ℝ} {R : ℝ} (hq : Gauge q)
+    (ha : 1 ≤ area q ∧ area q ≤ π/2) (hR : 0 < R) :
+    |primitiveCount q R - area q * R^2 / zetaTwo| ≤ R * (7+3*Real.log (max 1 R)) := by
+  sorry
+
+end LatticeTriangles.Primitive
+
+namespace LatticeTriangles.Squares
+
+open Real Finset Primitive Weight
+
+noncomputable def embed (x : ℝ × ℝ) : ℂ := Complex.measurableEquivRealProd.symm x
+
+noncomputable def box (z : ℂ) : ℝ := max |z.re| |z.im|
+
+noncomputable def gauge (U : Finset Circle) (x : ℝ × ℝ) : ℝ :=
+  if h : U.Nonempty then U.inf' h (fun u => box (rotation u (embed x)))
+  else box (embed x)
+
+theorem valid {U : Finset Circle} (hu : U.Nonempty) : Gauge (gauge U) := by
+  sorry
+
+theorem frame_comparison {U V : Finset Circle} (hu : U.Nonempty) (hv : V.Nonempty)
+    (a : Circle) (h : ∀ u ∈ U, u*a ∈ V) :
+    area (gauge U) ≤ area (gauge V) := by
+  sorry
+
+theorem lower_area {U : Finset Circle} (hu : U.Nonempty) : 1 ≤ area (gauge U) := by
+  sorry
+
+theorem upper_area {U : Finset Circle} (hu : U.Nonempty) : area (gauge U) ≤ π/2 := by
+  sorry
+
+theorem primitive_discrepancy {U : Finset Circle} (h : U.Nonempty) {R : ℝ} (hR : 0 < R) :
+    |primitiveCount (gauge U) R - area (gauge U) * R^2 / zetaTwo| ≤ R * (7+3*log (max 1 R)) := by
+  sorry
+
+end LatticeTriangles.Squares
+
+namespace LatticeTriangles.Marks
+open LatticeTriangles
+
+theorem direction_estimate : DirectionEstimate := by
+  sorry
+
+end LatticeTriangles.Marks
+
+namespace LatticeTriangles
+open OMA.S_oeis_a372916 OMA.R_oeis_a372916_R1_H2_R1
+
+theorem area_estimate : ∃ A : ℕ → ℝ, Weight.Admissible A ∧ MarkedEstimate A := by
+  sorry
+
+theorem geometry : H1 := by
+  sorry
+
+theorem finite_sieve : H2 := by
+  sorry
+
+theorem precise_sieve : PreciseSieve := by
+  sorry
+
+theorem uniform_estimate : H3 := by
+  sorry
+
+theorem strict_comparison : StrictComparison := by
+  sorry
+
+theorem record_conjectures : RecordConjectures := by
+  sorry
+
+theorem record_tail : ∀ i, 106 ≤ i → IsRecord i → 6 ∣ i := by
+  sorry
+
+open scoped Classical
+
+theorem indexed_records :
     Nat.nth IsRecord 4 = 5 ∧
     (∀ j, (Nat.nth IsRecord j).Coprime 6 ↔ j = 4) ∧
     (∀ j, 32 ≤ j → 6 ∣ Nat.nth IsRecord j) := by

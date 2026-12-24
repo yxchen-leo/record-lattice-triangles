@@ -1,27 +1,27 @@
-PASS tectonic RecordLatticeTriangles.pdf (168064 bytes)
+PASS tectonic RecordLatticeTriangles.pdf (178544 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic RecordLatticeTriangles.pdf (168064 bytes)
+PASS tectonic RecordLatticeTriangles.pdf (178544 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP RecordLatticeTriangles-arXiv.zip 61 files SHA256 4ac4474f95b66f67579e8820739e622b81d14393ac504036613273c2fab3544f
-
-Layout check using Poppler
-US Letter, 17 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
-01  28.58  28.40  48.15  25.40
-02  28.58  28.40  27.52  37.57
-03  28.75  28.40  27.52  34.75
-04  28.58  28.58  27.52  41.80
-05  28.58  28.40  27.52  35.98
-06  28.75  28.40  27.52  43.22
-07  28.58  28.40  27.52  32.28
-08  28.58  28.40  27.52  36.16
-09  28.58  28.40  27.52  51.33
-10  28.75  28.40  27.52  43.57
-11  28.58  28.58  27.52  35.63
-12  28.58  28.40  27.52  43.92
-13  28.75  28.75  27.52  38.28
-14  28.58  28.40  27.52  31.75
-15  28.58  28.40  27.52  58.38
-16  28.58  28.40  27.52  41.27
-17  28.75  28.75  27.52  109.54
+ZIP RecordLatticeTriangles-arXiv.zip 167 files SHA256 41d36d518fa0e5389f713c694da58e099a3ee5e27568f6b0f13817c72038e77c
+US Letter, 19 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  28.75  28.40  48.15  25.40
+02  28.58  28.40  27.52  32.10
+03  28.75  28.40  27.52  39.16
+04  28.58  28.58  27.52  37.39
+05  28.58  28.40  27.52  38.28
+06  28.75  28.40  27.52  49.21
+07  28.58  28.40  27.52  45.16
+08  28.58  28.58  27.52  38.28
+09  28.58  28.40  27.52  35.28
+10  28.75  28.40  27.52  32.10
+11  28.58  28.58  27.52  41.80
+12  28.58  28.40  27.52  43.04
+13  28.75  28.75  27.52  32.10
+14  28.58  28.40  27.52  35.81
+15  28.58  28.40  27.52  37.04
+16  28.58  28.40  27.52  41.63
+17  28.58  28.40  27.52  41.10
+18  28.75  28.40  27.52  57.15
+19  29.10  28.93  27.52  190.15
 All page margins passed, including the running heads and page numbers.

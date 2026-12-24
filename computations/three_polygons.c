@@ -1,7 +1,9 @@
-/* Integer verification of the three-polygon variant in the conditional Lean
-   reduction for A372916.R1.H2. See docs/lean-bridge.md.
+/* Independent integer verification of the three-polygon bounds
+   for A372916.R1.H2. See docs/lean-bridge.md.
    Compile e.g. cc -O3 -std=c11 three_polygons.c -o three_polygons .
-   No floating point and no input files. */
+   Add -DEXACT_ISOSCELES for the refined bound on both sides.
+   Add -DSIEVE_RECORDS without -DEXACT_ISOSCELES to emit candidates for
+   scripts/sieve_intervals.py. No floating point and no input files. */
 #ifdef SMALL_CRT
 extern int printf(const char *, ...);
 extern void *calloc(unsigned long long, unsigned long long);
@@ -59,20 +61,26 @@ int main(void){
     I *M=counts(1,0), *C5=counts(2,1), *C13=counts(3,2);
     I *H=allocI(N);
     int *split=(int*)calloc(N+1,sizeof(int));
-    I *tau2=allocI(N);
+    I *factor=allocI(N);
     unsigned char *composite=(unsigned char*)calloc(N+1,1);
     if(!split || !composite)exit(2);
-    for(int i=1;i<=N;i++){split[i]=1;tau2[i]=1;}
+    for(int i=1;i<=N;i++){split[i]=1;factor[i]=1;}
     for(int p=2;p<=N;p++)if(!composite[p]){
         for(int j=2*p;j<=N;j+=p)composite[j]=1;
         int e=1;
         for(I q=p;q<=N;q*=p,++e)
             for(int j=(int)q;j<=N;j+=(int)q) {
                 if(p%4==1)split[j]*=p;
-                /* Increasing the exponent in n from e-1 to e replaces
-                   the local factor 2e-1 of tau(n^2) by 2e+1. */
-                if (tau2[j]%(2*e-1)) exit(8);
-                tau2[j]=tau2[j]/(2*e-1)*(2*e+1);
+                /* The original sieve counts all divisors. The refined version
+                   allows only even exponents at primes p = 3 (mod 4). */
+#ifdef EXACT_ISOSCELES
+                int mult=(p%4==3 ? 1 : 2);
+#else
+                int mult=2;
+#endif
+                int old=mult*(e-1)+1;
+                if (factor[j]%old) exit(8);
+                factor[j]=factor[j]/old*(mult*e+1);
             }
     }
     /* H[n]=sum_{k|2n,split(k)=1} 2n/k */
@@ -85,15 +93,29 @@ int main(void){
     int last=0, where=0, count=0, fail=0, unnecessary=0, hits=0;
     for(int n=6;n<=N;n++){
         I sub=(n%5==0 ? C5[n/5] : (n%13==0 ? C13[n/13] : 0));
+        if (sub>M[n] || factor[n]>=2*n || H[n]<2*n) exit(9);
         I bound=M[n]-sub;
         if(n%6==0){
             if(split[n]!=1 && split[n]!=5 && split[n]!=13)continue;
+#ifdef EXACT_ISOSCELES
+            I lower=bound-H[n]+factor[n];
+#else
             I lower=bound-H[n]+1;
-            if(lower>best){best=lower;last=n;hits++;}
+#endif
+            if(lower>best){
+                best=lower;last=n;hits++;
+#ifdef SIEVE_RECORDS
+                printf("candidate %d\n", n);
+#endif
+            }
         } else if(n>=106) {
             count++;
             if(M[n]<best) unnecessary++;
-            I upper=bound-H[n]+1+tau2[n];
+#ifdef EXACT_ISOSCELES
+            I upper=bound-H[n]+factor[n];
+#else
+            I upper=bound-H[n]+1+factor[n];
+#endif
             if(upper>=best) {
                 if(fail<25)printf("unresolved n=%d m=%d upper=%lld lower=%lld split=%d\n",n,last,upper,best,split[n]);
                 fail++;
@@ -102,8 +124,11 @@ int main(void){
             if(last<6 || last>=n || last%6) exit(5);
         }
     }
+#ifdef EXACT_ISOSCELES
+    printf("Exact isosceles correction ");
+#endif
     printf("limit=%d checked=%d witnesses=%d simple=%d minimum_gap=%lld at=%d unresolved=%d\n",
             N,count,hits,unnecessary,gap,where,fail);
-    free(M); free(C5); free(C13); free(H); free(tau2); free(split); free(composite);
+    free(M); free(C5); free(C13); free(H); free(factor); free(split); free(composite);
     return fail!=0 || count!=N-105-(N/6-17);
 }

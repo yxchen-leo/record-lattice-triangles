@@ -53,18 +53,20 @@ def correction(n):
 
 
 def terms(n):
-    """Return the split part of n, H(2n), and the divisor count of n^2."""
-    split = h = tau = 1
+    """Return the split part, H(2n), tau(n²) and the norm divisor count."""
+    split = h = tau = norms = 1
     for p, e in factor(2*n):
         if p % 4 == 1:
             split *= p**e
             h *= p**e
         else:
             h *= (p**(e+1)-1)//(p-1)
-        tau *= 2*(e-int(p == 2))+1
-    if not (tau < 2*n <= h):
+        e -= int(p == 2)
+        tau *= 2*e+1
+        norms *= e+1 if p % 4 == 3 else 2*e+1
+    if not (0 < norms <= tau < 2*n <= h):
         raise AssertionError((n, tau, h))
-    return split, h, tau
+    return split, h, tau, norms
 
 
 def verify(limit):
@@ -75,6 +77,11 @@ def verify(limit):
             if direct != coprime_points(k, u, v):
                 raise AssertionError((k, u, v))
     raw = full_raw(limit)
+    for exact in (False, True):
+        pass_over_range(raw, limit, exact)
+
+
+def pass_over_range(raw, limit, exact):
     best = last = checked = changes = simple = 0
     gap = where = None
     for n in range(6, limit+1):
@@ -83,10 +90,10 @@ def verify(limit):
         if n % 6 == 0:
             if raw[n] <= best:
                 continue
-            split, h, _ = terms(n)
+            split, h, _, norms = terms(n)
             if split not in {1, 5, 13}:
                 continue
-            value = max(0, raw[n]-correction(n))-h+1
+            value = max(0, raw[n]-correction(n))-h+(norms if exact else 1)
             if value > best:
                 best, last = value, n
                 changes += 1
@@ -97,16 +104,16 @@ def verify(limit):
             simple += raw[n] < best
             if gap is not None and best-raw[n] >= gap:
                 continue
-            _, h, tau = terms(n)
-            upper = max(0, raw[n]-correction(n))-h+1+tau
+            _, h, tau, norms = terms(n)
+            upper = max(0, raw[n]-correction(n))-h+(norms if exact else 1+tau)
             if upper >= best:
                 raise AssertionError((n, last, upper, best))
             if gap is None or best-upper < gap:
                 gap, where = best-upper, n
     result = (checked, changes, simple, gap, where)
-    if result != (4_166_579, 558, 4_166_517, 167, 315):
+    if result != (4_166_579, 558, 4_166_517, 236 if exact else 167, 315):
         raise AssertionError(result)
-    print("Three-polygon check by column sums", *result)
+    print("Column sums with the exact correction" if exact else "Three-polygon check by column sums", *result)
 
 
 if __name__ == "__main__":

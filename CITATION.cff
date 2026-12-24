@@ -7,12 +7,11 @@ type: software
 authors:
 - family-names: Chen
   given-names: Yanxi
-version: 1.1.0
-date-released: '2026-12-20'
-abstract: The paper gives a computer-assisted proof of two conjectures about record indices in OEIS A372915,
-  and a growing divisibility bound. Lean verifies infinitude, the initial records, the arithmetic replacement
-  and the implication from strict comparison to both conjectures. Its derivation of the comparison has
-  three hypotheses.
+version: 1.2.0
+abstract: The article proves both conjectures on record indices in OEIS A372916 for the triangle counts
+  A372915. Lean proves that the fifth record, 5, is the only one coprime to six, that every record from
+  the 33rd onward is a multiple of six, and that there are infinitely many records. The growing divisibility
+  bound is proved on paper.
 keywords:
 - lattice triangles
 - record indices
@@ -28,5 +27,5 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/record-lattice-triangles/blob/v1.1.0/output/pdf/RecordLatticeTriangles.pdf
+  notes: Manuscript revised 24 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/record-lattice-triangles/blob/main/output/pdf/RecordLatticeTriangles.pdf

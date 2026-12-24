@@ -15,12 +15,19 @@ The determinant parametrization and initial table follow the credited
 work of para1lel. See [the source record](../verification/provenance.json)
 for exact inputs, including the original statement by AlfredMelson.
 
-The checks in this release were run with AI assistance. There is no claim
+For the 24 December revision, OpenAI Codex (`gpt-6.3-astra`) developed the
+Lean proofs of the outstanding geometric and analytic estimates, the
+certified finite sieve, the unconditional conclusions and the accompanying
+programs and text. The two arithmetic tests at 189 and 315 use the exact
+correction H. Interval endpoints are selected by a program and checked
+in the proof.
+
+The checks in this revision were run with AI assistance. There is no claim
 of independent human verification, peer review or established publication
 priority. Two implementations of a computation still share the underlying
 mathematical specification. In particular, the Lean kernel checks the
-listed results and the conditional implication. The paper provides the
-unbounded geometric and analytic arguments.
+two record conjectures and the stronger comparison over the full domain.
+The growing divisibility bound and its counting corollary are paper results.
 
 [HISTORY.md](../HISTORY.md) records the original problem, earlier computations
 and related Lean contributions. [NOTICE](../NOTICE) describes the software

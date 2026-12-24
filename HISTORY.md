@@ -1,5 +1,11 @@
 # History and related work
 
+## Main branch v1.2.0 · 24 December 2026
+
+The first two theorems now have unconditional Lean proofs. The development derives the exact isosceles correction, accounts for the single missing label, identifies the Gaussian rotation orbits and proves the uniform estimate. The three-polygon comparison uses a checked division tree with 535 successive intervals. It retains the two earlier reductions as implications and supplies their inputs locally.
+
+The revised manuscript describes the distinct finite arguments in Sections 6 and 8.4. The [theorem map](docs/theorem-map.md) distinguishes the 95 independent comparisons from the larger axiom audit. Section 7 remains a paper argument. Earlier editions and the historical Left to Solve submissions are unchanged.
+
 ## Repository release v1.1.0 · 20 December 2026
 
 The revised paper gives an explicit family proving $T(n)\ge n$ for $n\ge2$ and states the separate conditions on geometric counts, the finite comparison and the weight estimate. It distinguishes the strict comparison in Theorem 1.2 from the earlier weak reduction. The constants, four exceptional comparisons and conclusions of the paper are unchanged.

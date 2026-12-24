@@ -9,7 +9,7 @@ STANDARD = frozenset({"propext", "Classical.choice", "Quot.sound"})
 
 
 def check(names: list[str], lean: Path, work: Path, env: dict[str, str]) -> None:
-    source = "import Solution\n" + "".join(f"#print axioms {name}\n" for name in names)
+    source = "module\n\nimport Solution\n" + "".join(f"#print axioms {name}\n" for name in names)
     (work / "Audit.lean").write_text(source, encoding="utf-8", newline="\n")
     proc = subprocess.run([lean, "-j1", "-DElab.async=false", "Audit.lean"], cwd=work,
                           env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
