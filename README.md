@@ -19,6 +19,15 @@ The paper and the Lean project prove both conjectures of Felix Huber in
 * From the **33rd** record onward every record is divisible by six.
   More precisely, for each $n\ge106$ with $6\nmid n$ there is a positive multiple $m$ of six
   with $m\lt n$ and $T(m)>T(n)$.
+* For each $n\ge 1$, the number $I(n)$ of **isosceles** congruence classes in the same grid is determined by the prime factorization of $n$. [Equation (8.1)](paper/sections/07-verification.tex) and [its Lean proof](lean/Solution.lean#L45) give
+  $$
+  I(n)+1=\prod_{p^e\parallel n}
+  \begin{cases}
+    e+1 & \text{if } p\equiv3\pmod4,\\
+    2e+1 & \text{otherwise}.
+  \end{cases}
+  $$
+  The product is empty at $n=1$, so $I(1)=0$. The prime $2$ uses the second factor. For example, $I(6)=3\cdot2-1=5$.
 * The paper also proves a stronger asymptotic result. Every sufficiently large record $n$ is divisible by every positive integer
   at most $(\log n)^{2/3}/(1+\log\log n)^4$. In particular, every fixed
   positive integer divides all but finitely many records.

@@ -4,8 +4,10 @@ project:
   name: Record indices for congruence classes of lattice triangles
   description: The article proves both conjectures on record indices in OEIS A372916 for the triangle counts
     A372915. Lean proves that the fifth record, 5, is the only one coprime to six, that every record from
-    the 33rd onward is a multiple of six, and that there are infinitely many records. The growing divisibility
-    bound is proved on paper.
+    the 33rd onward is a multiple of six, and that there are infinitely many records. For every positive
+    integer n, the number of isosceles triangle congruence classes of area n with vertices in the lattice
+    grid [0,n]² is one less than the product over prime powers p^e exactly dividing n, with factor e + 1
+    if p ≡ 3 (mod 4) and 2e + 1 otherwise. The growing divisibility bound is proved on paper.
   authors:
   - Chen Yanxi
   license: Apache-2.0
