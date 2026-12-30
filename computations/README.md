@@ -21,9 +21,56 @@ omits the full determinant recount.
   grouping the permitted Gaussian rotations and counting isosceles classes
   separately. The columns give the index, marked count, lattice count,
   isosceles count, oriented count and ordinary count.
-- recount.py uses determinant rays for every row and checks the isosceles,
-  oriented and ordinary counts against those columns. It also tests the
-  zero convention. No OEIS file is required.
+- [recount.py](recount.py) reconstructs every column independently from the
+  determinant signatures and the defining sum for $H(2n)$. It checks the
+  header, all indices, all six fields, the empty grid at zero and the
+  72 strict records up to 666, including zero.
+
+## A proved enumerator and two independent checks
+
+From the project root, after fetching the pinned dependencies, run
+
+~~~sh
+cd lean
+lake build Solution
+lake env lean --run ../computations/Enumerate.lean 1 8
+lake env lean --run ../computations/Enumerate.lean 0 4 shapes
+cd ..
+python -B scripts/check_enumeration.py
+python -B scripts/check_enumeration.py --last 666 --shapes 666
+~~~
+
+The short check ends at 32. The long check compares every positive row
+of [counts-1-666.csv](counts-1-666.csv) and every signature set from zero
+through 666. The streaming checker compares 59,089,768 indexed
+signatures one grid at a time and discards each block before the next.
+The shorter CI check uses `--last 105 --shapes 105`.
+The rows use consecutive inclusive endpoints. The optional
+`shapes` mode prints a block headed `n:` followed by sorted triples of
+squared lengths. The order of those triples is unspecified. The checker
+rejects duplicates and compares sets before comparing sizes. For
+$n\le8$ it also tries every unordered triple of distinct grid points,
+testing the determinant without a corner normalization.
+
+| Operation | Executable and proof |
+| --- | --- |
+| Solve $py-qx=2n$ with $1\le p\le n$ and $0\le q\le n$ | [RayWalk](../lean/RayWalk.lean) proves the initial residue, ordinate, step bound, exact membership and lack of repeats. It handles $u=1$ and $q=0$. |
+| Invert $v$ modulo $u$ when $u>1$ | [small_cases.py](small_cases.py) uses `pow(v, -1, u)`. The Lean proof allows every valid inverse and proves `bezout_valid` for the extended gcd used in [Enumerate.lean](Enumerate.lean). |
+| Deduplicate the sorted squared lengths | [GridToRay](../lean/GridToRay.lean) and [RayRows](../lean/RayRows.lean) identify the full set with the grid classes at all nonnegative indices. Equality of adjacent entries detects a tie. |
+| Compute the lattice term | Python sums $2n/g$ over $g\mid2n$ with no prime divisor congruent to 1 modulo 4. Lean uses $s\sum_{d\mid 2n/s}d$, where $s$ is the split part of $2n$. Theorem `lattice_correct` equates the two expressions. |
+| Recover the other fields | Write $O=2T-I$ and $M=O+H-1$. Theorems `row_correct` and `row_labels` identify the fields at every positive index. Theorem `recover` proves the reverse subtraction and halving are exact. |
+
+The six fields are `n,marked,h,isosceles,oriented,classes`. At 1 and 2
+the rows are `1,2,3,0,0,0` and `2,8,7,2,2,2`. Zero has no row in the CSV.
+The proof covers the Lean definitions. Neither compiled runtime behavior,
+Python or C semantics, nor the contents of a text file are assumptions
+in the proof. Agreement of executions is a separate finite test.
+
+[Eleven regression tests](../scripts/test_enumeration.py) include replacing
+one valid signature by another triple without changing the size, dropping
+an empty block, repeating a signature and changing each field of a row.
+They run with the integer checks or directly via
+`python -B scripts/test_enumeration.py -v`.
 
 ## Two comparisons through 5,000,000
 

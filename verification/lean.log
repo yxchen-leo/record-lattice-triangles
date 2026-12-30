@@ -1,4 +1,4 @@
-PASS module headers and inventory for 127 Lean sources
+PASS module headers and inventory for 137 Lean sources
 Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)
 PIN mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679
 PIN plausible dfa4f38190d07c37e315953e08b90fe2d95b3c24
@@ -17,11 +17,13 @@ BUILD RayData
 BUILD LongEdge
 BUILD DivSigma
 BUILD GridSpec
+BUILD IsoArithmetic
+BUILD IsoData
 BUILD RangeSpec
 BUILD RayCount
+BUILD GridToRay
 BUILD DivLarge
 BUILD DivTree
-BUILD GridToRay
 BUILD Sequence
 BUILD RayTable
 BUILD DivTree2
@@ -31,8 +33,6 @@ BUILD AssembleRecords
 BUILD DivResult
 BUILD RangeBridge
 BUILD RecordResults
-BUILD IsoArithmetic
-BUILD IsoData
 BUILD IsoFit
 BUILD IsoCount
 BUILD IsoProduct
@@ -135,6 +135,16 @@ BUILD SieveBlock07
 BUILD SieveBlock08
 BUILD SieveBlock09
 BUILD RecordTheorem
+BUILD CornerSigns
+BUILD CornerPatch
+BUILD CornerGain
+BUILD GrowingTotient
+BUILD GrowingGain
+BUILD GrowingRemoval
+BUILD GrowingDivisibility
+BUILD GrowingDensity
+BUILD RayWalk
+BUILD RayRows
 BUILD Solution
 BUILD Audit
 AXIOMS RecordTriangleClaim.box [Classical.choice, Quot.sound, propext]
@@ -232,6 +242,40 @@ AXIOMS LatticeTriangles.strict_comparison [Classical.choice, Quot.sound, propext
 AXIOMS LatticeTriangles.record_conjectures [Classical.choice, Quot.sound, propext]
 AXIOMS LatticeTriangles.record_tail [Classical.choice, Quot.sound, propext]
 AXIOMS LatticeTriangles.indexed_records [Classical.choice, Quot.sound, propext]
+AXIOMS OMA.R_oeis_a372916_R1.classes_eq_ray [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.splitArea_gain [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.totient_bound [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.prime_gain [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.competitor [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.beaten [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.divides_of_large_log [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.growing_lcm [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.X_atTop [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.growing_divisors [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.log_power_divisors [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.fixed_divisor [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.indexed_lcm [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.common_divisor [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.record_bound [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.record_bigO [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.density_zero [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.walk_iff [Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.fuel_sufficient [Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.walk_nodup [Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.bezout_valid [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.firstX_eq [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.firstY_eq [Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.ray_correct [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.ray_nodup [Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.signatures_nodup [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.signatures_exact [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.count_correct [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.tie_iff [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.iso_correct [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.lattice_correct [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.row_correct [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.initial_rows [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.recover [Classical.choice, Quot.sound, propext]
 AXIOMS OMA.R_oeis_a372916_R1.grid_nth [Classical.choice, Quot.sound, propext]
 AXIOMS OMA.R_oeis_a372916_R1.assemble_records [Classical.choice, Quot.sound, propext]
 AXIOMS LatticeTriangles.short_coefficients [Classical.choice, Quot.sound, propext]
@@ -1007,10 +1051,133 @@ AXIOMS LatticeTriangles.Sieve.block07 [Classical.choice, Quot.sound, propext]
 AXIOMS LatticeTriangles.Sieve.block08 [Classical.choice, Quot.sound, propext]
 AXIOMS LatticeTriangles.Sieve.block09 [Classical.choice, Quot.sound, propext]
 AXIOMS LatticeTriangles.Sieve.all_intervals [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.chord [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.near_one [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.small_powers [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.separated [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.past_edge [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.widths [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.patch_volume [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.outside [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.turned_iff [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.contain_patch [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.disjoint_patch [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.turned_volume [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.area_gain [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.abs_gaussian [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.gap [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.phase_eq [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.phase_quotient [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.shell_factorization [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.rho_norm [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.rep_norm [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.orbit_gap [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.sine_gap [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.cross_gap [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.signed_gap [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.sector [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.old_phase [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.old_rep [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Corner.gain_succ [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.series_bound [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.euler_bound [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.small_factor [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.local_factor [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.totient_ratio [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.cutoff_budget [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.small_budget [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.exponent_bound [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.split_budget [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.first_summand [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.average_gain [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.split_gain [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.doubled_exponent [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.nonsplit_budget [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.reciprocal_step [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.weight_ratio [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.prime_mass_loss [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.power_loss [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.single_loss [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.pair_removal [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.power_removal [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.few_large [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.large_power [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.find_removal [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.round_down [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.record_room [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.error_envelope [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.error_budget [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.uniform_error [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.net_factor [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.main_comparison [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.log_room [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.log_index [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.cutoff_dominates [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.compare_cutoffs [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.count_by_multiples [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.lcm_size [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.X_le [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Growing.sqrt_error [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.positive_step [Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.fold_mem [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.marked_one [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.marked_two [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.adjusted_all [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.row_labels [Classical.choice, Quot.sound, propext]
+AXIOMS LatticeTriangles.Enumeration.row_expansion [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 95 statements and checked 870 theorem dependencies.
+Lake.Check matched 129 statements and checked 978 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 127 fresh builds, 870 axiom reports, 95 statement comparisons and kernel replay.
-PASS 18 regression checks in scripts/CheckSieve.lean against the fresh objects.
+PASS full Lean and Python signature sets 0..105, unreduced grids 0..8
+PASS all six Lean columns 1..105
+PASS 137 fresh builds, 978 axiom reports, 129 statement comparisons and kernel replay.
+
+Regression against the previous edition and the stock exporter
+New solution export SHA-256 fd58d5d42379932846e4c2ba3feba9614d7415dadd0d917decd156579e3c001d
+v1.2.0 95 native leanexport 184904017 909a808fb43b5bf7888ec9c1d2d34411f62711c008dc1675e3c4cc8897eb6a85
+Lake.Check matched 95 statements and checked 978 theorem dependencies.
+v1.3.0 129 native leanexport 188140468 b05d813fa8a00e13530f883aa3412fb7027af3a867aaaf4626cac35af8403768
+PASS byte-identical exports for all current statements using stock leanexport and the name file
+Lake.Check matched 129 statements and checked 978 theorem dependencies.
+PASS prior 95 propositions and referenced definitions compared against the new proof export
+
+Regression against the published Palomar v1 source
+New solution export SHA-256 fd58d5d42379932846e4c2ba3feba9614d7415dadd0d917decd156579e3c001d
+registered v1 a17e5ed0dc4a43bb3f30fb1c60c96c175e22a7be 18 comparison targets, challenge SHA-256 8f5a46981fcaee2c3b0c7f7b7dfc027cf1c785d381944ea34916ec13709a1ae8
+Lake.Check matched 18 statements and checked 978 theorem dependencies.
+PASS registered v1 a17e5ed0dc4a43bb3f30fb1c60c96c175e22a7be original comparison targets and referenced definitions match the new solution.
+
+Negative controls in separate temporary copies
+PASS unmodified five statements and their referenced definitions
+PASS rejected changed challenge for LatticeTriangles.Corner.splitArea_gain (coefficient 1024 changed to 1023)
+PASS rejected changed challenge for LatticeTriangles.Growing.log_power_divisors (endpoint of the real exponent included)
+PASS rejected changed challenge for LatticeTriangles.Growing.record_bound (last index omitted from the count)
+PASS rejected changed challenge for LatticeTriangles.Growing.growing_lcm (exponent in a transitive definition changed)
+PASS rejected changed challenge for LatticeTriangles.Enumeration.row_correct (oriented and isosceles columns exchanged inside a definition)
+PASS original Lean inputs unchanged. Only disposable negative controls were modified.
+
+Independent Lake build with matching Lean sources and pins
+Build completed successfully (3513 jobs).
+PASS 129 intentional Challenge placeholders. No proof warnings. All 978 axiom reports match.
+PASS 18 regression examples in scripts/CheckSieve.lean with Lake.
+PASS independent Lake and direct Lean audits agree on all 978 names and dependency sets
+766 Classical.choice + Quot.sound + propext
+138 propext
+60 Quot.sound + propext
+14 no axioms
+Proof modules without warnings, intentional Challenge warnings: 129
+
+Cross-build type comparison. This is separate from the 129 independent questions.
+PASS Lake vs fresh build, declaration types 1 through 489 and referenced definitions
+PASS Lake vs fresh build, declaration types 490 through 978 and referenced definitions
+Independent Lake export SHA-256 07ba9c436774a5538771ff3e1fa219a04cd2b61ce31a2109ab0cf124b29dafa2
+Lean default kernel accepts the solution
+
+Fresh rebuild from the full ancillary archive
+PASS 137 fresh builds, 978 axiom reports, 129 statement comparisons and kernel replay.
+PASS 18 regression examples in scripts/CheckSieve.lean with the rebuilt modules.
+PASS identical module, axiom, comparison, replay and 105-row check results.
+PASS byte-identical Challenge.export from both builds, SHA-256 b05d813fa8a00e13530f883aa3412fb7027af3a867aaaf4626cac35af8403768
+PASS byte-identical Solution.export from both builds, SHA-256 fd58d5d42379932846e4c2ba3feba9614d7415dadd0d917decd156579e3c001d

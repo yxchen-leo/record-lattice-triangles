@@ -41,6 +41,8 @@ def verify(lean_llvm=None, second_pass=False):
         raise SystemExit("Use Python 3.10 or later with assertions enabled.")
     print('RUN triangle counts', flush=True)
     py = [sys.executable,'-B','-X','utf8']
+    call([*py, ROOT/'scripts'/'test_enumeration.py'], show=False)
+    print('PASS signature and six-column regression tests', flush=True)
     for f in ['small_cases','divisor_test','generate_trees','constants']:
         call([*py,SRC/(f+'.py')])
     exact = call([*py,SRC/'lattice_count.py','666'],show=False)

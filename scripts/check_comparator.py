@@ -28,11 +28,17 @@ def verify(package: Path, work: Path, env: dict[str, str], tools: dict[str, Path
     spec = json.loads((package / "comparator.json").read_text("utf-8"))
     targets = spec["theorem_names"]
     challenge, solution = work / "Challenge.export", work / "Solution.export"
+    # Keep the argument list small even for a full Windows replay.
+    audit_file = work / "additional-names.txt"
+    audit_file.write_text("\n".join(other) + "\n", encoding="utf-8", newline="\n")
+    front = package.parent / "scripts" / "ExportNames.lean"
     for name, out, supplement in (("Challenge", challenge, []), ("Solution", solution, other)):
         print(f"EXPORT {name} with dependencies", flush=True)
+        constants = [*BUILTINS, *targets, *spec["permitted_axioms"], *supplement]
+        names = work / f"{name}.names"
+        names.write_text("\n".join(constants) + "\n", encoding="utf-8", newline="\n")
         with out.open("xb") as stream:
-            proc = subprocess.run([tools["leanexport"], name, "--", *BUILTINS, *targets,
-                                   *spec["permitted_axioms"], *supplement],
+            proc = subprocess.run([tools["lean"], "--run", front, name, names],
                                   cwd=package, env=env, stdout=stream, stderr=subprocess.PIPE)
         if proc.returncode or proc.stderr or not out.stat().st_size:
             raise SystemExit(f"Could not export {name}\n{proc.stderr.decode('utf-8', 'replace')}")
@@ -47,7 +53,7 @@ def verify(package: Path, work: Path, env: dict[str, str], tools: dict[str, Path
         work, check_env)
     expect = (f"Lake.Check matched {len(targets)} statements and checked "
               f"{len(targets) + len(other)} theorem dependencies.")
-    run([checker, challenge, solution, ",".join(other), *targets], work, check_env, expect)
+    run([checker, challenge, solution, audit_file, *targets], work, check_env, expect)
     print("REPLAY exported solution in an empty kernel environment", flush=True)
     run([tools["leanchecker"], "--from-export", solution], work, check_env,
         "Lean default kernel accepts the solution")

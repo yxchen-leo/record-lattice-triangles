@@ -1,0 +1,41 @@
+Lean and Python, comparing complete sets before counting
+Checked 50 signature sets (24097 classes)
+Checked 100 signature sets (197341 classes)
+Checked 150 signature sets (664541 classes)
+Checked 200 signature sets (1584868 classes)
+Checked 250 signature sets (3099168 classes)
+Checked 300 signature sets (5352880 classes)
+Checked 350 signature sets (8507922 classes)
+Checked 400 signature sets (12731539 classes)
+Checked 450 signature sets (18096148 classes)
+Checked 500 signature sets (24852131 classes)
+Checked 550 signature sets (33090650 classes)
+Checked 600 signature sets (42920098 classes)
+Checked 650 signature sets (54652140 classes)
+PASS full Lean and Python signature sets 0..666, unreduced grids 0..8, 59089768 indexed signatures
+PASS all six Lean columns 1..666
+
+Independent Lake build of the same Lean sources
+PASS full Lean and Python signature sets 0..105, unreduced grids 0..8
+PASS all six Lean columns 1..666
+
+Reference table, record positions and external checks
+PASS all 666 rows of the Lean output and the repository table are byte-identical
+CSV SHA-256 b2412efce29488354e2f181870fe80b45d1dc7d8f1c746c8b595056bcc03917a
+PASS 72 records including zero, fifth 5, 32nd 105, 33rd 108
+PASS 467 strict comparisons from 106 through 666, smallest margin and pair (118, 315, 312)
+PASS OEIS A372915 667 terms over positions 0 through 666 SHA-256 df96cf85fc56e3df19f10c05db2364ccc366812409b967d6cbb23193b14a7ce8
+PASS OEIS A372916 61 terms over positions 1 through 61 SHA-256 d3b470fd2d099bcc897845dac25cd7b01e36a80f9753752b9186035edc96d662
+
+test_canonical_sets (__main__.EnumerationTests.test_canonical_sets) ... ok
+test_clean_divisors (__main__.EnumerationTests.test_clean_divisors) ... ok
+test_duplicate (__main__.EnumerationTests.test_duplicate) ... ok
+test_each_column (__main__.EnumerationTests.test_each_column) ... ok
+test_initial_cases (__main__.EnumerationTests.test_initial_cases) ... ok
+test_lost_empty_block (__main__.EnumerationTests.test_lost_empty_block) ... ok
+test_missing_last_block (__main__.EnumerationTests.test_missing_last_block) ... ok
+test_missing_row (__main__.EnumerationTests.test_missing_row) ... ok
+test_unsorted (__main__.EnumerationTests.test_unsorted) ... ok
+test_wrong_header (__main__.EnumerationTests.test_wrong_header) ... ok
+test_wrong_shape_same_size (__main__.EnumerationTests.test_wrong_shape_same_size) ... ok
+PASS 11 enumeration regression tests, including equal-cardinality shape changes and all six fields.

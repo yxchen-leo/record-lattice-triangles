@@ -75,5 +75,27 @@
     },
     "method": "Compare sorted strict record indices computed from the local counts, with T(0) = 0. Direct and rotational calculations are checked separately.",
     "checked_strict_comparisons_from_106_through_666": 467
+  },
+  "comparison_2026_12_31": {
+    "A372915": {
+      "url": "https://oeis.org/A372915/b372915.txt",
+      "sha256": "df96cf85fc56e3df19f10c05db2364ccc366812409b967d6cbb23193b14a7ce8",
+      "first": 0,
+      "last": 666,
+      "matching_terms": 667
+    },
+    "A372916": {
+      "url": "https://oeis.org/A372916/b372916.txt",
+      "sha256": "d3b470fd2d099bcc897845dac25cd7b01e36a80f9753752b9186035edc96d662",
+      "first": 1,
+      "last": 61,
+      "matching_terms": 61
+    },
+    "checked_at": "2026-12-30T17:13:34+00:00",
+    "matching_lean_rows": 666,
+    "matching_local_csv_sha256": "b2412efce29488354e2f181870fe80b45d1dc7d8f1c746c8b595056bcc03917a",
+    "records_including_zero": 72,
+    "checked_strict_comparisons_from_106_through_666": 467,
+    "method": "Compare independent counts and records with the two public tables after the computation. The executable comparison uses all six fields, while the OEIS tables respectively give only total counts and record indices. No downloaded data is supplied to Lean."
   }
 }

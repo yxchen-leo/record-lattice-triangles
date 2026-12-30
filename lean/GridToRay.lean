@@ -1,6 +1,8 @@
 module
 
 public import GridSpec
+public import IsoData
+public import RayCount
 public import Mathlib.Tactic.Positivity
 public import Mathlib.Tactic.NormNum
 public import Mathlib.Data.Int.ModEq
@@ -8,8 +10,8 @@ public import Mathlib.Data.Int.ModEq
 @[expose] public section
 /-!
 Adapted from para1lel's reduction, Apache-2.0. The conclusion names the
-ray enumeration in RayData and is public here. The proof is the original
-coordinate argument. See NOTICE.
+ray enumeration in RayData. We retain the coordinate argument and
+reuse the determinant parametrization of RayCount for the full set equality. See NOTICE.
 Source: https://github.com/lefttosolve2/open-math-agents/pull/297652
 -/
 namespace OMA.R_oeis_a372916_R1
@@ -125,131 +127,11 @@ private lemma oriented (a b c : GridPoint n) (hn : 0 < n) (ha : twiceArea a b c 
   rw [hs,hs',Nat.dist_comm x p,Nat.dist_comm y q]
   exact (sort_perm (List.Perm.refl _)).symm.trans (sort_perm (List.Perm.swap _ _ _))
 
-/-- A primitive determinant equation has one solution per period. The
-solution with least nonnegative first coordinate starts the full ray. -/
-private lemma line_iff (u v d x y : ℕ) (hu : 0 < u) (hcop : Nat.Coprime u v) :
-    let a := ((-((d : ℤ) * Nat.gcdB u v)) % (u : ℤ)).toNat
-    let b := (v*a+d) / u
-    u*y = v*x+d ↔ ∃ k : ℕ, x = a + k*u ∧ y = b + k*v := by
-  intro a b
-  have hpos : 0 < (u : ℤ) := by exact_mod_cast hu
-  have bez := Nat.gcd_eq_gcd_ab u v
-  rw [hcop.gcd_eq_one, Nat.cast_one] at bez
-  let z := -((d : ℤ) * Nat.gcdB u v)
-  have ha : (a : ℤ) = z % u := Int.toNat_of_nonneg (Int.emod_nonneg z hpos.ne')
-  have hb : u*b = v*a+d := by
-    apply Nat.mul_div_cancel'
-    rw [← Int.natCast_dvd_natCast]
-    push_cast
-    refine ⟨(d : ℤ) * Nat.gcdA u v - (v : ℤ) * (z / u), ?_⟩
-    have hq := Int.emod_add_mul_ediv z u
-    rw [← ha] at hq
-    change (a : ℤ) + (u : ℤ) * (z / u) = -(↑d * Nat.gcdB u v) at hq
-    linear_combination (v : ℤ) * hq + (d : ℤ) * bez
-  constructor
-  · intro he
-    have hmod : x % u = a := by
-      apply Int.natCast_inj.mp
-      rw [ha, Int.natCast_emod, Int.emod_eq_emod_iff_emod_sub_eq_zero,
-        ← Int.dvd_iff_emod_eq_zero]
-      refine ⟨(x : ℤ) * Nat.gcdA u v + (y : ℤ) * Nat.gcdB u v, ?_⟩
-      have hh : (u : ℤ)*y = v*x+d := by exact_mod_cast he
-      unfold z
-      linear_combination (x : ℤ) * bez - (Nat.gcdB u v) * hh
-    have hx : x = a + x/u*u := by rw [← hmod, mul_comm (x/u), Nat.mod_add_div]
-    refine ⟨x/u,hx, Nat.mul_left_cancel hu ?_⟩
-    rw [he, mul_add, hb]
-    calc
-      _ = v * (a + x/u*u) + d := congrArg (fun t => v*t+d) hx
-      _ = _ := by ring
-  rintro ⟨k,rfl,rfl⟩
-  rw [mul_add, hb]
-  ring
-
-/-- The full determinant equation implies divisibility by the gcd and
-conversely is recovered from the primitive equation. Maximal-coordinate
-control bounds the ray length, even along a horizontal edge. -/
-private lemma ray_iff (p q x y n : ℕ) (hp : 0 < p) :
-    let g := Nat.gcd p q
-    let u := p/g
-    let v := q/g
-    let d := 2*n/g
-    let a := ((-((d : ℤ) * Nat.gcdB u v)) % (u : ℤ)).toNat
-    let b := (v*a+d)/u
-    (x ≤ n ∧ y ≤ n ∧ p*y = q*x + 2*n) ↔
-    ∃ k : ℕ, k ≤ n / max u v ∧ g ∣ 2*n ∧ x ≤ n ∧ y ≤ n ∧ x = a + k*u ∧ y = b + k*v := by
-  intro g u v d a b
-  have hg : 0 < g := Nat.gcd_pos_of_pos_left _ hp
-  have hpu : g*u = p := Nat.mul_div_cancel' (Nat.gcd_dvd_left p q)
-  have hqv : g*v = q := Nat.mul_div_cancel' (Nat.gcd_dvd_right p q)
-  have hu : 0 < u := Nat.pos_of_ne_zero fun he => by rw [he,mul_zero] at hpu; omega
-  have hc : Nat.Coprime u v := Nat.coprime_div_gcd_div_gcd hg
-  have he (hd : g ∣ 2*n) : p*y = q*x + 2*n ↔ u*y = v*x + d := by
-    have hd' : g*d = 2*n := Nat.mul_div_cancel' hd
-    have heq : g * (u*y) = g * (v*x+d) ↔ u*y = v*x+d :=
-      ⟨Nat.mul_left_cancel hg, congrArg _⟩
-    rw [mul_add, ← mul_assoc, ← mul_assoc g v, hpu, hqv, hd'] at heq
-    exact heq
-  constructor
-  · rintro ⟨hx,hy,heq⟩
-    have hd : g ∣ 2*n := (Nat.dvd_add_iff_right (dvd_mul_of_dvd_left
-      (show g ∣ q from Nat.gcd_dvd_right p q) x)).mpr (heq ▸ dvd_mul_of_dvd_left
-        (show g ∣ p from Nat.gcd_dvd_left p q) y)
-    obtain ⟨k,h₁,h₂⟩ := (line_iff u v d x y hu hc).mp ((he hd).mp heq)
-    refine ⟨k,?_,hd,hx,hy,h₁,h₂⟩
-    apply (Nat.le_div_iff_mul_le (hu.trans_le (le_max_left u v))).mpr
-    rcases le_total u v with h | h
-    · rw [max_eq_right h]
-      exact (Nat.le_add_left _ _).trans (h₂ ▸ hy : b + k*v ≤ n)
-    rw [max_eq_left h]
-    exact (Nat.le_add_left _ _).trans (h₁ ▸ hx : a + k*u ≤ n)
-  rintro ⟨k,_,hd,hx,hy,h₁,h₂⟩
-  exact ⟨hx,hy,(he hd).mpr ((line_iff u v d x y hu hc).mpr ⟨k,h₁,h₂⟩)⟩
-
-/-- Enumerate the arithmetic signatures, removing repetitions only once,
-after the ray enumeration. The positive determinant forces `1 ≤ p ≤ n`.
-Thus this requires two loops of length at most `n+1` and for each pair
-at most `1 + n / max u v` ray positions. -/
-private def signatures : ℕ → Finset (List ℕ) := fun n : ℕ =>
-    (((List.range n).flatMap fun i =>
-      let p := i + 1
-      (List.range (n+1)).flatMap fun q =>
-        let g := Nat.gcd p q
-        let u := p / g
-        let v := q / g
-        let d := 2*n / g
-        let a := ((-((d : ℤ) * Nat.gcdB u v)) % (u : ℤ)).toNat
-        let b := (v*a+d) / u
-        (List.range (n / max u v + 1)).filterMap fun k =>
-          let x := a + k*u
-          let y := b + k*v
-          if g ∣ 2*n ∧ x ≤ n ∧ y ≤ n then
-            some ([p^2+q^2,x^2+y^2,(p.dist x)^2+(q.dist y)^2].insertionSort (· ≤ ·))
-          else none).toFinset : Finset (List ℕ))
-
-private lemma mem_signatures (l : List ℕ) : l ∈ signatures n ↔
-    ∃ p q x y : ℕ, 0 < p ∧ p ≤ n ∧ q ≤ n ∧ x ≤ n ∧ y ≤ n ∧ p*y = q*x + 2*n ∧
-    l = [p^2+q^2,x^2+y^2,(p.dist x)^2+(q.dist y)^2].insertionSort (· ≤ ·) := by
-  simp only [signatures, List.mem_toFinset, List.mem_flatMap, List.mem_range,
-    List.mem_filterMap, ite_eq_iff, Option.some.injEq, reduceCtorEq,
-    and_false, or_false, Nat.lt_succ_iff]
-  constructor
-  · rintro ⟨i,hi,q,hq,k,hk,⟨hd,hx,hy⟩,hl⟩
-    refine ⟨i+1,q,_,_,Nat.succ_pos _,hi,hq,hx,hy,?_,hl.symm⟩
-    exact ((ray_iff _ _ _ _ _ (Nat.succ_pos i)).mpr ⟨k,hk,hd,hx,hy,rfl,rfl⟩).2.2
-  rintro ⟨_ | i,q,x,y,hp,hi,hq,hx,hy,he,hl⟩
-  · omega
-  obtain ⟨k,hk,hd,_,_,h₁,h₂⟩ := (ray_iff _ _ _ _ _ hp).mp ⟨hx,hy,he⟩
-  subst x y
-  exact ⟨i,hi,q,hq,k,hk,⟨hd,hx,hy⟩,hl.symm⟩
-
 /-- No geometric overcount: equality of sorted squared-length triples
 removes all duplications, even rotations not preserving the lattice. -/
-theorem grid_eq_ray (n : ℕ) : triangleCount n = A372916Box.rayCount n := by
-  change triangleCount n = (signatures n).card
-  apply congrArg Finset.card
+theorem classes_eq_ray (n : ℕ) : LatticeTriangles.classes n = (A372916Box.raw n).toFinset := by
   ext l
-  rw [mem_signatures]
+  rw [A372916Box.mem_raw, LatticeTriangles.classes]
   simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
   constructor
   · rintro ⟨⟨a,b,c⟩,⟨hn,ha⟩,rfl⟩
@@ -268,5 +150,11 @@ theorem grid_eq_ray (n : ℕ) : triangleCount n = A372916Box.rayCount n := by
       Int.natAbs_neg,Int.natAbs_natCast,gap]
     exact sort_perm (List.Perm.refl _)
 
+theorem grid_eq_ray (n : ℕ) : triangleCount n = A372916Box.rayCount n := by
+  rw [A372916Box.rayCount, ← classes_eq_ray]
+  unfold triangleCount LatticeTriangles.classes
+  apply congrArg Finset.card
+  ext l
+  simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_univ, true_and]
 
 end OMA.R_oeis_a372916_R1

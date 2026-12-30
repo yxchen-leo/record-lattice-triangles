@@ -2,7 +2,7 @@
 
 [Read the statement file](Challenge.lean) · [Solution](Solution.lean) · [Theorem map](../docs/theorem-map.md) · [Reproduction](../docs/reproducibility.md)
 
-[RecordTheorem.lean](RecordTheorem.lean) is the final proof. It establishes both of Huber's conjectures on the grid and for the indexed sequence. The [infinitude proof](Sequence.lean) is independent of the comparison. In the namespace `LatticeTriangles` the following statements have no unproved inputs.
+[RecordTheorem.lean](RecordTheorem.lean) proves the original record statements. The [infinitude proof](Sequence.lean) is independent of the comparison. In the namespace `LatticeTriangles` the following statements have no unproved inputs.
 
 | Name | Domain and conclusion |
 | --- | --- |
@@ -11,7 +11,17 @@
 | `indexed_records` | `Nat.nth IsRecord 4 = 5`, the value at position 4 is the only one coprime to six, and all values from position 32 are divisible by six, using zero-based positions |
 | `record_tail` | Every record index at least 106 is divisible by six |
 
-Earlier conditional statements remain available for reuse. Their inputs are now theorems. The growing divisibility bound and the record-count corollary in Section 7 of the paper are outside this project.
+Earlier conditional statements remain available for reuse. Their inputs are now theorems.
+
+## Divisibility and density
+
+* [CornerSigns](CornerSigns.lean), [CornerPatch](CornerPatch.lean) and [CornerGain](CornerGain.lean) prove Lemma 7.1 for the same area function used in the main term. For every $p\equiv1\pmod4$ prime and $a\ge1$ the gain is at least $1/(1024a\sqrt{p^a})$.
+* [GrowingTotient](GrowingTotient.lean) and [GrowingGain](GrowingGain.lean) bound the relative increase from inserting a missing factor. [GrowingRemoval](GrowingRemoval.lean) constructs a strictly earlier positive competitor. [GrowingDivisibility](GrowingDivisibility.lean) compares the gain with both grid errors. Its result `divides_of_large_log` supplies an explicit sufficient condition. Theorems `growing_lcm`, `growing_divisors`, `log_power_divisors` and `fixed_divisor` express the uniform bound and its consequences.
+* [GrowingDensity](GrowingDensity.lean) supplies `indexed_lcm` and a common divisor for the records in $[\sqrt N,N]$. For $X(N)=(\log N)^{2/3}/(1+\log\log N)^4$, `record_bound` gives $3N\exp(-X(N)/16)$ as an eventual upper bound for `priorRecordCount (N+1)`. This includes zero and any record at $N$. Theorems `record_bigO` and `density_zero` conclude Corollary 7.3.
+
+## Executable enumeration
+
+[RayWalk](RayWalk.lean) proves correctness and termination within the stated step bound for any valid modular inverse. It proves `bezout_valid` for the implementation in [Enumerate.lean](../computations/Enumerate.lean). [RayRows](RayRows.lean) proves equality of signature sets and absence of duplicates. For all $n>0$, `row_correct` identifies all six fields and `row_labels` supplies the geometric interpretation, including $n=1,2$. The Python, C and serialization checks are documented [separately](../computations/README.md).
 
 ## Rebuild
 
@@ -24,7 +34,7 @@ cd ..
 python -B scripts/check_lean.py
 ~~~
 
-The independent [statement file](Challenge.lean) contains 95 specification placeholders. It imports Mathlib only. These statements are compared against their counterparts in [Solution](Solution.lean) and its imports. The proof modules do not import the statement file and contain no placeholders. The [audit](audit.json) also lists the 775 auxiliary declarations. With bubblewrap and user namespaces on Linux, add `--lake-comparator` to the last command to run the Lake comparator as well.
+The independent [statement file](Challenge.lean) contains 129 specification placeholders. It imports Mathlib only. These statements are compared against their counterparts in [Solution](Solution.lean) and its imports. The proof modules do not import the statement file and contain no placeholders. The [audit](audit.json) also lists the 849 auxiliary declarations. The [declaration index](../docs/lean-declarations.csv) gives the corresponding line numbers. With bubblewrap and user namespaces on Linux, add `--lake-comparator` to the last command to run the Lake comparator as well.
 
 ## Where to start
 
@@ -44,18 +54,20 @@ The rows are in the order used by the isolated build. Each proof module has its 
 
 | Module | Direct imports |
 | --- | --- |
-| [Challenge](Challenge.lean) | `Mathlib.Data.Nat.Pairing`, `Mathlib.Data.Nat.Dist`, `Mathlib.Data.Int.GCD`, `Mathlib.Data.List.Sort`, `Mathlib.Data.Finset.Card`, `Mathlib.Data.Nat.GCD.Basic`, `Mathlib.Data.Fintype.Prod`, `Mathlib.Data.Fintype.Basic`, `Mathlib.Data.Finset.Prod`, `Mathlib.NumberTheory.Divisors`, `Mathlib.Data.Nat.PrimeFin`, `Mathlib.Basic.Real.Basic`, `Mathlib.Data.Nat.Nth`, `Mathlib.Data.Finset.Max`, `Mathlib.Data.Nat.Prime.Basic`, `Mathlib.Algebra.Order.Ring.Abs`, `Mathlib.NumberTheory.SumTwoSquares`, `Mathlib.NumberTheory.ArithmeticFunction.Zeta`, `Mathlib.NumberTheory.ArithmeticFunction.Misc`, `Mathlib.Data.Nat.Totient`, `Mathlib.Analysis.Real.Pi.Bounds`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.NumberTheory.ArithmeticFunction.Moebius`, `Mathlib.Analysis.Complex.Isometry`, `Mathlib.MeasureTheory.Measure.Lebesgue.Complex`, `Mathlib.MeasureTheory.Measure.Real` |
+| [Challenge](Challenge.lean) | `Mathlib.Data.Nat.Pairing`, `Mathlib.Data.Nat.Dist`, `Mathlib.Data.Int.GCD`, `Mathlib.Data.List.Sort`, `Mathlib.Data.Finset.Card`, `Mathlib.Data.Nat.GCD.Basic`, `Mathlib.Data.Fintype.Prod`, `Mathlib.Data.Fintype.Basic`, `Mathlib.Data.Finset.Prod`, `Mathlib.NumberTheory.Divisors`, `Mathlib.Data.Nat.PrimeFin`, `Mathlib.Basic.Real.Basic`, `Mathlib.Data.Nat.Nth`, `Mathlib.Data.Finset.Max`, `Mathlib.Data.Nat.Prime.Basic`, `Mathlib.Algebra.Order.Ring.Abs`, `Mathlib.NumberTheory.SumTwoSquares`, `Mathlib.NumberTheory.ArithmeticFunction.Zeta`, `Mathlib.NumberTheory.ArithmeticFunction.Misc`, `Mathlib.Data.Nat.Totient`, `Mathlib.Analysis.Real.Pi.Bounds`, `Mathlib.Analysis.SpecialFunctions.Pow.Real`, `Mathlib.NumberTheory.ArithmeticFunction.Moebius`, `Mathlib.Analysis.Complex.Isometry`, `Mathlib.MeasureTheory.Measure.Lebesgue.Complex`, `Mathlib.MeasureTheory.Measure.Real`, `Mathlib.NumberTheory.Chebyshev` |
 | [DirectionGram](DirectionGram.lean) | `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.Positivity` |
 | [DivData](DivData.lean) | `Mathlib.NumberTheory.Divisors` |
 | [RayData](RayData.lean) | `Mathlib.Data.Nat.Pairing`, `Mathlib.Data.Nat.Dist`, `Mathlib.Data.Int.GCD`, `Mathlib.Data.List.Sort`, `Mathlib.Data.Finset.Card`, `Mathlib.Tactic.LinearCombination`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Tactic.IntervalCases`, `Mathlib.Data.Nat.GCD.Basic` |
 | [LongEdge](LongEdge.lean) | `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring`, `Mathlib.Algebra.Order.Ring.Abs` |
 | [DivSigma](DivSigma.lean) | `DivData`, `Mathlib.NumberTheory.ArithmeticFunction.Misc`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.NormNum`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.Ring` |
 | [GridSpec](GridSpec.lean) | `RayData`, `Mathlib.Data.Fintype.Prod`, `Mathlib.Data.Fintype.Basic`, `Mathlib.Data.Finset.Prod` |
+| [IsoArithmetic](IsoArithmetic.lean) | `GridSpec`, `Mathlib.NumberTheory.Divisors`, `Mathlib.Data.Nat.Prime.Basic`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.NormNum` |
+| [IsoData](IsoData.lean) | `IsoArithmetic`, `Mathlib.NumberTheory.SumTwoSquares`, `Mathlib.NumberTheory.Padics.PadicVal.Basic` |
 | [RangeSpec](RangeSpec.lean) | `RayData`, `DivData`, `Mathlib.NumberTheory.Divisors`, `Mathlib.Data.Nat.PrimeFin`, `Mathlib.Data.Finset.Prod`, `Mathlib.Basic.Real.Basic`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.NormNum` |
 | [RayCount](RayCount.lean) | `RayData` |
+| [GridToRay](GridToRay.lean) | `GridSpec`, `IsoData`, `RayCount`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.NormNum`, `Mathlib.Data.Int.ModEq` |
 | [DivLarge](DivLarge.lean) | `DivSigma` |
 | [DivTree](DivTree.lean) | `DivSigma` |
-| [GridToRay](GridToRay.lean) | `GridSpec`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.NormNum`, `Mathlib.Data.Int.ModEq` |
 | [Sequence](Sequence.lean) | `GridSpec`, `Mathlib.Data.Nat.Nth`, `Mathlib.Data.Finset.Max`, `Mathlib.Data.Nat.Prime.Basic`, `Mathlib.Tactic.NormNum` |
 | [RayTable](RayTable.lean) | `RayCount` |
 | [DivTree2](DivTree2.lean) | `DivTree` |
@@ -65,8 +77,6 @@ The rows are in the order used by the isolated build. Each proof module has its 
 | [DivResult](DivResult.lean) | `DivLarge`, `DivTree2`, `DivTree3`, `DivTree6` |
 | [RangeBridge](RangeBridge.lean) | `RangeSpec`, `AssembleRecords` |
 | [RecordResults](RecordResults.lean) | `DivResult`, `RangeBridge`, `RayTable`, `LongEdge`, `DirectionGram` |
-| [IsoArithmetic](IsoArithmetic.lean) | `GridSpec`, `Mathlib.NumberTheory.Divisors`, `Mathlib.Data.Nat.Prime.Basic`, `Mathlib.Tactic.Positivity`, `Mathlib.Tactic.NormNum` |
-| [IsoData](IsoData.lean) | `IsoArithmetic`, `Mathlib.NumberTheory.SumTwoSquares`, `Mathlib.NumberTheory.Padics.PadicVal.Basic` |
 | [IsoFit](IsoFit.lean) | `IsoData` |
 | [IsoCount](IsoCount.lean) | `IsoFit` |
 | [IsoProduct](IsoProduct.lean) | `IsoCount`, `Mathlib.NumberTheory.ArithmeticFunction.Zeta` |
@@ -169,7 +179,17 @@ The rows are in the order used by the isolated build. Each proof module has its 
 | [SieveBlock08](SieveBlock08.lean) | `SieveChain` |
 | [SieveBlock09](SieveBlock09.lean) | `SieveChain` |
 | [RecordTheorem](RecordTheorem.lean) | `ShortComparisons`, `SieveBlock00`, `SieveBlock01`, `SieveBlock02`, `SieveBlock03`, `SieveBlock04`, `SieveBlock05`, `SieveBlock06`, `SieveBlock07`, `SieveBlock08`, `SieveBlock09` |
-| [Solution](Solution.lean) | `MarkedEstimate`, `LatticeCorrection`, `SquareArea`, `RecordTheorem` |
+| [CornerSigns](CornerSigns.lean) | `Mathlib.Analysis.Complex.Isometry`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring` |
+| [CornerPatch](CornerPatch.lean) | `NormFrames`, `CornerSigns` |
+| [CornerGain](CornerGain.lean) | `CornerPatch`, `KeepLabels`, `GaussianWindow` |
+| [GrowingTotient](GrowingTotient.lean) | `Mathlib.Data.Nat.Squarefree`, `Mathlib.Data.Nat.Totient`, `Mathlib.Analysis.SumIntegralComparisons`, `Mathlib.Analysis.SpecialFunctions.Integrals.Basic`, `Mathlib.Analysis.Complex.ExponentialBounds`, `Mathlib.Tactic.FieldSimp`, `Mathlib.Tactic.Linarith`, `Mathlib.Tactic.Ring` |
+| [GrowingGain](GrowingGain.lean) | `CornerGain`, `GrowingTotient`, `WeightMain` |
+| [GrowingRemoval](GrowingRemoval.lean) | `GrowingGain` |
+| [GrowingDivisibility](GrowingDivisibility.lean) | `GrowingRemoval`, `GridIdentity`, `Mathlib.NumberTheory.Chebyshev`, `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` |
+| [GrowingDensity](GrowingDensity.lean) | `GrowingDivisibility`, `Sequence` |
+| [RayWalk](RayWalk.lean) | `GridToRay` |
+| [RayRows](RayRows.lean) | `RayWalk`, `Std.Data.HashSet.Lemmas`, `GridIdentity` |
+| [Solution](Solution.lean) | `MarkedEstimate`, `LatticeCorrection`, `SquareArea`, `RecordTheorem`, `GrowingDensity`, `RayRows` |
 | [Audit](Audit.lean) | `Solution` |
 
 [Attribution](../NOTICE) · [Upstream notice](UPSTREAM-NOTICE.txt)

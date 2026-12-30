@@ -19,8 +19,9 @@ contributed the problem statement (PR 111678). The reduction by para1lel
 (PR 297652) supplies the ray parametrization, table and record argument.
 GridSpec, GridToRay, RayData, AssembleRecords and Challenge contain
 adaptations. Sequence and RecordResults add proofs about the sequence
-and the strict comparison. The
-standalone development changes imports, splits definitions and arguments,
+and the strict comparison. RayWalk and RayRows extend the determinant
+parametrization to the executable enumeration and six-column identities.
+The standalone development changes imports, splits definitions and arguments,
 exposes intermediate results and removes the original problem placeholder.
 The finite proof in PR 311866 was contributed by yxchen-leo and is adapted
 in RayCount and RayTable. The second reduction in PR 312541 by the

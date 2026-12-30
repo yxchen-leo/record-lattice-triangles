@@ -55,10 +55,48 @@ $T(n)=(M(n)-H(2n)+1+I(n))/2$. The first two rows of the same
 calculation give $(M,H,I)=(2,3,0)$ and $(8,7,2)$, respectively.
 Direct enumeration as in Proposition~\ref{prop:sieve} gives
 $T(1)=0$ and $T(2)=2$, in agreement with these rows. The determinant
-enumeration and the rotation count agree on the isosceles, oriented
-and ordinary counts throughout this range. All $666$ positive values
+enumeration and the rotation count agree on all six columns throughout
+this range. All $666$ positive values
 of $T(n)$ agree with Huber's table \cite{huberT}. The proof of
 Theorem~\ref{thm:compare} uses no externally supplied counts.
+
+\subsection{From determinant rays to complete rows}\label{subsec:rays}
+The program \texttt{small\_cases.py} uses the corner normalization
+of \cite{reduction}. For each $1\le p\le n$ and $0\le q\le n$ it
+seeks all pairs $(x,y)$ in the grid with $py-qx=2n$. Put
+$g=\gcd(p,q)$. Unless $g\mid2n$ there are none. Otherwise set
+$u=p/g$, $v=q/g$ and $d=2n/g$. Take $x_0=0$ for $u=1$ and otherwise
+take the least nonnegative residue of $-dv^{-1}$ modulo $u$. With
+$y_0=(qx_0+2n)/p$, the solutions are
+\[
+ (x,y)=(x_0+ju,y_0+jv),\qquad j\ge0,\quad x,y\le n.
+\]
+Indeed $u,v$ are coprime, so the equation determines $x$ modulo $u$
+and then determines $y$ uniquely. Both coordinates are nondecreasing
+and $u\ge1$, so $n+1$ steps suffice even for $q=0$.
+
+The Lean theorem \texttt{ray\_correct} allows any valid inverse.
+Python uses modular inversion and Lean uses a B\'ezout coefficient.
+For the triangle with vertices $0,(p,q),(x,y)$ we sort the three
+squared lengths. The theorem \texttt{signatures\_exact} identifies
+the resulting set with the full grid classes for every $n\ge0$.
+The list after deduplication has no repetitions. A tie between
+adjacent entries detects an isosceles class. Thus we recover the
+oriented count $T_+(n)=2T(n)-I(n)$ and $M(n)=T_+(n)+H(2n)-1$.
+Theorems \texttt{row\_correct} and \texttt{row\_labels} give
+\[
+ (n,M(n),H(2n),I(n),T_+(n),T(n))\qquad(n\ge1).
+\]
+The two smallest marked sets are checked by kernel reduction.
+The reverse calculation uses exact natural subtraction and division.
+
+The executable \texttt{Enumerate.lean} evaluates these definitions.
+We compare all six columns and all $59\,089\,768$ signatures through
+$666$, one grid at a time. Through $8$ we also search all unordered
+triples of grid points. These are tests of the implementations. The
+formal proof concerns the mathematical algorithm and its Lean
+definitions. It assumes no correctness of the external programs,
+the CSV file or the text interface.
 
 \subsection{The formal comparison}\label{subsec:formal}
 The Lean proof starts with triples of points in the grid. Their sorted
@@ -89,7 +127,7 @@ Proposition~\ref{prop:estimate}. For $w(n)=W(2n)/\zeta(2)$ it gives
   |2T(n)-n^2w(n)|\le \max(5\,000\,000,n)^2/40\qquad(n\ge3).
 \]
 For $n=bsv$ and $m=bkv$ with $b,s,v,k>0$,
-$u\in\{2,3,4,6,8,16\}$, $u\mid k$ and $\gcd(u,n)=1$, Lean proves
+$u\in\{2,3,4,6,8,16\}$, $u\mid k$ and $\gcd(u,n)=1$,
 \[
  w(n)s\sigma_1(2bu)\le w(m)u\sigma_1(2bs).
 \]
@@ -211,9 +249,15 @@ In the sequence formulation, \texttt{indexed\_records} uses zero-based
 indexing. Its indices $4$ and $32$ correspond to $r_5$ and $r_{33}$.
 The independent statement file imports only Mathlib. The proof files
 do not import the statement file, and the comparison checks the
-definitions used in the theorem types. The growth statement in
-Theorem~\ref{thm:growing} and its corollary remain
-paper results.
+definitions used in the theorem types. For Section~\ref{sec:growing},
+\texttt{splitArea\_gain} uses the same normalized area as the
+main term. Theorems \texttt{growing\_lcm} and
+\texttt{indexed\_lcm} give divisibility at large record values and
+along the record sequence. The proof of \texttt{record\_bound} uses
+the lower bound for the Chebyshev function in Mathlib to estimate
+$\log D$ in Corollary~\ref{cor:density}. The limit is
+\texttt{density\_zero}. Neither result needs a numerical table of
+future records.
 
 \subsection*{Acknowledgments and provenance}
 The two conjectures and the original numerical table are due to

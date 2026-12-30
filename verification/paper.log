@@ -1,27 +1,47 @@
-PASS tectonic RecordLatticeTriangles.pdf (178544 bytes)
+PASS tectonic RecordLatticeTriangles.pdf (182036 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic RecordLatticeTriangles.pdf (178544 bytes)
+PASS tectonic RecordLatticeTriangles.pdf (182036 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP RecordLatticeTriangles-arXiv.zip 167 files SHA256 41d36d518fa0e5389f713c694da58e099a3ee5e27568f6b0f13817c72038e77c
+ZIP RecordLatticeTriangles-arXiv.zip 182 files SHA256 e3a72c8c083122064879de2373acc1caba7c1718749c4cd398c0f276f2f1b8f9
+PASS tectonic RecordLatticeTriangles.pdf (182036 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PASS rebuilt the manuscript from a fresh ZIP extraction
+ZIP paper-source.zip 12 files SHA256 3aaab295a1268b0fad1c14a191440f12bd0c0dbdc3448e8ee85062c074b347e6
+PASS manuscript and computations
+
+PASS all Lean files and pins match the independent clean Lake build input
+PASS every source file matches the independent clean rebuild archive
+PASS tectonic RecordLatticeTriangles.pdf (182036 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PASS RecordLatticeTriangles-arXiv.zip 182 files e3a72c8c083122064879de2373acc1caba7c1718749c4cd398c0f276f2f1b8f9 rebuilt PDF SHA-256 f6dc9f4797b5060fa3ae15370a365095c09ec49fd330e73d5b9b5061aa187c6a
+PASS tectonic RecordLatticeTriangles.pdf (182036 bytes)
+No missing characters, overfull boxes or unresolved references in final log.
+PASS paper-source.zip 12 files 3aaab295a1268b0fad1c14a191440f12bd0c0dbdc3448e8ee85062c074b347e6 rebuilt PDF SHA-256 f6dc9f4797b5060fa3ae15370a365095c09ec49fd330e73d5b9b5061aa187c6a
+ASSET RecordLatticeTriangles.pdf f6dc9f4797b5060fa3ae15370a365095c09ec49fd330e73d5b9b5061aa187c6a
+ASSET paper-source.zip 3aaab295a1268b0fad1c14a191440f12bd0c0dbdc3448e8ee85062c074b347e6
+ASSET SHA256SUMS.txt c9e5eaed1e8b0ea330fc88580b2833f4812ba1dad6fe7af3c598c35f8b11ad00
+
 US Letter, 19 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 01  28.75  28.40  48.15  25.40
-02  28.58  28.40  27.52  32.10
-03  28.75  28.40  27.52  39.16
-04  28.58  28.58  27.52  37.39
-05  28.58  28.40  27.52  38.28
-06  28.75  28.40  27.52  49.21
+02  28.58  28.40  27.52  43.74
+03  28.75  28.40  27.52  33.87
+04  28.58  28.58  27.52  47.45
+05  28.58  28.40  27.52  35.98
+06  28.75  28.40  27.52  35.45
 07  28.58  28.40  27.52  45.16
 08  28.58  28.58  27.52  38.28
 09  28.58  28.40  27.52  35.28
 10  28.75  28.40  27.52  32.10
 11  28.58  28.58  27.52  41.80
 12  28.58  28.40  27.52  43.04
-13  28.75  28.75  27.52  32.10
-14  28.58  28.40  27.52  35.81
-15  28.58  28.40  27.52  37.04
-16  28.58  28.40  27.52  41.63
-17  28.58  28.40  27.52  41.10
-18  28.75  28.40  27.52  57.15
-19  29.10  28.93  27.52  190.15
+13  28.58  28.58  27.52  38.81
+14  28.58  28.40  27.52  45.16
+15  28.75  28.40  27.52  36.16
+16  28.58  28.40  27.52  34.75
+17  28.58  28.40  27.52  36.34
+18  28.58  28.40  27.52  44.45
+19  28.75  28.40  27.52  63.50
 All page margins passed, including the running heads and page numbers.
+
+PASS Figure 1 corner 7/100 by 3/20. Exact lower bounds 619/500 and 2827/2500. Normalized area 21/8000.

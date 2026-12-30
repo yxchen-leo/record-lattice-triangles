@@ -1,10 +1,18 @@
 # History and related work
 
-## Main branch v1.2.0 · 24 December 2026
+## Version 1.3.0 · 31 December 2026
+
+The [corner lemma](lean/CornerGain.lean), [growing divisibility theorem](lean/GrowingDivisibility.lean) and [record-count bound](lean/GrowingDensity.lean) are now proved in Lean. The manuscript gives a sufficient logarithmic threshold for the least common multiple and an explicit exponential estimate for the count of records, including zero. The proof does not claim an optimal threshold.
+
+The [determinant enumerator](computations/Enumerate.lean) is evaluated from proved Lean definitions. The [Python recount](computations/recount.py) reconstructs all six columns using the determinant signatures and a direct divisor sum. The tests compare all rows through 666, complete signature sets through 666 and unreduced grids through 8. Section 8.3 describes this correspondence. The earlier formal comparison, kernel check and final deduction are now Sections 8.4, 8.5 and 8.6.
+
+The [theorem map](docs/theorem-map.md) covers the previous 95 targets and 34 new targets. The [declaration index](docs/lean-declarations.csv) includes the 849 supporting results in the axiom audit. The release retains the historical [18-target Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-24-000316&version=1) and the original Left to Solve attributions.
+
+## Version 1.2.0 · 24 December 2026
 
 The first two theorems now have unconditional Lean proofs. The development derives the exact isosceles correction, accounts for the single missing label, identifies the Gaussian rotation orbits and proves the uniform estimate. The three-polygon comparison uses a checked division tree with 535 successive intervals. It retains the two earlier reductions as implications and supplies their inputs locally.
 
-The revised manuscript describes the distinct finite arguments in Sections 6 and 8.4. The [theorem map](docs/theorem-map.md) distinguishes the 95 independent comparisons from the larger axiom audit. Section 7 remains a paper argument. Earlier editions and the historical Left to Solve submissions are unchanged.
+The revised manuscript describes the distinct finite arguments in Sections 6 and 8.4. The [v1.2.0 theorem map](https://github.com/yxchen-leo/record-lattice-triangles/blob/v1.2.0/docs/theorem-map.md) distinguishes the 95 independent comparisons from the larger axiom audit. Section 7 was then a paper argument. Earlier editions and the historical Left to Solve submissions are unchanged.
 
 ## Repository release v1.1.0 · 20 December 2026
 

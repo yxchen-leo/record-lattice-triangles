@@ -151,3 +151,30 @@ is at least $27/500$ in units of $n^2$, larger than the combined
 error $2/40$.
 
 The solution derives the strict comparison using H1 and H2 in the finite range, and H3 together with the proved H4 in the large range. The intermediate implications expose their assumptions as arguments. The final proof discharges all four. See the full [theorem map](theorem-map.md) and [axiom reports](../verification/lean.log).
+
+## Lemma 7.1. The new corner
+
+The [phase calculation](../lean/CornerGain.lean) expresses each old square in the coordinates of the new one. Its normalized multiplier is a unit times $(\bar\lambda/\lambda)^j$, with $1\le j\le a$. Rotate by a Gaussian unit into the sector $c\ge |s|$ on the unit circle. Gaussian integer spacing gives $|s|\ge 1/(2\sqrt{p^a})$. If representatives of both signs had absolute imaginary part below $1/(8a)$, the crossed powers would be distinct, less than one unit apart, and unit multiples of the same point. [CornerSigns](../lean/CornerSigns.lean) excludes that possibility.
+
+Consequently one sign has the stronger separation $1/(8a)$. The two lower bounds give a [closed rectangular patch](../lean/CornerPatch.lean) at the new corner. A rotated coordinate of every patch point is strictly greater than one for each old square. The new square contains the patch. Its area divided by four is at least $1/(1024a\sqrt{p^a})$. The resulting `splitArea_gain` uses the actual `Squares.splitArea` of the uniform estimate.
+
+For [Figure 1](../paper/figures/corner.tex), take $p=5$, $\lambda=2+i$ and $a=2$. Then $\rho=(3-4i)/5$. The sector representatives are $i\rho=(4+3i)/5$ and $i\rho^2=(24-7i)/25$. Thus $d_+=3/5$ and $d_-=7/25$. In the new frame the patch is $[93/100,1]\times[17/20,1]$. On it the first rotated imaginary coordinate is at least $619/500$ and the second rotated real coordinate is at least $2827/2500$. Both exceed one even on the boundary. This accounts for the shaded rectangle of normalized area $21/8000$ in the figure.
+
+## Theorem 7.2. A threshold shared by all divisors
+
+Write $Y=\log n$, $L=1+\log Y$, $X=Y^{2/3}/L^4$ and $R=Y/(5L)$. Fix an arbitrary prime power $p^a\le X$ missing from $n$.
+
+1. [GrowingTotient](../lean/GrowingTotient.lean) bounds $t/\varphi(t)$ by $512L^3$ for $1\le t\le n$ in the stated logarithmic range. The finite product proof does not need a prime number asymptotic.
+2. [GrowingGain](../lean/GrowingGain.lean) keeps the term with all other split exponents zero. For nonsplit primes it accounts for the extra factor of two. Inserting $p$ at a divisor $b$ of $n$ raises the weight by a factor at least $1+100L/Y$.
+3. [GrowingRemoval](../lean/GrowingRemoval.lean) chooses a divisor $s$ coprime to $p$, with $s\ge R^2$. It removes either two large distinct primes or part of a large prime power. For $b=n/s$ the index $m=bp\lfloor s/p\rfloor$ satisfies $(1-2/R)n\le m\lt n$.
+4. [GrowingDivisibility](../lean/GrowingDivisibility.lean) takes $d=2/R$. The main-term ratio is at least $(1-d)^3(1+10d)\ge1+4d$. The total of both absolute errors is at most $2dn^2$. Since the normalized weight exceeds $9/10$, the competitor has strictly more classes.
+
+Thus for every record $n\ge6$ with $L\ge10^9$, all the prime powers up to $X$ divide $n$. This proves the entire least common multiple divides $n$. The cutoff tends to infinity and dominates each fixed $(\log n)^\theta$ with $\theta\lt2/3$. The bound for fixed $d>0$ is a consequence of the uniform result. The theorem places no condition on the record being drawn from a special subsequence.
+
+## Corollary 7.3. Counting values and indexing records
+
+[GrowingDensity](../lean/GrowingDensity.lean) uses infinitude to state `indexed_lcm` along `Nat.nth IsRecord`. Its counting proof works with record values. For large $N$ and every $\sqrt N\le m\le N$ one has $X(m)\ge X(N)/2$. Put $D=\operatorname{lcm}(1,\ldots,\lfloor X(N)/2\rfloor)$. All records in that interval are multiples of $D$. The Chebyshev bound in Mathlib implies $\log D\ge X(N)/16$ once $X(N)\ge512$. The lower segment contributes at most $\sqrt N+1$ records. Therefore `priorRecordCount (N+1)` is eventually bounded by $3N\exp(-X(N)/16)$. Dividing by $N$ gives a limit of zero.
+
+## Section 8.3. An executable proof of the enumeration formula
+
+The [enumeration guide](../computations/README.md) pairs each program step with its proof. The set-level statement `classes_eq_ray` implies the count identity even before restricting the index to the finite table. [RayWalk](../lean/RayWalk.lean) proves exact membership for every inverse satisfying the modular identity. [RayRows](../lean/RayRows.lean) gives `signatures_exact` for all $n$, proves the equality and tie tests, and identifies all six fields at every positive index. Kernel reduction of the two initial marked sets extends the geometric interpretation to $n=1,2$. The row calculation uses no downloaded values.

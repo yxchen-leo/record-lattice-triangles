@@ -4,6 +4,8 @@ public import MarkedEstimate
 public import LatticeCorrection
 public import SquareArea
 public import RecordTheorem
+public import GrowingDensity
+public import RayRows
 
 @[expose] public section
 namespace RecordTriangleClaim

@@ -28,7 +28,8 @@
         "Mathlib.NumberTheory.ArithmeticFunction.Moebius",
         "Mathlib.Analysis.Complex.Isometry",
         "Mathlib.MeasureTheory.Measure.Lebesgue.Complex",
-        "Mathlib.MeasureTheory.Measure.Real"
+        "Mathlib.MeasureTheory.Measure.Real",
+        "Mathlib.NumberTheory.Chebyshev"
       ]
     },
     {
@@ -89,6 +90,24 @@
       ]
     },
     {
+      "module": "IsoArithmetic",
+      "imports": [
+        "GridSpec",
+        "Mathlib.NumberTheory.Divisors",
+        "Mathlib.Data.Nat.Prime.Basic",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum"
+      ]
+    },
+    {
+      "module": "IsoData",
+      "imports": [
+        "IsoArithmetic",
+        "Mathlib.NumberTheory.SumTwoSquares",
+        "Mathlib.NumberTheory.Padics.PadicVal.Basic"
+      ]
+    },
+    {
       "module": "RangeSpec",
       "imports": [
         "RayData",
@@ -108,6 +127,17 @@
       ]
     },
     {
+      "module": "GridToRay",
+      "imports": [
+        "GridSpec",
+        "IsoData",
+        "RayCount",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.NormNum",
+        "Mathlib.Data.Int.ModEq"
+      ]
+    },
+    {
       "module": "DivLarge",
       "imports": [
         "DivSigma"
@@ -117,15 +147,6 @@
       "module": "DivTree",
       "imports": [
         "DivSigma"
-      ]
-    },
-    {
-      "module": "GridToRay",
-      "imports": [
-        "GridSpec",
-        "Mathlib.Tactic.Positivity",
-        "Mathlib.Tactic.NormNum",
-        "Mathlib.Data.Int.ModEq"
       ]
     },
     {
@@ -194,24 +215,6 @@
         "RayTable",
         "LongEdge",
         "DirectionGram"
-      ]
-    },
-    {
-      "module": "IsoArithmetic",
-      "imports": [
-        "GridSpec",
-        "Mathlib.NumberTheory.Divisors",
-        "Mathlib.Data.Nat.Prime.Basic",
-        "Mathlib.Tactic.Positivity",
-        "Mathlib.Tactic.NormNum"
-      ]
-    },
-    {
-      "module": "IsoData",
-      "imports": [
-        "IsoArithmetic",
-        "Mathlib.NumberTheory.SumTwoSquares",
-        "Mathlib.NumberTheory.Padics.PadicVal.Basic"
       ]
     },
     {
@@ -897,12 +900,94 @@
       ]
     },
     {
+      "module": "CornerSigns",
+      "imports": [
+        "Mathlib.Analysis.Complex.Isometry",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "CornerPatch",
+      "imports": [
+        "NormFrames",
+        "CornerSigns"
+      ]
+    },
+    {
+      "module": "CornerGain",
+      "imports": [
+        "CornerPatch",
+        "KeepLabels",
+        "GaussianWindow"
+      ]
+    },
+    {
+      "module": "GrowingTotient",
+      "imports": [
+        "Mathlib.Data.Nat.Squarefree",
+        "Mathlib.Data.Nat.Totient",
+        "Mathlib.Analysis.SumIntegralComparisons",
+        "Mathlib.Analysis.SpecialFunctions.Integrals.Basic",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "GrowingGain",
+      "imports": [
+        "CornerGain",
+        "GrowingTotient",
+        "WeightMain"
+      ]
+    },
+    {
+      "module": "GrowingRemoval",
+      "imports": [
+        "GrowingGain"
+      ]
+    },
+    {
+      "module": "GrowingDivisibility",
+      "imports": [
+        "GrowingRemoval",
+        "GridIdentity",
+        "Mathlib.NumberTheory.Chebyshev",
+        "Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics"
+      ]
+    },
+    {
+      "module": "GrowingDensity",
+      "imports": [
+        "GrowingDivisibility",
+        "Sequence"
+      ]
+    },
+    {
+      "module": "RayWalk",
+      "imports": [
+        "GridToRay"
+      ]
+    },
+    {
+      "module": "RayRows",
+      "imports": [
+        "RayWalk",
+        "Std.Data.HashSet.Lemmas",
+        "GridIdentity"
+      ]
+    },
+    {
       "module": "Solution",
       "imports": [
         "MarkedEstimate",
         "LatticeCorrection",
         "SquareArea",
-        "RecordTheorem"
+        "RecordTheorem",
+        "GrowingDensity",
+        "RayRows"
       ]
     },
     {
@@ -1687,6 +1772,80 @@
     "LatticeTriangles.Sieve.block07",
     "LatticeTriangles.Sieve.block08",
     "LatticeTriangles.Sieve.block09",
-    "LatticeTriangles.Sieve.all_intervals"
+    "LatticeTriangles.Sieve.all_intervals",
+    "LatticeTriangles.Corner.chord",
+    "LatticeTriangles.Corner.near_one",
+    "LatticeTriangles.Corner.small_powers",
+    "LatticeTriangles.Corner.separated",
+    "LatticeTriangles.Corner.past_edge",
+    "LatticeTriangles.Corner.widths",
+    "LatticeTriangles.Corner.patch_volume",
+    "LatticeTriangles.Corner.outside",
+    "LatticeTriangles.Corner.turned_iff",
+    "LatticeTriangles.Corner.contain_patch",
+    "LatticeTriangles.Corner.disjoint_patch",
+    "LatticeTriangles.Corner.turned_volume",
+    "LatticeTriangles.Corner.area_gain",
+    "LatticeTriangles.Corner.abs_gaussian",
+    "LatticeTriangles.Corner.gap",
+    "LatticeTriangles.Corner.phase_eq",
+    "LatticeTriangles.Corner.phase_quotient",
+    "LatticeTriangles.Corner.shell_factorization",
+    "LatticeTriangles.Corner.rho_norm",
+    "LatticeTriangles.Corner.rep_norm",
+    "LatticeTriangles.Corner.orbit_gap",
+    "LatticeTriangles.Corner.sine_gap",
+    "LatticeTriangles.Corner.cross_gap",
+    "LatticeTriangles.Corner.signed_gap",
+    "LatticeTriangles.Corner.sector",
+    "LatticeTriangles.Corner.old_phase",
+    "LatticeTriangles.Corner.old_rep",
+    "LatticeTriangles.Corner.gain_succ",
+    "LatticeTriangles.Growing.series_bound",
+    "LatticeTriangles.Growing.euler_bound",
+    "LatticeTriangles.Growing.small_factor",
+    "LatticeTriangles.Growing.local_factor",
+    "LatticeTriangles.Growing.totient_ratio",
+    "LatticeTriangles.Growing.cutoff_budget",
+    "LatticeTriangles.Growing.small_budget",
+    "LatticeTriangles.Growing.exponent_bound",
+    "LatticeTriangles.Growing.split_budget",
+    "LatticeTriangles.Growing.first_summand",
+    "LatticeTriangles.Growing.average_gain",
+    "LatticeTriangles.Growing.split_gain",
+    "LatticeTriangles.Growing.doubled_exponent",
+    "LatticeTriangles.Growing.nonsplit_budget",
+    "LatticeTriangles.Growing.reciprocal_step",
+    "LatticeTriangles.Growing.weight_ratio",
+    "LatticeTriangles.Growing.prime_mass_loss",
+    "LatticeTriangles.Growing.power_loss",
+    "LatticeTriangles.Growing.single_loss",
+    "LatticeTriangles.Growing.pair_removal",
+    "LatticeTriangles.Growing.power_removal",
+    "LatticeTriangles.Growing.few_large",
+    "LatticeTriangles.Growing.large_power",
+    "LatticeTriangles.Growing.find_removal",
+    "LatticeTriangles.Growing.round_down",
+    "LatticeTriangles.Growing.record_room",
+    "LatticeTriangles.Growing.error_envelope",
+    "LatticeTriangles.Growing.error_budget",
+    "LatticeTriangles.Growing.uniform_error",
+    "LatticeTriangles.Growing.net_factor",
+    "LatticeTriangles.Growing.main_comparison",
+    "LatticeTriangles.Growing.log_room",
+    "LatticeTriangles.Growing.log_index",
+    "LatticeTriangles.Growing.cutoff_dominates",
+    "LatticeTriangles.Growing.compare_cutoffs",
+    "LatticeTriangles.Growing.count_by_multiples",
+    "LatticeTriangles.Growing.lcm_size",
+    "LatticeTriangles.Growing.X_le",
+    "LatticeTriangles.Growing.sqrt_error",
+    "LatticeTriangles.Enumeration.positive_step",
+    "LatticeTriangles.Enumeration.fold_mem",
+    "LatticeTriangles.Enumeration.marked_one",
+    "LatticeTriangles.Enumeration.marked_two",
+    "LatticeTriangles.Enumeration.adjusted_all",
+    "LatticeTriangles.Enumeration.row_labels",
+    "LatticeTriangles.Enumeration.row_expansion"
   ]
 }

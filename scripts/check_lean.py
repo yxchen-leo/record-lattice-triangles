@@ -13,6 +13,8 @@ import tempfile
 
 import check_axioms
 import check_comparator
+import check_enumeration
+import check_index
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -87,14 +89,14 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 95 and len(names) == 870 and len(set(names)) == len(names)
+    need(len(targets) == 129 and len(names) == 978 and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
          and set(config["permitted_axioms"]) == check_axioms.STANDARD,
          "Unexpected comparator policy")
-    done = {"Mathlib"}
+    done = {"Mathlib", "Std.Data.HashSet.Lemmas"}
     sources = set()
     for row in audit["modules"]:
         name = row["module"]
@@ -107,8 +109,12 @@ def inspect(audit: dict, config: dict, files: dict) -> list[str]:
              and all(dep in done or dep.startswith("Mathlib.") for dep in imports),
              f"Unexpected imports in {name}")
         if name == "Challenge":
-            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)\
-                 and len(re.findall(r"(?m)^\s*sorry\s*$", text)) == len(targets),
+            need(len(text.splitlines()) <= 1000 and len(text.encode("utf-8")) <= 100 * 1024,
+                 "Challenge exceeds the statement file limits")
+            need(imports and all(m == "Mathlib" or m.startswith("Mathlib.") for m in imports)
+                 and len(re.findall(r"(?m):= by sorry$", text)) == len(targets)
+                 and len(re.findall(r"\bsorry\b", text)) == len(targets)
+                 and len(re.findall(r"(?m)^theorem ", text)) == len(targets),
                  "Challenge must contain exactly the listed independent proof obligations")
         else:
             forbidden = r"\b(sorry|admit|sorryAx|axiom|native_decide|ofReduceBool|ofReduceNat|unsafe)\b"
@@ -155,6 +161,10 @@ def arguments(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--temp-dir", "--tmp", type=Path, help="Parent for isolated build and export files")
     parser.add_argument("--keep-build", type=Path,
                         help="Retain the fresh objects and exports in a new directory")
+    parser.add_argument("--enumerate-through", type=int, default=32,
+                        help="Last Lean CSV row to compare after replay (1..666)")
+    parser.add_argument("--shapes-through", type=int, default=32,
+                        help="Last full Lean signature set to compare (0..666)")
     parser.add_argument("--lake-comparator", action="store_true",
                         help="Also run the Linux Lake comparator command (requires bubblewrap)")
 
@@ -163,7 +173,10 @@ def verify(opts: argparse.Namespace) -> None:
     snapshot = inputs()
     audit = load("audit.json")
     config = load("comparator.json")
+    check_index.index(PACKAGE, config["theorem_names"], audit["additional_theorems"])
     names = inspect(audit, config, snapshot)
+    if not 1 <= opts.enumerate_through <= 666 or not 0 <= opts.shapes_through <= 666:
+        raise SystemExit("Expected 1..666 for rows, 0..666 for signatures")
     if opts.keep_build:
         opts.keep_build.mkdir(parents=True, exist_ok=False)
         location = nullcontext(opts.keep_build)
@@ -176,6 +189,7 @@ def verify(opts: argparse.Namespace) -> None:
         check_axioms.check(names, tools["lean"], work, env)
         check_comparator.verify(PACKAGE, work, env, tools, audit["additional_theorems"],
                                 opts.lake_comparator)
+        check_enumeration.verify([tools["lean"]], env, opts.enumerate_through, opts.shapes_through)
     need(inputs() == snapshot, "The Lean inputs changed during verification")
     print(f"PASS {len(audit['modules'])} fresh builds, {len(names)} axiom reports, "
           f"{len(config['theorem_names'])} statement comparisons and kernel replay.", flush=True)
